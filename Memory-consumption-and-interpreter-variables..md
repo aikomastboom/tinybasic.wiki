@@ -30,4 +30,6 @@ This sums up to 234 bytes of interpreter memory with the default settings of max
 
 The serial I/O code with need another 184 bytes of memory as it has its own input and output buffers. 
 
-If serial communication is used the naked interpreter needs 418 bytes plus the basic memory defined in MEMSIZE. Default value is 1024. There is enough space on an Arduino UNO for 1 kB of BASIC memory. Please ignore the warning of the IDE on low memory for local variables. As most things are done with global variable the local variable stack is small. The biggest memory consumption on local variable comes from the expression function. It is recursive with a fairly high call depth as logical and arithmetic functions are evaluated by one parser. Calling from the top `expression()` to the lowest level `factor()` needs 8 calls i.e. return addresses. 
+If serial communication is used the naked interpreter needs 418 bytes plus the basic memory defined in MEMSIZE. Default value is 1024. There is enough space on an Arduino UNO for 1 kB of BASIC memory. 
+
+Please ignore the warning of the IDE on low memory for local variables. As most things are done with global variable the local variable stack is small. The biggest memory consumption on local variable comes from the expression function. It is recursive with a fairly high call depth as logical and arithmetic functions are evaluated by one parser. Calling from the top `expression()` to the lowest level `factor()` needs 8 calls i.e. return addresses. 
