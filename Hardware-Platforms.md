@@ -6,7 +6,8 @@ Mega 2560 (EEPROM): 30 kB BASIC memory.
 
 Mkr 1010 Wifi (no EEPROM, no Wifi): 28 kB BASIC memory (the MKR code is large)
 
-Generic ESP8266 (no EEPROM, no Wifi) 32 kB BASIC memory - not yet working but in progress.
+Generic ESP8266 (no EEPROM, no Wifi) 32 kB BASIC memory.
+(no PROGMEM on esp, not needed, we have more than enough RAM).
 
 ## Unix 
 
