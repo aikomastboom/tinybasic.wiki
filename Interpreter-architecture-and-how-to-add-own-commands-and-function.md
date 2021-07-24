@@ -20,3 +20,24 @@ If a string is found the token code is STRING, _ir_ contains a pointer to the st
 If a number is found the token code is either LINENUMBER or NUMBER. The value of the number is stored in _x_. 
 
 In the function _statement()_ tokes are identified and the worker functions are called. Look for _xget()_ in the code for an example of a very simple worker function. The first thing it does is to call _nexttoken()_ and then decide what to do. If the expected token is found the workload code is executed and then _nexttoken()_ is called before leaving. Every worker function must do this because after returning to the _statement()_ loop a new token is needed to continue with the execution. 
+
+## How to add an own command?
+
+First you need to define a token in the initial section of the program. It is a signed char value and they have to be subsequent integers. Pick the next free integer and define a constant. The line should look like this 
+
+_#define TMYCOMMAND -79_
+
+After this you need to define the keyword in the keywords section. This would look like this
+
+_const char smycommand[]    PROGMEM = "MYCOMMAND";_
+
+This string has to be added at the end of _const char* const keyword[]_. The order of the keyword matters. The token value is the index of the array. 
+ 
+After including your keyword here you should increase the constant _NKEYWORDS _by 1.
+
+Now the interpreter recognises the keyword and tokenises it properly. 
+
+Define a worker function _xmycommand()_ which does whatever needs to be done. Don't forget to call _nexttoken()_ before exiting the worker function. Errors are passed to the statement loop and other function by calling the _error()_ function. Token values can be used here as error codes. Error handling is still done very sloppily in the code. 
+
+After this you can add the command to the statement loop by adding a case statement for your token. Use the print command case statement as an example. 
+
