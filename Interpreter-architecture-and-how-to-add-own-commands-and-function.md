@@ -18,3 +18,5 @@ For a command keyword like PRINT of a single character token like '+' only _toke
 If a string is found the token code is STRING, _ir_ contains a pointer to the string with stripped '"' characters and _xc_ is the length of the string. In interactive mode _ir_ points to the input buffer and in run mode it points directly to program memory.
 
 If a number is found the token code is either LINENUMBER or NUMBER. The value of the number is stored in _x_. 
+
+In the function _statement()_ tokes are identified and the worker functions are called. Look for _xget()_ in the code for an example of a very simple worker function. The first thing it does is to call _nexttoken()_ and then decide what to do. If the expected token is found the workload code is executed and then _nexttoken()_ is called before leaving. Every worker function must do this because after returning to the _statement()_ loop a new token is needed to continue with the execution. 
