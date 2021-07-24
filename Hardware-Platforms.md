@@ -1,5 +1,7 @@
 ## Arduino 
 
+Diecimila 168 (EEPROM): 512 byte of BASIC memory.
+
 Uno with 328P (EEPROM and LCD Shield), Nano and Nano Wifi with 328 (EEPROM, no Wifi): 1024 bytes BASIC memory.
 
 Mega 2560 (EEPROM): 30 kB BASIC memory. 
