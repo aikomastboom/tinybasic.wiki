@@ -37,3 +37,21 @@ Please ignore the warning of the IDE on low memory for local variables. As most 
 ## Maximum BASIC memory
 
 Theoretical maximum memory is 32kB as some of the objects used in program storage are signed 16 bit variables. Only on esp8266 there would be enough space for more memory. 
+
+## Program memory
+
+With all features included (FOR/NEXT, GOSUB, DUMP, RND/SQR, EEPROM, LCD) and the standard serial code linked the Arduino UNO code uses 12 kB and can be uploaded to a 168 comfortably. The optional features can be switched off to save memory
+
+LCD: 890 bytes
+
+EEPROM: 700 bytes
+
+FOR/NEXT: 900 bytes
+
+GOSUB: 100 bytes
+
+SQR/RND: 150 bytes
+
+DUMP: 60 bytes
+
+The fully reduced executable only needs 9.2 kB. This is still too large for an Attiny. 
