@@ -135,6 +135,43 @@ RETURN
 A RETURN command must be the last command in a statement and followed by a CR. When a RETURN command is encountered, it will cause the execution to jump back to the command following the most recent GOSUB command.
 GOSUB can be nested. The depth of nesting is limited only by the stack space.
 
+**LIST**
+
+will print out all the statements in numerical order. 
+
+**NEW**
+
+will delete all the statements.
+
+**Stopping the Execution**
+
+The execution of program or listing of program can be stopped by the Control-C key on the input device.
+
+**Abbreviation and blanks**
+
+You may use blanks freely, except that numbers, command key words, and function names can not have embedded blanks. You can truncate all command key werds and func- tion names and follow each by a period. "P.", "PR.", "PRI.", and "PRIN." all stand for "PRINT." Also the word LET in LET command can be omitted. The "shortest" abbreviation for all the key words are as follows:
+
+_(omitted)_
+
+**Control of Output Device**
+
+The Control-O key on the input device can be used to turn the output device ON and OFF. This is useful when you want to read in a program punched on paper tape.
+To produce such a paper tape, type "LIST' without CR. Turn on the paper tape punch and type a few Control-Shift-P's and then a CR. When listing is finished, type more Control-Shift-P's and turn off the punch.
+To read back such a paper tape, type "NEW," CR, and Control-O, then turn on the paper tape reader.
+
+When the paper tape is finished, turn it off and type a Control-O again.
+Control-Shift-P's and turn off the punch. 
+To read back such a paper tape, type "NEW," CR. and Control-?, then turn on the paper tape reader.
+When the paper tape is finished, turn it off and type a Control-O. then turn on the paper tape reader. When the paper tape is finished, turn it off and type a Control- o again.
+
+**Error Report**
+
+There are only three error conditions in TINY BASIC. The statement with the error is printed out with a question mark inserted at the point where the error is detected.
+
+(1) WHAT? means it does not understand you. 
+
+(2) (2) HOW? means it understands you but does not know to do it.
+
+(3) SORRY means it understands you and knows how to do it but there is not enough memory to do it.
 
 
-(to be continued)
