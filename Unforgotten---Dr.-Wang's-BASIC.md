@@ -8,6 +8,7 @@ I had developed my own system, which consists of two small p.c. boards, one cont
 If you want to change 1/0, all routines are contained in the OUTC and CH Kia routines. My system uses the following configuration:
 
 2708 EROMS OOOOH TO 07FFH
+
 1k OF RAM 1000H TO 13FFH
 
 _(technical details omitted)_
