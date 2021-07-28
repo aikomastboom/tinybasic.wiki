@@ -74,19 +74,19 @@ A Tiny BASIC program consists of one or more statements. When a direct command "
 
 Tiny Basic commands are listed below with examples. Remember that commands can be concatenated with semi-colons. In order to store the statement. you must also have a statement number in front of the commands. The statement number and the concatenation are not shown in the examples.
 
-REM or REMARK Command
+**REM or REMARK Command**
 
 REM anything goes
 
 This line will be ignored by TBI.
 
-LET Command
+**LET Command**
 
 LET A=234-5*6, A=AI2, X=A-100, @(X+9)=A-1 will set the variable A to the value of the expression 234-5*6 (i.e., 204). set the variable A (again) to the value of the expression AI2 (i.e., 102). set the variable X to the value of the expression A-100 (i.e., 2). and then set the variable @(11) to 101 (where 11 is the value of the expression X+9 and 101 is the value of the expression A-1).
 
 LET U=A#B, V=(A>B)*X+(A<B)*Y will set the variable U to either 1 or 0 depending on whether A is not equal to or is equal to B; and set the variable V to either X, Y or 0 depending on whether A is greater than, less than, or equal to B.
 
-PRINT Command
+**PRINT Command**
 
 PRINT will cause a carriage-return (CR) and a line-feed (LF) on the output device.
 
@@ -100,7 +100,7 @@ will print the values of A and B in 6 spaces, the values of C, D, and E in 3 spa
 PRINT 'ABC', +-; 'XXX'
 will print the string "ABC", a CR without a LF, and then the string "XXX" (over the ABC) followed by a CR-LF.
 
-INPUT Command
+**INPUT Command**
 
 INPUT A, B
 When this command is executed, Tiny Basic will print "A:" and wait to read in an expression from the input device. The variable A will be set to the value of this expression. Then "B:" ·is printed and variable B is set to the value of the next expression read from the input device. Note that not only numbers, but also expressions can be read as input.
@@ -110,12 +110,12 @@ This is the same as the command above, except the prompt "A:" is replaced by "WH
 
 _(some details omitted)_
 
-IF Command
+**IF Command**
 
 IF A<B LET X=3; PRINT 'THIS STRING'
 will test the value of the expression A < B. If it is not zero (i.e., if it is true). the commands in the rest of this statement will be executed. If the value of the expression is zero (i.e., if it is not true). the rest of this statement will be skipped over and execution continues at next statement. Note that the word "THEN" is not used.
 
-GOTO Command
+**GOTO Command**
 
 GOTO 120
 will cause the execution to jump to statement 120. Note that GOTO command cannot be followed by a semi-colon and other commands. It must be ended with a CR.
@@ -123,7 +123,7 @@ will cause the execution to jump to statement 120. Note that GOTO command cannot
 GOTO A* 10+B
 will cause the execution to jump to a different statement number as computed from the value of the expression.
 
-GOSUB and RETURN Commands
+**GOSUB and RETURN Commands**
 
 GOSUB command is similar to GOTO command except that: a) the current statement number and position within the statement is remembered; and b) a semi-colon and other commands can follow it in the same statement.
 
@@ -134,5 +134,7 @@ will cause the execution to jump to different statements as computed from the va
 RETURN
 A RETURN command must be the last command in a statement and followed by a CR. When a RETURN command is encountered, it will cause the execution to jump back to the command following the most recent GOSUB command.
 GOSUB can be nested. The depth of nesting is limited only by the stack space.
+
+
 
 (to be continued)
