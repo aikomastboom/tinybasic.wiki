@@ -1,1 +1,2 @@
-Welcome to the tinybasic wiki!
+Welcome to the Tinybasic wiki!
+
