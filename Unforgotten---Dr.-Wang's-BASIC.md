@@ -4,10 +4,10 @@
 
 Tiny Basic was first proposed in Dr. Dobb's Journal. Li-Chen Wang's version of Palo Alto Tiny Basic originally appeared in Issue No.5, May 1976 of Dr. Dobb's Journal. A complete listing was printed, but Dr. Wang did the assembly on an IBM computer and he defined different mnemonics. In order to assemble with an Intel Compatible Assembler a translation of most mnemonics had to be performed.
 
-I had developed my own system, which consists of two small p.c. boards, one containing the 8080 CPU, 4k of 2708 type EROM and 1K of RAM. The other PCB contained the RS-232 Interface using the Intel 8251. So I wanted to change the 1/0 section.
-If you want to change 1/0, all routines are contained in the OUTC and CH Kia routines. My system uses the following configuration:
+I had developed my own system, which consists of two small p.c. boards, one containing the 8080 CPU, 4k of 2708 type EROM and 1K of RAM. The other PCB contained the RS-232 Interface using the Intel 8251. So I wanted to change the I/O section.
+If you want to change I/O, all routines are contained in the OUTC and CHKIO routines. My system uses the following configuration:
 
-2708 EROMS OOOOH TO 07FFH
+2708 EPROMS 0000H TO 07FFH
 
 1k OF RAM 1000H TO 13FFH
 
