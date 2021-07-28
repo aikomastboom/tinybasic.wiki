@@ -125,15 +125,14 @@ will cause the execution to jump to a different statement number as computed fro
 
 **GOSUB and RETURN Commands**
 
-GOSUB command is similar to GOTO command except that: a) the current statement number and position within the statement is remembered; and b) a semi-colon and other commands can follow it in the same statement.
+GOSUB command is similar to GOTO command except that: a) the current statement number and position within the statement is remembered; and b) a semicolon and other commands can follow it in the same statement.
 
 GOSUB 120
 will cause the execution to jump to statement 120. GOSU B A * 1 0 + B
-will cause the execution to jump to different statements as computed from the value of the ex- pression A'10+B.
+will cause the execution to jump to different statements as computed from the value of the expression A*10+B.
 
 RETURN
-A RETURN command must be the last command in a statement and followed by a CR. When a RETURN command is encountered, it will cause the execution to jump back to the command following the most recent GOSUB command.
-GOSUB can be nested. The depth of nesting is limited only by the stack space.
+A RETURN command must be the last command in a statement and followed by a CR. When a RETURN command is encountered, it will cause the execution to jump back to the command following the most recent GOSUB command. GOSUB can be nested. The depth of nesting is limited only by the stack space.
 
 **Stopping the Execution**
 
@@ -141,7 +140,7 @@ The execution of program or listing of program can be stopped by the Control-C k
 
 **Abbreviation and blanks**
 
-You may use blanks freely, except that numbers, command key words, and function names can not have embedded blanks. You can truncate all command key werds and func- tion names and follow each by a period. "P.", "PR.", "PRI.", and "PRIN." all stand for "PRINT." Also the word LET in LET command can be omitted. The "shortest" abbreviation for all the key words are as follows:
+You may use blanks freely, except that numbers, command key words, and function names can not have embedded blanks. You can truncate all command key werds and function names and follow each by a period. "P.", "PR.", "PRI.", and "PRIN." all stand for "PRINT." Also the word LET in LET command can be omitted. The "shortest" abbreviation for all the key words are as follows:
 
 _(omitted)_
 
@@ -154,7 +153,7 @@ To read back such a paper tape, type "NEW," CR, and Control-O, then turn on the 
 When the paper tape is finished, turn it off and type a Control-O again.
 Control-Shift-P's and turn off the punch. 
 To read back such a paper tape, type "NEW," CR. and Control-?, then turn on the paper tape reader.
-When the paper tape is finished, turn it off and type a Control-O. then turn on the paper tape reader. When the paper tape is finished, turn it off and type a Control- o again.
+When the paper tape is finished, turn it off and type a Control-O. then turn on the paper tape reader. When the paper tape is finished, turn it off and type a Control-O again.
 
 **Error Report**
 
@@ -168,22 +167,22 @@ There are only three error conditions in TINY BASIC. The statement with the erro
 
 **Error Corrections**
 
-If you notice an error in typing before you hit the CR. you can delete the last character by the Rub-Out key or delete the entire line by the Alt-Mode key. Tiny basic will echo a back-slash for each Rub-Out. Echo for Alt-Mode consists of a LF, a CR, and an up-arrow.
-To correct a statement, you can retype the state- ment number and the correct commands. Tiny Basic will replace the old statement with the new one.
+If you notice an error in typing before you hit the CR. you can delete the last character by the Rub-Out key or delete the entire line by the Alt-Mode key. Tiny basic will echo a backslash for each Rub-Out. Echo for Alt-Mode consists of a LF, a CR, and an up-arrow.
+To correct a statement, you can retype the statement number and the correct commands. Tiny Basic will replace the old statement with the new one.
 To delete a statement, type the statement number and a CR only.
 Verify the corrections by "LIST nnnn" and hit the Control-C key while the line is being printed.
 
 **FOR and NEXT Commands**
 
 FOR X=A+1 TO 3*B STEP C-1
-The variable X is set to the value of the expression A + 1. The values of the expressions (not the expres- sions themselves) 3 * Band C-1 are remembered. The name of the variable X. the statement number and the position of this command within the statement are al- so remembered. Execution then continues the normal way until a NEXT command is encountered.
+The variable X is set to the value of the expression A + 1. The values of the expressions (not the expres- sions themselves) 3 * B and C-1 are remembered. The name of the variable X. the statement number and the position of this command within the statement are also remembered. Execution then continues the normal way until a NEXT command is encountered.
 The STEP can be positive, negative or even zero. The word STEP and the expression following it can be omitted if the desired STEP is + 1.
 
 NEXT X
 
 The name of the variable (X) is checked with that of the most recent FOR command. If they do not agree, that FOR is terminated and the next recent FOR is checked, etc. When a match is found, this variable will be set to its current value plus the value of the STEP expression saved by the FOR command. The updated
-value is then compared with the value of the TO expression also saved by the FOR command. If this is within the limit. execution will jump back to the com- mand following the FOR command. If this is outside the limit. execution continues following the NEXT com- mand itself.
-FOR can be nested. The depth of nesting is limited only by the stack space. If a new FOR command with the same control variable as that of an old FOR com- mand is encountered, the old FOR will be terminated automatically.
+value is then compared with the value of the TO expression also saved by the FOR command. If this is within the limit. execution will jump back to the command following the FOR command. If this is outside the limit. execution continues following the NEXT command itself.
+FOR can be nested. The depth of nesting is limited only by the stack space. If a new FOR command with the same control variable as that of an old FOR command is encountered, the old FOR will be terminated automatically.
 
 **STOP Command STOP**
 
