@@ -24,7 +24,7 @@ PALO ALTO, CA 94304
 
 ### LOADING APPLE BASIC 
 
-_Ommitted_
+_Omitted, Irrelevant_
 
 ### PROGRAM EXECUTION 
 
