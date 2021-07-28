@@ -35,10 +35,8 @@ may be interrupted by pressing any key. BASIC will then output
 a "STOPPED AT X" message to identify the point of interruption, 
 where X is a line number. 
 
-NOTE*** A BASIC program can only be interrupted at the conclusion 
-of a line. Therefore, the program: 
-
-10 FOR 1=1 to 10 STEP 1: NEXTI 
+NOTE: A BASIC program can only be interrupted at the conclusion 
+of a line. Therefore, the program: `10 FOR 1=1 to 10 STEP 1: NEXT I`
 cannot be interrupted. It is good practice to separate 
 potentially erroneous statements onto different lines to 
 allow interruption if necessary. 
@@ -48,18 +46,18 @@ variables before resuming execution of the program. This can be
 done with BASIC commands, which execute immediately. For example, 
 after interrupting a program, the commands: 
 
-PRINT A,B,C,D Will print the values of A,B,C and D 
-A = 100 Will assign A = 100 
+`PRINT A,B,C,D` Will print the values of A,B,C and D 
+`A = 100` Will assign A = 100 
 
-PRINT A$ Will print the string A$ 
+`PRINT A$ `Will print the string A$ 
 
 To resume execution of a BASIC program after interruption, type: 
 
-GOTO X , where X is the line number in the message 
+`GOTO X`, where X is the line number in the message 
 "STOPPED AT X". GOTO X will begin execution at line number X 
 without" re-initializing all variables and strings in contrast to 
-RUN, which re-initializes everything. Therefore, you must use 
-GOTO X when resuming execution of the program. 
+`RUN`, which re-initializes everything. Therefore, you must use 
+`GOTO X` when resuming execution of the program. 
 
 ### ABBREVIATIONS 
 
@@ -80,17 +78,11 @@ these boundaries will produce the error message ">32767" .
 
 In Apple BASIC the allowed variables and variable names are: 
 
-Variable Name Example 
+numeric simple variable: letter or letter + digit (A, N Al, T6)
 
-numeric simple variable letter or A, N 
+numeric array variable: letter or letter + digit (N, T, Bl, T4) 
 
-letter + digit Al, T6 
-
-numeric array variable letter or N, T 
-
-letter + digit Bl, T4 
-
-character string variable letter + $ A$ , N$ 
+character string variable: letter + $ (A$ , N$)
 
 The same letter may be used to name any or all of the above types 
 of variables in one program. 
@@ -110,80 +102,63 @@ will be performed before any operations outside the parentheses.
 
 ### ARITHMETIC AND RELATIONAL OPERATORS 
 
--expr negative one (-1) times the value of the expr. 
+-expr : negative one (-1) times the value of the expr. 
 
-NOT expr if expr is non-zero, 1 if expr is zero. 
+NOT : expr if expr is non-zero, 1 if expr is zero. 
 
-expr * expr the product of the two expressions. 
+expr * expr : the product of the two expressions. 
 
-expr / expr the quotient, truncated to an integer, 
+expr / expr : the quotient, truncated to an integer, 
 
-expr + expr the sum of the two expressions, 
+expr + expr : the sum of the two expressions, 
 
-expr - expr the difference of the two expressions. 
+expr - expr : the difference of the two expressions. 
 
 Relational expressions evaluate to one (1) if the condition is met, 
 zero (0) if the condition is not met. 
 
-expr - expr 
-expr > expr 
-expr < expr 
-expr >= expr 
-expr <= expr 
-expr <> expr 
-expr # expr 
+expr = expr : if expressions are equal.
 
-expr AND expr 
-expr OR expr 
-expr MOD expr 
+expr > expr : if first expr greater than second.
 
+expr < expr : if first expr less than second.
 
-1 if expressions are equal* 
+expr >= expr : if first expr greater than or equal to second. 
 
-1 if first expr greater than second. 
+expr <= expr : if first expr less than or equal to second.
 
-1 if first expr less than second. 
+expr <> expr : if the expr are unequal.
 
-1 if first expr greater than or equal to second. 
+expr # expr : if expr are unequal, same as <> . 
 
-1 if first expr less than or equal to second. 
+expr AND expr : if neither expr equals zero. 
 
-1 if the expr are unequal. 
+expr OR expr : unless both expr equal zero, 
 
-1 if expr are unequal, same as <> . 
+expr MOD expr : remainder left after dividing first expr by second 
 
-1 if neither expr equals zero. 
-1 unless both expr equal zero, 
-remainder left after dividing first expr by second 
+### FUNCTIONS 
 
-
-
-FUNCTIONS 
 ABS (expr) 
-
-SGN(expr) 
-PEEK (expr) 
-
-RND(expr) 
-LEN(var$) 
-
 has the value of the expr when expr is zero or 
 positive, and has the value of (-1 * expr) when 
 expr is negative. 
 
+SGN(expr) 
 if expr is zero, 1 if expr is positive, -1 if 
-expr negative. 
+expr negative.
 
+PEEK (expr) 
 is the value (decimal- between and 255 inclusive) 
 of the memory location whose (decimal) address is 
 equal to expr. 
 
+RND(expr) 
 if expr is positive - gives a random integer 
-between and (expr -1) . 
+between and (expr -1). if expr is negative - gives a random integer 
+between and (expr+1). 
 
-if expr is negative - gives a random integer 
-between and (expr+1) . 
-
+LEN(var$) 
 returns the value equal to the number of characters 
 currently assigned to the string whose name is var$ 
 
@@ -220,9 +195,9 @@ quotation marks) . A string literal (constant) is a string enclosed
 within quotation marks. String literals are often used in PRINT 
 and INPUT statements - 
 
-100 PRINT "THIS IS A STRING LITERAL" 
+`100 PRINT "THIS IS A STRING LITERAL" `
 
-200 INPUT "X=", X 
+`200 INPUT "X=", X `
 The quotation marks are not printed with the string. BASIC also 
 permits the use of string variables. String values are assigned to 
 string variables using the LET (or Implied LET) and INPUT commands. 
@@ -264,11 +239,15 @@ example, references the characters occupying positions I through
 J inclusive/ where I and J are evaluated to character positions 
 in the string and I is less than or equal to J. 
 
-For example, assume that A$="ABCDEFG" , then 
-PRINT A$ yields ABCDEFG 
-PRINT A$(5) yields EFG 
-PRINT A$(2,6) yields BCDEF 
-PRINT A$(l,l) yields A 
+For example, assume that A$="ABCDEFG" , then
+
+`PRINT A$ yields ABCDEFG` 
+
+`PRINT A$(5) yields EFG `
+
+`PRINT A$(2,6) yields BCDEF` 
+
+`PRINT A$(l,l) yields A `
 
 ### DESTINGATION STRINGS 
 
@@ -338,14 +317,12 @@ mathematical calculations immediately, without the necessity of
 writing a program. An instruction used as both a statement and 
 a command: 
 
->10 PRINT A,B This is a statement in a BASIC program. Upon 
-
+`10 PRINT A,B` This is a statement in a BASIC program. Upon 
 encountering line 10, a BASIC program will 
 print the values of variables A and B. 
 
->PRINT A,B This is a command. The current values of A 
-
-and B will be printed immediately after a +. 
+`PRINT A,B` This is a command. The current values of A 
+and B will be printed immediately. 
 
 ### COMMANDS 
 
@@ -355,7 +332,6 @@ trol commands several BASIC instructions which can be used as
 commands are denoted in the list of statements. 
 
 AUTO vail, vail starts automatically supplying line numbers. 
-
 vail specifies the first line number value 
 and val2 specifies the increment between 
 successive line number values. If val2 is 
@@ -368,34 +344,30 @@ pending FORs or GOSUBs and undimensions any
 array and string variables. 
 
 DEL vail, val2 
-
-LIST vail, val2 
-
-RUN vail 
-
-SCR 
-
-HIMEM = (expr) 
-
-LOMEM = (expr) 
-
 erases from the program all lines numbered 
 from vail to val2 inclusive. If val2 is 
-omitted , just one line (vail) is DELeted. 
+omitted , just one line (vail) is DELeted.
 
+LIST vail, val2 
 displays all program statements on lines 
 numbered from vail to val2. If val2 is 
 omitted, just line vail is displayed. If 
 both vail and val2 are omitted, the entire 
 program is LISTed. 
 
+RUN vail 
 does a CLR then initiates program execution 
 beginning at line vail* If vail is omitted, 
 then program execution starts at the lowest 
 numbered line. 
 
+SCR 
 SCRatches (DELetes) the entire program. 
 Nothing is saved. 
+
+HIMEM = (expr) 
+
+LOMEM = (expr) 
 
 sets the high memory boundary for user pro- 
 grams (in decimal) . Initializes to 4096. 
@@ -409,13 +381,13 @@ user programs.
 Those BASIC instructions that can also be used as commands are 
 denoted with a "C" in the left margin. 
 
-C LET vav - expr or var = expr (Implied LET) 
+C `LET` vav - expr or var = expr (Implied LET) 
 
 LET evaluates expr and asigns the resultant value to 
 vav. Use of the word LET is optional. Variables may 
 be of any type (string, array, numeric) . 
 
-INPUT item 
+`INPUT` item 
 
 An item may be any kind of variable name (string, array, 
 numeric) . An INPUT statement may contain several items 
@@ -432,13 +404,13 @@ response. If an INPUT statement contains one or more
 string variables, the responses must be separated with a 
 + (commas not allowed) . 
 
-Examples: INPUT A 
+Examples: `INPUT A` 
 
-INPUT A,B,C$,D(2) 
+`INPUT A,B,C$,D(2)` 
 
-INPUT "ENTER A, A$ ,8(3) " , A,A$,B(3) 
+`INPUT "ENTER A, A$ ,8(3) " , A,A$,B(3) `
 
-C PRINT item(s) 
+C `PRINT` item(s) 
 
 The item may be any kind of variable name, an expression, 
 or a message to be printed. A message must be enclosed 
@@ -458,22 +430,23 @@ tile next PRINT statement to be executed will begin print-
 ing exactly where the present one stopped. A terminating 
 comma is illegal. 
 
-Examples: PRINT A,C$,D(2) 
+Examples: `PRINT A,C$,D(2)` 
 
-PRINT "message" ;A,; "message" ; 
-PRINT •"A$=";A$;" — END" 
+`PRINT "message" ;A,; "message" ;` 
 
-C TAB (expr) 
+`PRINT "A$=";A$;" — END" `
+
+C `TAB` (expr) 
 
 Prints the number of spaces equal to the value of expr 
 (Modulo 256) . 
 
-Examples: TAB 20: PRINT "Hello" 
-PRINT A;: TAB 20:PRINT B 
+Examples: `TAB 20: PRINT "Hello" `
+`PRINT A;: TAB 20:PRINT B `
 
-FOR var = exprl TO expr2 STEP expr3 
+`FOR` var = exprl `TO` expr2 `STEP` expr3 
 
-NEXT var 
+`NEXT` var 
 
 The FOR and NEXT statements form a pair. The FOR state- 
 ment sets a numeric variable (var) equal to the value of 
@@ -486,13 +459,16 @@ from the statement following the FOR. If STEP expr3 is
 omitted from the FOR statement, then expr 3 is assumed to 
 be +1. 
 
-Examples: FOR 1= 1 TO 100 
+Examples: `FOR 1= 1 TO 100 `
 
-' FOR A= 100 TO 1 STEP -5 
-NEXT I 
-NEXT I, J 
+`FOR A= 100 TO 1 STEP -5 `
 
-C IF (expr) THEN statement IF (expr) THEN line number 
+`NEXT I `
+
+`NEXT I, J` 
+
+C `IF` (expr) `THEN` statement 
+C `IF` (expr) `THEN `line number 
 
 If the value of the expression is zero no further action 
 is taken and execution continues with the next statement 
@@ -503,21 +479,22 @@ of a statement) . This instruction can be used as a com-
 mand only if the instructions following THEN are also 
 commands . 
 
-Examples: IF A=B THEN C=l 
+Examples: `IF A=B THEN C=l `
 
-IF (A=B AND C=D) THEN 50 
-IF NOT (A>4) THEN END 
+`IF (A=B AND C=D) THEN 50 `
+`IF NOT (A>4) THEN END `
 
-C GOTO expr 
+C `GOTO` expr 
 
 GOTO branches to the line number which equals expr. 
 
-Examples: GOTO 100 
-GOTO A 
-GOTO (A+B/2) 
+Examples: `GOTO 100` 
+`GOTO A `
+`GOTO (A+B/2)` 
 
-GOSUB expr 
-RETURN 
+`GOSUB` expr 
+
+`RETURN `
 
 GOSUB and RETURN form a pair. GOSUB branches to the line 
 number which equals expr. RETURN causes a branch to the 
@@ -528,7 +505,7 @@ Examples: GOSUB 100
 GOSUB A 
 RETURN 
 
-C DIM varl (exprl) , var2 (expr2) ... 
+C `DIM` varl (exprl) , var2 (expr2) ... 
 
 DIMensions an array or string named varl to the value 
 of exprl, an array or string named varl to the value 
@@ -540,7 +517,7 @@ Examples: DIM A (100)
 
 DIM A$(20) ,B$(10) ,C(50) 
 
-C REM text 
+C `REM` text 
 
 REMark lets the user insert comments in a program without 
 affecting the execution of the program. The comments 
@@ -550,11 +527,11 @@ listing the program.
 
 Example: REM THIS IS A REMARK 
 
-END 
+`END` 
 
 END stops execution of the program. 
 
-POKE exprl, expr2 
+`POKE` exprl, expr2 
 
 Puts the value of expr2 (decimal- must be between zero 
 and 255 inclusive) into the memory location (decimal) 
@@ -565,7 +542,7 @@ Examples: POKE 4,64 stores 64 in location 4
 POKE -2048,55 stores 55 in location -2048 
 (-2048 = D000 (HEX)) 
 
-### CALL expr 
+`CALL` expr 
 
 CALL does a JSR to the memory location whose address is 
 equal to the value of the expr (decimal) . This state- 
@@ -577,93 +554,72 @@ ment.
 Examples: CALL 64 
 CALL A 
 
-
-
 NOTE*** Apple BASIC allows putting several statements on one 
 
 line number. Each statement must be separated using a 
 colon ( :) . 
 
-
-
-13 
-
-
-
-APPLE BASIC ERROR MESSAGES 
-
-
+### APPLE BASIC ERROR MESSAGES 
 
 *** SYNTAX 
-*** > 32767 ERR 
-
-*** >255 ERR 
-
-*** BAD BRANCH ERR 
-
-*** BAD RETURN ERR 
-
-*** BAD NEXT ERR 
-
-*** >8 GOSUBS ERR 
-*** >8 FORS ERR 
-*** END ERR 
-*** MEM FULL ERR 
-
-*** TOO LONG ERR 
-*** DIM ERR 
-
-*** RANGE ERR 
-*** STR OVFL ERR 
-
-*** STRING ERR 
-RETYPE LINE 
-
-
-
 Results from a syntactic or typing error. 
 
+*** > 32767 ERR 
 A value entered or calculated was less 
-than -32767 or greater than 32767 • 
+than -32767 or greater than 32767. 
 
+*** >255 ERR 
 A value restricted to the range to 255 
-was outside that range. 
+was outside that range.
 
+*** BAD BRANCH ERR 
 Results from an attempt to branch to a 
 non-existant line number. 
 
+*** BAD RETURN ERR 
 Results from an attempt to execute more 
-RETURNS than previously executed GOSUBs. 
+RETURNS than previously executed GOSUBs.
 
+*** BAD NEXT ERR 
 Results from an attempt to execute a NEXT 
 statement for which there was not a 
-corresponding FOR statement. 
+corresponding FOR statement.
 
+*** >8 GOSUBS ERR 
 Results from more than 8 nested GOSUBs. 
 
-Results from more than 8 nested FOR loops. 
+*** >8 FORS ERR 
+Results from more than 8 nested FOR loops.
 
-The last statement executed was not an END. 
+*** END ERR 
+The last statement executed was not an END.
 
+*** MEM FULL ERR 
 The memory needed for the program has 
 exceeded the memory size allotted. 
 
+*** TOO LONG ERR 
 Results from too many nested parentheses. 
 
+*** DIM ERR 
 Results from an attempt to DIMension a 
 string array which has been previously 
-dimensioned. 
+dimensioned
 
+*** RANGE ERR 
 An array or string subscript was larger than 
 the DIMensioned value or smaller than 1. 
 
+*** STR OVFL ERR 
 The number of characters assigned to a 
 string exceeded the DIMensioned value for 
 that string. 
 
+*** STRING ERR 
 Results from an attempt to execute an 
 illegal string operation. 
 
+RETYPE LINE 
 Results from illegal data being typed in 
 response to an INPUT statement. This message 
 also requests that the illegal item be 
@@ -671,10 +627,4 @@ retyped.
 
 A backslash results when more than 128 
 consecutive characters are entered without 
-an intervening 4- . 
-
-
-
-14 
-
-
+an intervening CR. 
