@@ -86,11 +86,9 @@ POKE is added to access the basic memory. Like for peek, negative values access 
 
 SET is a general command changing internal interpreter settings: implemented so far is the command group 1 trigged by set 1, x. set 1, 1 sets a program saved in EEPROM to autorun on Arduino, set 1, 0 sets the program back to normal mode, set 1, 255 removes the program flag and makes it unloadable. The prototype LCD code uses set 2, x and set 3, x. More to come soon.
 
-For further information, please look at: [https://github.com/slviajero/tinybasic/wiki](https://github.com/slviajero/tinybasic/wiki)
-
 ## Target machines and compilation
 
-No makefile or headers are provided. All is in one C file, function definitions are in a initial section in the code. On Mac und Linux the definition #undef ARDUINO has to be used. With this putchar and getchar are the only functions in the standard library for input and output. #define ARDUINO replaces these functions with Serial.write and Serial.read for the arduino. The code can be directly compiled in the arduino ide with the build in C++ compiler. The standard serial library costs 180 bytes RAM and 1 kB of flash memory. It is the single biggest library on an arduino. Current arduino code size is 8 kB, memory demand is 1.2 kB for a 512 byte basic memory. My mein test system is a Arduino Uno, 16 kB flash, 2 kB memory. Other devices I have tested can be found in [Tested Hardware](https://github.com/slviajero/tinybasic/wiki/Tested-Hardware-Platforms). 
+No makefile or headers are provided. All is in one C file, function definitions are in a initial section in the code. On Mac und Linux the definition #undef ARDUINO has to be used. With this putchar and getchar are the only functions in the standard library for input and output. #define ARDUINO replaces these functions with Serial.write and Serial.read for the arduino. The code can be directly compiled in the arduino ide with the build in C++ compiler. The standard serial library costs 180 bytes RAM and 1 kB of flash memory. It is the single biggest library on an arduino. See the article on memory in this Wiki for more information. My main test system is a Arduino Uno, 16 kB flash, 2 kB memory. Other devices I have tested can be found in [Tested Hardware](https://github.com/slviajero/tinybasic/wiki/Tested-Hardware-Platforms). 
 
 ## Interpreter architecture
 
