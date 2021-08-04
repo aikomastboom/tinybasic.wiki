@@ -18,6 +18,7 @@ Concepts taken over from one of the two which are unusual for a modern BASIC int
 * The TAB statement has been implemented from Apple 1 BASIC to print tables. 
 
 Addons which are neither in Palo Alto nor in Apple 1 BASIC are
-* FRE(-1) is the length of the EEPROM (if the system has one)
-* PEEK and POKE for negative values access the EEPROM 
+* FRE(-1) is the length of the EEPROM (if the system has one).
+* PEEK and POKE for negative values access the EEPROM.
+* SQR() calculates an integer square root.
 
