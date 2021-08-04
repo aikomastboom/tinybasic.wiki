@@ -16,3 +16,8 @@ Concepts taken over from one of the two which are unusual for a modern BASIC int
 * The @() array from Palo Alto has been ported. This array allows access to the free memory as one big array. 
 * Steve Wozniak's string and substring syntax has been implemented (see the Apple 1 manual for details).
 * The TAB statement has been implemented from Apple 1 BASIC to print tables. 
+
+Addons which are neither in Palo Alto nor in Apple 1 BASIC are
+* FRE(-1) is the length of the EEPROM (if the system has one)
+* PEEK and POKE for negative values access the EEPROM 
+
