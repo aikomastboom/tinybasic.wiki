@@ -16,13 +16,15 @@ FOR loop stack: 34 bytes
 
 GOSUB stack: 10 bytes
 
-Arithmetic variables: 6 bytes
+Arithmetic variables: 8 bytes
 
 Token and erros: 4 bytes
 
 Intepreter state: 1 byte
 
 Random number generator: 2 bytes
+
+String/Array heap control: 2 bytes.
 
 Output flag: 1 byte.
 
@@ -42,18 +44,22 @@ Theoretical maximum memory is 32kB as some of the objects used in program storag
 
 ## Program memory
 
-With all features included (FOR/NEXT, GOSUB, DUMP, RND/SQR, EEPROM, LCD) and the standard serial code linked the Arduino UNO code uses 12 kB and can be uploaded to a 168 comfortably. The optional features can be switched off to save memory
+With all features included (FOR/NEXT, GOSUB, DUMP, RND/SQR, EEPROM, LCD) and the standard serial code linked the Arduino code uses 15.5 kB. It is too big for a 168 but fits nicely into an Uno. The optional features can be switched off to save memory
 
-LCD: 890 bytes
+EEPROM: 834 bytes
 
-EEPROM: 700 bytes
+FOR/NEXT: 804 bytes
 
-FOR/NEXT: 900 bytes
+LCD: 712 bytes
 
-GOSUB: 100 bytes
+SQR/RND: 176 bytes
 
-SQR/RND: 150 bytes
+GOSUB: 144 bytes
 
-DUMP: 60 bytes
+DUMP: 130 bytes
 
-The fully reduced executable only needs 9.2 kB. This is still too large for an Attiny. 
+The fully reduced executable needs 12.4 kB. This is still too large for an Attiny. 
+
+Using Picoserial saves another 504 bytes of program memory.
+
+The main driver for code size are the Apple 1 features of string handling. They are powerful and require a complex code. 
