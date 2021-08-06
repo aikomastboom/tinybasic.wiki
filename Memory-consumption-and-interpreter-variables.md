@@ -52,13 +52,11 @@ FOR/NEXT: 804 bytes
 
 LCD: 712 bytes
 
-SQR/RND: 176 bytes
-
 GOSUB: 144 bytes
 
 DUMP: 130 bytes
 
-The fully reduced executable needs 12.4 kB. This is still too large for an Attiny. 
+The fully reduced executable needs 12.6 kB. This is still too large for an Attiny. 
 
 Using Picoserial saves another 504 bytes of program memory.
 
