@@ -1,21 +1,20 @@
-Tinybasic implements the full language definitions of the legendary  [Palo Alto BASIC](https://github.com/slviajero/tinybasic/wiki/Unforgotten---Dr.-Wang's-Palo-Alto-BASIC) from 1976 Dr. Dobbs Magazine and the full [Apple 1 BASIC ](https://github.com/slviajero/tinybasic/wiki/The-original-Apple-1-BASIC-manual) as much as it makes sense on an Arduino or another modern platform. 
+Stefan's Tinybasic implements the full language definitions of the legendary  [Palo Alto BASIC](https://github.com/slviajero/tinybasic/wiki/Unforgotten---Dr.-Wang's-Palo-Alto-BASIC) from 1976 Dr. Dobbs Magazine and the full [Apple Integer BASIC ](https://github.com/slviajero/tinybasic/wiki/The-original-Apple-1-BASIC-manual). 
 
-Main differences to Palo Alto BASIC are 
-* SIZE is replaced by FRE(0). 
-* STOP is replaced by END. 
+Main differences to Palo Alto BASIC are  
 * \# is replaced by <>. 
-* The language is tokenising all programs.
 * (Almost) all commands can be executed interactively.
 
 Main differences to Apple 1 BASIC are
+* \# is replaced by <>.
 * The AUTO and DEL editor commands are not implemented (yet).
-* SCR is replaced by NEW. 
-* HIMEM and LOWMEM are useless on an Arduino and are not ported.
+* HIMEM and LOMEM exist as constants but cannot be assigned.
+* String variables can be two letter like arrays and conventional variable.
+* Apple integer BASIC had an odd feature. Using an array or string variable without subscripts would evaluate to the first element of the object. This has been removed. 
 
 Concepts taken over from one of the two which are unusual for a modern BASIC interpreter are
 * The @() array from Palo Alto has been ported. This array allows access to the free memory as one big array. 
-* Steve Wozniak's string and substring syntax has been implemented (see the Apple 1 manual for details).
-* The TAB statement has been implemented from Apple 1 BASIC to print tables. 
+* Steve Wozniak's string and substring syntax has been implemented (see the Apple 1 manual for details). It is an elegant way of dealing with strings at the price of making string arrays impossible.
+* The TAB statement has been implemented from Apple Integer BASIC to print tables. 
 * GOTO LINENUMBER switches on RUN mode.
 
 Addons which are neither in Palo Alto nor in Apple 1 BASIC are
@@ -23,6 +22,8 @@ Addons which are neither in Palo Alto nor in Apple 1 BASIC are
 * PEEK and POKE for negative values access the EEPROM.
 * SQR() calculates an integer square root.
 * Arduino I/O functions implemented. 
+* @$ is a string variable containing the input buffer. 
+* &() is an array accessing the EEPROM of an Arduino as one single array just like @() does on Palo Alto BASIC.
 
 
 
