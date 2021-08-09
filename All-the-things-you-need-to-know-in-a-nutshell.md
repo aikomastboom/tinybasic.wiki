@@ -3,11 +3,11 @@
 ## The idea
 My attempt to create a small basic interpreter from scratch using frugal programming techniques and minimal memory. The project was inspired by Steve Wozniak's statement that the Apple 1 basic interpreter was the biggest challenge in his professional life. Bill Gates also had started his career and hir fortune by writing a basic interpreter for the Altair microcomputer. 
 
-The program is written in C but only putchar and getchar are used from the libraries. All other code is done by hand. The C stack is not used for arithemtic or runtime pruposes to keep it minimal. The interpreter uses a set of global variables, an own stack and a static memory and variable array to emulate the low memory environment of the early microcomputers. 
+The program is written in C but only putchar and getchar are used from the libraries. All other code is done by hand. The C stack is not used for arithemtic or runtime pruposes to keep it minimal. The interpreter uses a set of global variables, an own stack and a static memory array to emulate the low memory environment of the early microcomputers. 
 
-Arithmetic is 16 bit. The full set of logical expresssions with NOT, AND, OR is implemented C style. Conditions are part of the arithemtic and not separate like in many basic dialects. This makes the call stack of the recursive descent deeper but simplifies other code. To reduce the memory footprint of this part of the runtime code no arguments are passed in the C functions. Instead, an own multi purpose 16 bit stack is added. 
+Arithmetic is 16 bit. The full set of logical expresssions with NOT, AND, OR is implemented C style. Conditions are part of the arithemtic and not separate like in many basic dialects. This makes the call stack of the recursive descent deeper but simplifies other code. To reduce the memory footprint an own multi purpose 16 bit stack is added. 
 
-Memory access is strictly 16bit and 8bit. For memory, stack and variable access, array logic is used and not C pointers. This allows all pointers to be short integers which can be stored on the arithmetic stack if needed. 
+Memory access is strictly 16bit and 8bit. For memory, stack and variable access, array logic is used and not C pointers. This allows all pointers to be short integers which can be stored on the arithmetic stack if needed. An exception is string handling. 
 
 The interpreted can be compiled with standard gcc on almost any architecture or in the Arduino IDE.
 
@@ -22,11 +22,11 @@ See also:
 
 16bit arithmetic with a range -32768 to 32767 
 
-26 integer variable A-Z stored in a static array
+26 integer variable A-Z stored in a static array. In addition a heap of dynamic variables is added like in Apple Integer BASIC. Variable names can be A-Z[0-9] for variables, strings and arrays. 
 
-A single array @() exists and gives access to the entire fre memory. (See Dr. Wang BASIC in my Wiki).
+A single array @() exists and gives access to the entire fre memory. (See Dr. Wang BASIC in my Wiki). On an Arduino &() has a similar purpose. It gives access to the EEPROM.
 
-Dynamic variables and strings are in preparation right now.
+Strings have to be dimensioned with the DIM statement and are placed on the heap. @$ is a predefined string. It is stored in the same memory location as the input buffer and overwritten on user input.
 
 Expressions include basic arithmetic, conditions and logical operators AND, OR, NOT.
 
@@ -38,53 +38,55 @@ SQR is an approximate square root. It is exact for perfect squares.
 
 RND is a 16 bit constant seed random number generator which always delivers the same sequence.
 
-FRE takes a dummy argument and has the value of the rest of the core basic memory.
+FRE takes a dummy argument and has the value of the rest of the core basic memory. Negative values of the argument mean EEPROM (see PEEK and POKE).
 
-PEEK access to memory works in a standard way. On an arduino, negative values of the argument access the EEPROM.
+PEEK access to memory works in a standard way. On an Arduino, negative values of the argument access the EEPROM.
 
-Basic statements are PRINT, INPUT, LET, IF THEN, GOTO, FOR TO STEP - NEXT - BREAK, GOSUB - RETURN.
+Basic statements taken from Palo Alto BASIC are PRINT, LET, INPUT, IF - THEN, GOTO, FOR - TO - STEP - NEXT - BREAK, GOSUB - RETURN, STOP.
 
-PRINT is pretty standard, printed objects are concatenated without spaces.
+PRINT is pretty standard. Palo Alto BASIC's # notation for formatting is added.
 
-INPUT is standard with one string and a variable list. Entering # as first character of input end the program (Arduino and Unix).
+LET is standard and can be ommited for assignments. 
 
-LET is standard and can be ommited. 
+INPUT is standard. Entering # as first character of input end the program (Arduino and Unix).
 
-IF THEN is standard, THEN allows a line number or a statement as an argument.
+IF THEN is standard, THEN allows a line number or a statement as an argument. THEN can also be omitted.
 
 GOTO expects an expression, evaluates it and then jumps to the line number. This is similar to the old small basic variants.
 
-FOR TO STEP NEXT is implemented with a maximum nesting size of 4. STEP 0 is legal and generates an infinite loop.
+FOR TO STEP NEXT is implemented with a maximum nesting size of 4. STEP 0 is legal and generates an infinite loop. Array elements cannot be used as control variables in FOR to reduce complexity. It is recommended to use the static single digit variables A-Z for this purpose for performance reasons.
 
-BREAK is "apocryphal" and not generally found in basic. It can be used to abort a FOR loop in the middle, clearing the stack.
+BREAK is "apocryphal" and not generally found in basic. It can be used to abort a FOR loop in the middle, clearing the FOR stack.
 
-GOSUB, RETURN work in a standard way but GOSUB accepts expressions like GOTO (it is the same function).
+GOSUB, RETURN work in a standard way but GOSUB accepts expressions like GOTO (it is the same function). GOSUB stack depth is 4 by default.
 
 Program control statements include RUN, CLR, NEW, LIST, DUMP, SAVE, LOAD. 
 
-RUN starts the program. It has no argument. Running programs on an Arduino can be interrupted using #. This is not implemented on Unix. 
+RUN starts the program. It has maximum one argument. Running programs on an Arduino can be interrupted using #. This is not implemented on Unix. 
 
 CLR sets all variable to zero.
 
 NEW sets all variables to zero and deletes the entire program.
 
-LIST doesn't allow an argument - only full listing is supported.
+LIST allows maximum 2 arguments separated by commas (beginning line, end line).
 
-DUMP prints the initial section of the memory as a decimal dump.
+DUMP prints the memory as a decimal dump. It allows a maximum  two arguments to specify the memory range.
 
-END ends a program and preserves the interpreter state completely. It is more like STOP in standard basic. STOP is not implemented.
+END ends a program and preserves the interpreter state completely. It is more like STOP in standard basic. SCR is a synonym of END.
 
-CONT restarts the program where it ended, using only the here variable. 
+CONT restarts the program where it ended, using only the here variable - (buggy, has to be rewritten).
 
-REM is a comment but behaves different than in other BASICs. It requires one string argument. This is because the tokenizer will try to tokenize every command and the only way to store characters in a program is to convert them into the internal string format.
+REM is a comment but behaves different than in other BASICs. The tokenizer tries to interpret the REM string which may change its format. I recommend to use string constants in REM.
 
-SAVE on the arduino writes a program to the EEPROM, LOAD reloads it. An EEPROM autorun feature is planned. On other platforms a file "file.bas" is read or written for an ASCII output of the program. This is rudimentary and not well tested. Move the test file "euler9.bas" to "file.bas" to try it out.
+SAVE on the arduino writes a program to the EEPROM, LOAD reloads it. An EEPROM autorun feature is added. On other platforms a file "file.bas" is read or written for an ASCII output of the program. Move the test file "euler9.bas" to "file.bas" to try it out.
  
 DWRITE, DREAD, AWRITE, AREAD, PINM, and DELAY are the Arduino I/O functions.
 
 POKE is added to access the basic memory. Like for peek, negative values access the EEPROM.
 
-SET is a general command changing internal interpreter settings: implemented so far is the command group 1 trigged by set 1, x. set 1, 1 sets a program saved in EEPROM to autorun on Arduino, set 1, 0 sets the program back to normal mode, set 1, 255 removes the program flag and makes it unloadable. The prototype LCD code uses set 2, x and set 3, x. More to come soon.
+GET reads user input. It is non blocking only on the Arduino and returns one character in an integer variable. It can be assigned to a string (see Strings).
+
+SET is a general command changing internal interpreter settings: implemented so far is the command group 1 trigged by set 1, x. set 1, 1 sets a program saved in EEPROM to autorun on Arduino, set 1, 0 sets the program back to normal mode, set 1, 255 removes the program flag and makes it unloadable. The prototype LCD code uses set 2, x and set 3, x. 
 
 ## Target machines and compilation
 
@@ -104,11 +106,13 @@ x, y: 16 bit accumulators.
 
 xc, yc: 8 bit accumulators.
 
+z: a union type as a combined 16/8 bit accumulator.
+
 here, here2 and here3: program memory pointes implemented as 16 bit integers.
 
 ir: a general character pointer for the internal string operations.
 
-FOR and GOSUB have own shallow stacks.
+FOR and GOSUB have own shallow stacks controlled by constants.
 
 The intepreter is written in 3 layers
 
@@ -118,7 +122,11 @@ Layer 1: lexical analysis, storing and retrieving programs, expression evaluatio
 
 Layer 2: Statements, control commands and the statement loop.
 
-Arduino I/O: DWRITE, DREAD, AWRITE, AREAD, PINM, and DELAY 
+## Strings
+
+Strings are implemented Apple Integer BASIC style. See the manual in this Wiki for more details. In expressions strings can be mixed with numbers (sometimes). This is unusual. `a$=a` assigns the character value of `a` to the first element of the string. `a=a$(1)` also works. Strings can be used as character arrays. The implicit character type is signed which is not surprising as the basic type in C is `signed character`. I recommend to use this feature only in simple assignments.
+
+## Arduino I/O: DWRITE, DREAD, AWRITE, AREAD, PINM, and DELAY 
 
 Syntax of the Arduino functions: 
 
@@ -138,4 +146,4 @@ The pin value is never checked for validity on the BASIC level. For all analog f
 
 ## Weaknesses and know bugs
 
-Error handling is rudimentay. Many things are allowed that should be forbidden. This is an anarchic piece of software.
+Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software.
