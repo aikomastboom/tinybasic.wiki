@@ -43,6 +43,10 @@ After this you can add the command to the statement loop by adding a case statem
 
 ## The heap
 
-Variables are put on a heap that growth from the to the memory downward. `bmalloc` and `bfind` do this job for you. Search of a variable is done by using _xc_ and _yc_ to identify the variable and the token value to identify the type. Each variable on the heap needs at least 3 bytes for this header. For strings and arrays the header is followed by the byte length of the object while variables store the value of the integer directly. `bfind` scans the variable table using the size information. If you add commands, avoid using the heap functions directly. The set/get[variable, array, string] functions are a better ways of doing this. 
+Variables are put on a heap that growth from the to the memory downward. `bmalloc` and `bfind` do this job for you. Search of a variable is done by using _xc_ and _yc_ to identify the variable and the token value to identify the type. Each variable on the heap needs at least 3 bytes for this header. For strings and arrays the header is followed by the byte length of the object while variables store the value of the integer directly. `bfind` scans the variable table using the size information. If you add commands, avoid using the heap functions directly. The set/get[variable, array, string] functions are a better ways of doing this. Use `DUMP` to see what happens if you add variables.
+
+## The program storage
+
+Programs are always tokenized. This means that all keywords, the line number ...
 
 
