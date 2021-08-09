@@ -25,5 +25,18 @@ Addons which are neither in Palo Alto nor in Apple 1 BASIC are
 * @$ is a string variable containing the input buffer. 
 * &() is an array accessing the EEPROM of an Arduino as one single array just like @() does on Palo Alto BASIC.
 
+**Palo Alto BASIC Language set:**
 
+PRINT, LET, INPUT, GOTO, GOSUB, RETURN, IF, FOR, TO, NEXT, STOP, LIST, NEW, RUN, ABS, RND, SIZE, REM, static Variables A-Z, @()
+
+**Apple Integer BASIC add ons:**
+
+NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, SCR, LOMEM, HIMEM, TAB, THEN, POKE, dynamic variables A-Z[0-9], strings A-Z
+
+**Stefan's add ons**
+
+SQR, FRE, DUMP, SAVE, LOAD, GET, SET, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY
+
+
+ 
 
