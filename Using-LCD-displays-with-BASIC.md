@@ -23,7 +23,7 @@ The LCD driver code in the BASIC code emulates a simple terminal. It handles scr
 * Control O = 15: turns off the cursor symbol.
 * Delete = 127: deletes one character and sets the cursor one position back.
 
-This is the minimum of cursor control for a terminal. 
+This is the minimum of cursor control for a terminal. PRINT, INPUT and program editing work well with this minimal terminal. PUT can be used to send any on the commands and create clean display output. 
 
  
 
