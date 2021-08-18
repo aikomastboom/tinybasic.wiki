@@ -20,13 +20,17 @@ See also:
 
 ## Language features in a nutshell
 
+The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC offered as an add on to the Apple 1.
+
 16bit arithmetic with a range -32768 to 32767 
 
-26 integer variable A-Z stored in a static array. In addition a heap of dynamic variables is added like in Apple Integer BASIC. Variable names can be A-Z[0-9] for variables, strings and arrays. 
+26 integer variable A-Z stored in a static array. In addition a heap of dynamic variables is added like in Apple Integer BASIC. Variable names can be A-Z[0-9] for variables, strings and arrays. Arrays need to be created with DIM. Array indices start with 1. They can be as big as the memory permits.
 
-A single array @() exists and gives access to the entire fre memory. (See Dr. Wang BASIC in my Wiki). On an Arduino &() has a similar purpose. It gives access to the EEPROM.
+A single array @() gives access to the entire fre memory. (See Dr. Wang BASIC in my Wiki). On an Arduino &() has a similar purpose. It gives access to the EEPROM. These arrays do not have to be created with DIM.
 
 Strings have to be dimensioned with the DIM statement and are placed on the heap. @$ is a predefined string. It is stored in the same memory location as the input buffer and overwritten on user input.
+
+Assess to the static vars A-Z, the string @$, and the array @() is approximately 30% faster than to the objects stored on the heap.
 
 Expressions include basic arithmetic, conditions and logical operators AND, OR, NOT.
 
@@ -44,7 +48,7 @@ PEEK access to memory works in a standard way. On an Arduino, negative values of
 
 Basic statements taken from Palo Alto BASIC are PRINT, LET, INPUT, IF - THEN, GOTO, FOR - TO - STEP - NEXT - BREAK, GOSUB - RETURN, STOP.
 
-PRINT is pretty standard. Palo Alto BASIC's # notation for formatting is added.
+PRINT is standard. Palo Alto BASIC's # notation for formatting is added.
 
 LET is standard and can be ommited for assignments. 
 
@@ -84,13 +88,15 @@ DWRITE, DREAD, AWRITE, AREAD, PINM, and DELAY are the Arduino I/O functions.
 
 POKE is added to access the basic memory. Like for peek, negative values access the EEPROM.
 
-GET reads user input. It is non blocking only on the Arduino and returns one character in an integer variable. It can be assigned to a string (see Strings).
+GET reads user input. It is non blocking only on the Arduino and returns one character in an integer variable. Strings or arrays cannot be used here. 
+
+PUT writes one character. Its argument is an integer variable. It is mostly intended for control characters. 
 
 SET is a general command changing internal interpreter settings: implemented so far is the command group 1 trigged by set 1, x. set 1, 1 sets a program saved in EEPROM to autorun on Arduino, set 1, 0 sets the program back to normal mode, set 1, 255 removes the program flag and makes it unloadable. set 2, 1 sets the output device to the LCD display (see the LCD page for more information), set 2, 0 sets it back to serial mode. set 4, 1 activates a PS2 keyboard as input device, set 4, 0 sets this flag back to serial (see the keyboard page for details). 
 
 ## Target machines and compilation
 
-No makefile or headers are provided. All is in one C file, function definitions are in a initial section in the code. On Mac und Linux the definition #undef ARDUINO has to be used. With this putchar and getchar are the only functions in the standard library for input and output. #define ARDUINO replaces these functions with Serial.write and Serial.read for the arduino. The code can be directly compiled in the arduino ide with the build in C++ compiler. The standard serial library costs 180 bytes RAM and 1 kB of flash memory. It is the single biggest library on an arduino. See the article on memory in this Wiki for more information. My main test system is a Arduino Uno, 16 kB flash, 2 kB memory. Other devices I have tested can be found in [Tested Hardware](https://github.com/slviajero/tinybasic/wiki/Tested-Hardware-Platforms). 
+No makefile or headers are provided. All is in one C file, function definitions are in a initial section in the code. With this putchar and getchar are the only functions in the standard library for input and output. #define ARDUINO replaces these functions with Serial.write and Serial.read for the arduino. The code can be directly compiled in the arduino ide with the build in C++ compiler. The standard serial library costs 180 bytes RAM and 1 kB of flash memory. It is the single biggest library on an arduino. See the article on memory in this Wiki for more information. My main test system is a Arduino Uno, 32 kB flash, 2 kB memory. Other devices I have tested can be found in [Tested Hardware](https://github.com/slviajero/tinybasic/wiki/Tested-Hardware-Platforms).
 
 ## Interpreter architecture
 
@@ -108,7 +114,7 @@ xc, yc: 8 bit accumulators.
 
 z: a union type as a combined 16/8 bit accumulator.
 
-here, here2 and here3: program memory pointes implemented as 16 bit integers.
+here, top, himem: program memory pointes implemented as 16 bit integers.
 
 ir: a general character pointer for the internal string operations.
 
@@ -146,4 +152,4 @@ The pin value is never checked for validity on the BASIC level. For all analog f
 
 ## Weaknesses and know bugs
 
-Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software.
+Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. Argument checking after NEXT in nested FOR loops is broken. There are many small inconsistencies.
