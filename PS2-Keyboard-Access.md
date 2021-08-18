@@ -1,6 +1,6 @@
 ## Keyboard code
 
-A standard PS2 keyboard can be connected using the PS2 library. This is a nice page explaining how it is done https://www.instructables.com/Connect-PS2-Keyboard-to-Arduino/
+A standard PS2 keyboard can be connected using the PS2 library. This is a nice page explaining how it is done https://www.instructables.com/Connect-PS2-Keyboard-to-Arduino/. More infos can be found on this page https://www.pjrc.com/teensy/td_libs_PS2Keyboard.html.
 
 PS2 keyboard use is tricky. Some newer keyboards PS2 keyboard do not recognise an Arduino as a PS2 host and try to switch to USB mode. Older PS2-only keyboard usually work well. Please make sure that the clock PIN of the keyboard is connected to an interrupt ready pin of the Arduino. See this page for details: https://www.arduino.cc/reference/de/language/functions/external-interrupts/attachinterrupt/
 
