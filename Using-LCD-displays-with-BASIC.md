@@ -10,6 +10,22 @@ To active the LCD code, the ARDUINOLCD has to be set in the initial section of t
 
 After upload and start of the program the Arduino communicates on the serial device. set 2, 1 activates LCD output, set 2, 0 switches back to serial. If the flag STANDALONE is set, output goes directly to the LCD. This only makes sense with a PS2 keyboard (https://github.com/slviajero/tinybasic/wiki/PS2-Keyboard-Access). 
 
+The LCD driver code in the BASIC code emulates a simple terminal. It handles scrolling down and cursor control. The following control characters are implemented
+
+* Control B = 2: sets the cursor in the top left corner of the LCD.
+* Control H = 8: sets the cursor back one character (but no delete).
+* Control I = 9: sets the cursor forward one character.
+* Control J = 10: line feed and carriage return. This is the standard new line character in the code. 
+* Control K = 11: line feed, no carriage return.
+* Control L = 12: form feed - clears the entire display, the buffer and positions the cursor top-left.
+* Control M = 13: positions the cursor at the beginning of the actual line. 
+* Control N = 14: turns on the cursor symbol.
+* Control O = 15: turns off the cursor symbol.
+* Delete = 127: deletes one character and sets the cursor one position back.
+
+This is the minimum of cursor control for a terminal. 
+
+ 
 
  
 
