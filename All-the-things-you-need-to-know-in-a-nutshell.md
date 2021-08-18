@@ -86,7 +86,7 @@ POKE is added to access the basic memory. Like for peek, negative values access 
 
 GET reads user input. It is non blocking only on the Arduino and returns one character in an integer variable. It can be assigned to a string (see Strings).
 
-SET is a general command changing internal interpreter settings: implemented so far is the command group 1 trigged by set 1, x. set 1, 1 sets a program saved in EEPROM to autorun on Arduino, set 1, 0 sets the program back to normal mode, set 1, 255 removes the program flag and makes it unloadable. The prototype LCD code uses set 2, x and set 3, x. 
+SET is a general command changing internal interpreter settings: implemented so far is the command group 1 trigged by set 1, x. set 1, 1 sets a program saved in EEPROM to autorun on Arduino, set 1, 0 sets the program back to normal mode, set 1, 255 removes the program flag and makes it unloadable. set 2, 1 sets the output device to the LCD display (see the LCD page for more information), set 2, 0 sets it back to serial mode. set 4, 1 activates a PS2 keyboard as input device, set 4, 0 sets this flag back to serial (see the keyboard page for details). 
 
 ## Target machines and compilation
 
