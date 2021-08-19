@@ -6,6 +6,8 @@ I used the second module to build a AIM 65 clone computer (http://www.obsoleteco
 
 To active the LCD code, the ARDUINOLCD has to be set in the initial section of the code and the connecting pins have to be defined. This uses 700 bytes of PROGMEM and 37 bytes of RAM for the LCD code itself plus row*columns bytes for the terminal buffer. 
 
+For the small shield standard definitions are included in the BASIC code. Set the LCDSHIELD macro in addition to the ARDUINOLCD macro. The buttons of the standard LCD shields are accessed reading analog input 14. This corresponds to A0 in the Arduino IDE. 
+
 ## Using an LCD as output device
 
 After upload and start of the program the Arduino communicates on the serial device. set 2, 1 activates LCD output, set 2, 0 switches back to serial. If the flag STANDALONE is set, output goes directly to the LCD. This only makes sense with a PS2 keyboard (https://github.com/slviajero/tinybasic/wiki/PS2-Keyboard-Access). 
