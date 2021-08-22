@@ -11,6 +11,8 @@ Mkr 1010 Wifi (no EEPROM, no Wifi): 28 kB BASIC memory (the MKR code is large)
 Generic ESP8266 (no EEPROM, no Wifi) 32 kB BASIC memory.
 (no PROGMEM on esp, not needed, we have more than enough RAM).
 
+Picoserial only tested / implemented on 328.
+
 ## Unix 
 
 MacOC X with gcc
