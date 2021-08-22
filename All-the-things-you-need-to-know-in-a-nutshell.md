@@ -148,8 +148,8 @@ Syntax of the Arduino functions:
 
 "DELAY time": time is measured in miliseconds, maximum delay is 32 seconds. 
 
-The pin value is never checked for validity on the BASIC level. For all analog functions the numeric pin values need to be known. No translation to the conventinal A0-Ax values is done. See https://www.arduino.cc/reference/de/language/functions/analog-io/analogwrite/ for more information.
+The pin value is never checked for validity on the BASIC level. For all analog functions the numeric pin values need to be known. No translation to the conventinal A0-Ax values is done. In general A0 is the next pin after the last digital pin. On an UNO it is 14 and on a Mega it is 54. See https://www.arduino.cc/reference/de/language/functions/analog-io/analogwrite/ for more information.
 
 ## Weaknesses and know bugs
 
-Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. Argument checking after NEXT in nested FOR loops is broken. There are many small inconsistencies.
+Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. Argument checking after NEXT in nested FOR loops is broken. There are many small inconsistencies. Picoserial doesn't work on a Mega. 
