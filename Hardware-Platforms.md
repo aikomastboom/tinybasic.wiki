@@ -15,4 +15,7 @@ Picoserial only tested / implemented on 328.
 
 ## Unix 
 
-MacOC X with gcc
+MacOS X with gcc
+
+Raspberry PI / raspbian
+
