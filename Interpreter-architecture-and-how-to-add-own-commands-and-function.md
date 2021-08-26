@@ -47,6 +47,20 @@ Variables are put on a heap that growth from the to the memory downward. `bmallo
 
 ## The program storage
 
-Programs are always tokenized. This means that all keywords, the line number ...
+Programs are always tokenized. This means that all keywords, the line number, constants and variable names are stored as tokens. Tokens are of type _signed char_. They are followed by a number of arguments. Examples for tokens in the store
+
+Constants like 13456: NUMBER LOWBYTE HIGHBYTE
+
+Line numbers: LINENUMBER LOWBYTE HIGHBYTE
+
+String: STRING LENGTH CHAR1 .. CHARn
+
+Variable: VARIABLE CHAR1 CHAR2
+
+Array: ARRAYVAR CHAR1 CHAR2 ( expression )
+
+Stringvariable: STRINGVAR CHAR1 CHAR2
+
+
 
 
