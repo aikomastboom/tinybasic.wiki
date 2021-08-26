@@ -35,7 +35,7 @@ NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, SCR, LOMEM, HIMEM, TAB, THEN, POKE, dyna
 
 **Stefan's add ons**
 
-SQR, FRE, DUMP, SAVE, LOAD, GET, PUT, SET, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, &() EEPROM array, @$ string
+SQR, FRE, DUMP, SAVE, LOAD, GET, PUT, SET, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, &() EEPROM array, @$ string
 
 
  
