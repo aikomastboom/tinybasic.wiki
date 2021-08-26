@@ -6,7 +6,7 @@ Uno with 328P (EEPROM and LCD Shield), Nano and Nano Wifi with 328 (EEPROM, no W
 
 Mega 2560 (EEPROM): 30 kB BASIC memory. 
 
-Mkr 1010 Wifi (no EEPROM, no Wifi): 28 kB BASIC memory (the MKR code is large)
+MKR 1010 Wifi (no EEPROM, no Wifi): 28 kB BASIC memory (the MKR code is large)
 
 Generic ESP8266 (no EEPROM, no Wifi) 32 kB BASIC memory.
 (no PROGMEM on esp, not needed, we have more than enough RAM).
@@ -17,5 +17,9 @@ Picoserial only tested / implemented on 328.
 
 MacOS X with gcc
 
-Raspberry PI / raspbian
+Raspberry PI / raspbian with gcc - Wiring library in preparation
+
+## Windows
+
+MINGW port investigated
 
