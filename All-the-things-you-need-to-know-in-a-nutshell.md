@@ -132,7 +132,7 @@ Layer 2: Statements, control commands and the statement loop.
 
 Strings are implemented Apple Integer BASIC style. See the manual in this Wiki for more details. In expressions strings can be mixed with numbers (sometimes). This is unusual. `a$=a` assigns the character value of `a` to the first element of the string. `a=a$(1)` also works. Strings can be used as character arrays. The implicit character type is signed which is not surprising as the basic type in C is `signed character`. I recommend to use this feature only in simple assignments.
 
-## Arduino I/O: DWRITE, DREAD, AWRITE, AREAD, PINM, and DELAY 
+## Arduino I/O: DWRITE, DREAD, AWRITE, AREAD, PINM, DELAY, and MILLIS
 
 Syntax of the Arduino functions: 
 
@@ -147,6 +147,8 @@ Syntax of the Arduino functions:
 "A = AREAD(pin)": A can have a value between 0 and 1023.
 
 "DELAY time": time is measured in miliseconds, maximum delay is 32 seconds. 
+
+"MILLIS(divisor)": the milliseconds since program start divided by the argument.
 
 The pin value is never checked for validity on the BASIC level. For all analog functions the numeric pin values need to be known. No translation to the conventinal A0-Ax values is done. In general A0 is the next pin after the last digital pin. On an UNO it is 14 and on a Mega it is 54. See https://www.arduino.cc/reference/de/language/functions/analog-io/analogwrite/ for more information.
 
