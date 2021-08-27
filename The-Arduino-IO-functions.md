@@ -16,7 +16,7 @@ MILLIS(DIV): return the milliseconds from program start on divided by DIV
 
 ATONE PIN, FREQUENCY, DURATION: play a tone on a pin
 
-PUSLEIN(): 
+PUSLEIN(): not yet implemented
 
 ## PINM, pins and constants
 
