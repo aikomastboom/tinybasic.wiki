@@ -1,0 +1,29 @@
+## Currently implemented functions and commads
+
+AREAD(PIN): analog read from PIN (see the sections about pins and constants)
+
+AWRITE PIN: analog write to PIN
+
+DREAD(PIN): digital read from PIN 
+
+DWRITE PIN: digital write to PIN
+
+PINM PIN, MODE: change pin mode 
+
+MILLIS(DIV): return the milliseconds from program start on divided by DIV
+
+ATONE PIN, FREQUENCY, DURATION: play a tone on a pin
+
+PUSLEIN(): 
+
+## PINM, pins and constants
+
+PINM is a direct copy of the Arduino function [pinMode()](https://www.arduino.cc/reference/en/language/functions/digital-io/pinmode/). The constants D0 to Dn, A0 to An and the modes OUTPUT, INPUT, INPUT_PULLUP are not implemented in BASIC to save keyword space. The respective integer values have to be used in BASIC programs. 
+
+Digital pins are numbered from 0-n followed by the analog pins which start at at n+1. For an Arduino UNO with 13 digital pins the first analog pin A0 is 14. For a Mega with 50 digital pins the first analog pin is 54.
+
+The constants for the pin modes are INPUT=0, OUTPUT=1, INPUT_PULLUP=2. LOW=0 and HIGH=1 which is not surprising. 
+
+
+
+
