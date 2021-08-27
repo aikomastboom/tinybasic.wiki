@@ -10,6 +10,8 @@ DWRITE PIN: digital write to PIN
 
 PINM PIN, MODE: change pin mode 
 
+DELAY M: delay the program for M milliseconds. 
+
 MILLIS(DIV): return the milliseconds from program start on divided by DIV
 
 ATONE PIN, FREQUENCY, DURATION: play a tone on a pin
@@ -22,7 +24,17 @@ PINM is a direct copy of the Arduino function [pinMode()](https://www.arduino.cc
 
 Digital pins are numbered from 0-n followed by the analog pins which start at at n+1. For an Arduino UNO with 13 digital pins the first analog pin A0 is 14. For a Mega with 50 digital pins the first analog pin is 54.
 
-The constants for the pin modes are INPUT=0, OUTPUT=1, INPUT_PULLUP=2. LOW=0 and HIGH=1 which is not surprising. 
+The constants for the pin modes are INPUT=0, OUTPUT=1, INPUT_PULLUP=2. 
+
+LOW=0 and HIGH=1 which is not surprising. 
+
+## DELAY and MILLIS
+
+Delay is using the Arduino delay functions directly handing through the BASIC variable value. This restricts delay to a maximum of 32 seconds. MILLIS allows specifying a divisor adjusting the time base. MILLIS(1) is the time in milliseconds since program start. MILLIS(1000) is the time in seconds. Any integer can be used as a divisor.
+
+
+
+
 
 
 
