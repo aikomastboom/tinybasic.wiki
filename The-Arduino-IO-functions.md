@@ -16,7 +16,7 @@ MILLIS(DIV): return the milliseconds from program start on divided by DIV
 
 ATONE PIN, FREQUENCY, DURATION: play a tone on a pin
 
-PUSLEIN(): not yet implemented
+PUSLEIN(PIN, SIGNAL, TIMEOUT): reads a pulse from PIN and returns the duration.  
 
 ## PINM, pins and constants
 
@@ -30,7 +30,13 @@ LOW=0 and HIGH=1 which is not surprising.
 
 ## DELAY and MILLIS
 
-Delay is using the Arduino delay functions directly handing through the BASIC variable value. This restricts delay to a maximum of 32 seconds. MILLIS allows specifying a divisor adjusting the time base. MILLIS(1) is the time in milliseconds since program start. MILLIS(1000) is the time in seconds. Any integer can be used as a divisor.
+Delay is using the Arduino delay functions directly handing through the BASIC variable value. This restricts delays to a maximum of 32 seconds. MILLIS allows specifying a divisor adjusting the time base. MILLIS(1) is the time in milliseconds since program start. MILLIS(1000) is the time in seconds. Any integer can be used as a divisor.
+
+## PULSEIN
+
+PULSEIN is a wrapper of the [pulseIn()](https://www.arduino.cc/reference/en/language/functions/advanced-io/pulsein/) function of the Arduino libraries. The time parameter for the timeout is specified in milliseconds (unlike the Arduino function which uses microseconds). The duration is returned in units of 10 microseconds, limiting the resolution of ultrasonic pulses to 0,3cm. The maximum pulse length that can be measured with PULSEIN is 3 seconds. Longer pulses need to be implemented using MILLIS.
+
+
 
 
 
