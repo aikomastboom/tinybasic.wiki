@@ -21,7 +21,5 @@ Raspberry PI / raspbian with gcc - Wiring library in preparation
 
 ## Windows
 
-MINGW port investigated
-
-https://sourceforge.net/projects/mingw/
+Download MINGW (https://sourceforge.net/projects/mingw/) and set the MINGW macro. MILLIS is currently not implemented on Windows. All other functions work ok.
 
