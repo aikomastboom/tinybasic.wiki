@@ -23,3 +23,5 @@ Raspberry PI / raspbian with gcc - Wiring library in preparation
 
 MINGW port investigated
 
+https://sourceforge.net/projects/mingw/
+
