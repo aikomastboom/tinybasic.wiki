@@ -23,7 +23,7 @@ Stefan's Tinybasic implements the full language definitions of the legendary  [P
 * SQR() calculates an integer square root.
 * Arduino I/O functions implemented. 
 * @$ is a string variable containing the input buffer. 
-* &() is an array accessing the EEPROM of an Arduino as one single array just like @() does on Palo Alto BASIC.
+* @0() is an array accessing the EEPROM of an Arduino as one single array just like @() does on Palo Alto BASIC.
 
 ## Palo Alto BASIC Language set:
 
