@@ -8,6 +8,6 @@ If you compile with ARDUINOEEPROM the EEPROM can be used as a file storage. SAVE
 
 ## Arduino SD cards
 
-If you compile with ARDUINOSD the SD library is loaded. The takes 12 kB of PROGMEM. LOAD and SAVE work like on Mac and Linux. In addition to this basic Apple DOS style commands CATALOG, RENAME and DELETE will be available soon. File I/O code is planned.
+If you compile with ARDUINOSD the SD library is loaded. The takes 12 kB of PROGMEM. LOAD and SAVE work like on Mac and Linux. In addition to this basic Apple DOS style commands CATALOG and DELETE is available as file command. File I/O code is planned.
 
 
