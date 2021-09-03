@@ -26,7 +26,7 @@ The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC 
 
 26 integer variable A-Z stored in a static array. In addition a heap of dynamic variables is added like in Apple Integer BASIC. Variable names can be A-Z[0-9] for variables, strings and arrays. Arrays need to be created with DIM. Array indices start with 1. They can be as big as the memory permits.
 
-A single array @() gives access to the entire fre memory. (See Dr. Wang BASIC in my Wiki). On an Arduino @0() has a similar purpose. It gives access to the EEPROM. These arrays do not have to be created with DIM.
+A single array @() gives access to the entire fre memory. (See Dr. Wang BASIC in my Wiki). On an Arduino @E() has a similar purpose. It gives access to the EEPROM. These arrays do not have to be created with DIM.
 
 Strings have to be dimensioned with the DIM statement and are placed on the heap. @$ is a predefined string. It is stored in the same memory location as the input buffer and overwritten on user input.
 
