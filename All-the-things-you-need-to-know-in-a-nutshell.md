@@ -82,7 +82,7 @@ CONT restarts the program where it ended, using only the here variable - (buggy,
 
 REM is a comment but behaves different than in other BASICs. The tokenizer tries to interpret the REM string which may change its format. I recommend to use string constants in REM.
 
-SAVE on the arduino writes a program to the EEPROM, LOAD reloads it. An EEPROM autorun feature is added. On other platforms a file "file.bas" is read or written for an ASCII output of the program. Move the test file "euler9.bas" to "file.bas" to try it out. See the page on [SD Card DOS](https://github.com/slviajero/tinybasic/wiki/SD-Card-DOS,-EEPROM-and-related-stuff.) for more details.
+SAVE "&" on an Arduino writes a program to the EEPROM, LOAD "&" reloads it. An EEPROM autorun feature is added as well.  See the page on [SD Card DOS](https://github.com/slviajero/tinybasic/wiki/SD-Card-DOS,-EEPROM-and-related-stuff.) for more details. On a platform with a filesystem LOAD "filename" and SAVE "filename" just load and save programs. Programs are stored as ASCII file. Without a parameter the default file name is "file.bas".
  
 DWRITE, DREAD, AWRITE, AREAD, PINM, and DELAY are the Arduino I/O functions.
 
