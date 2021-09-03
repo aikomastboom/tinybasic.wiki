@@ -1,10 +1,10 @@
 ## Arduino 
 
-Diecimila 168 (EEPROM): 512 byte of BASIC memory.
+Diecimila 168 (EEPROM): 512 byte of BASIC memory - not supported any more - not enough memory.
 
 Uno with 328P (EEPROM and LCD Shield), Nano and Nano Wifi with 328 (EEPROM, no Wifi): 1024 bytes BASIC memory.
 
-Mega 2560 (EEPROM): 30 kB BASIC memory. 
+Mega 2560 (EEPROM): 6 kB BASIC memory. 
 
 MKR 1010 Wifi (no EEPROM, no Wifi): 28 kB BASIC memory (the MKR code is large)
 
