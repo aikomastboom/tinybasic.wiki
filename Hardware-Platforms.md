@@ -36,9 +36,13 @@ In one of the old Dr. Dobbs journals the tiny program
 is called the canonical benchmark. These were simpler times. Here are a few results for Stefan's BASIC. The first number is running as a program, the second interactively. Results differ so much because Stefan's BASIC, like Apple Integer BASIC, tokenises aggressively. 
 
 Arduino DUE: 274 ms / 1945 ms
+
 Arduino RP2040: 284 ms / 1223 ms
+
 ESP8266: 374 ms / 1129 ms
+
 Arduino MKR1010 Wifi: 545 ms / 3395 ms
+
 Arduino Nano: 1168 ms / 8008 ms
 
-Times quotes in the old Dr. Dobbs where between 2.5 minutes and 10 seconds for old 8080 based BASIC interpreters under CP/M with floating point arithmetic.
+Times quotes in the old Dr. Dobbs where between 2.5 minutes and 10 seconds for old 8080 based BASIC interpreters under CP/M with floating point arithmetic. My Mac runs the program with Stefan's BASIC in 0.140 ms. This cannot be explained with clock frequency. The bottleneck of the Arduino's is memory access and flash read performance of the interpreter code. My Raspberry Pi needs 3 ms. 
