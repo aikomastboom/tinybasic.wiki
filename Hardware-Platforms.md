@@ -11,11 +11,11 @@ MKR 1010 Wifi (no EEPROM, no Wifi): 28 kB BASIC memory (the MKR code is large)
 Generic ESP8266 (no EEPROM, no Wifi) 32 kB BASIC memory.
 (no PROGMEM on esp, not needed, we have more than enough RAM).
 
-Picoserial only tested / implemented on 328.
-
 Arduino DUE, 32 kb BASIC memory, no tone function.
 
 Arduino RP2040 aka Raspberry PI Pico, generic Arduino model with 32 kb BASIC memory.
+
+_(Picoserial only tested / implemented on 328. Crashes on MEGA. )_
 
 ## Unix 
 
