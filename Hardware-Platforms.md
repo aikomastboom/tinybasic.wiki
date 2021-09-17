@@ -13,6 +13,10 @@ Generic ESP8266 (no EEPROM, no Wifi) 32 kB BASIC memory.
 
 Picoserial only tested / implemented on 328.
 
+Arduino DUE, 32 kb BASIC memory, no tone function.
+
+Arduino RP2040 aka Raspberry PI Pico, generic Arduino model with 32 kb BASIC memory.
+
 ## Unix 
 
 MacOS X with gcc
