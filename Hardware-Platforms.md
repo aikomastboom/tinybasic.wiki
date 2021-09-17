@@ -46,3 +46,5 @@ Arduino MKR1010 Wifi: 545 ms / 3395 ms
 Arduino Nano: 1168 ms / 8008 ms
 
 Times quotes in the old Dr. Dobbs where between 2.5 minutes and 10 seconds for old 8080 based BASIC interpreters under CP/M with floating point arithmetic. My Mac runs the program with Stefan's BASIC in 0.140 ms. This cannot be explained with clock frequency. The bottleneck of the Arduino's is memory access and flash read performance of the interpreter code. My Raspberry Pi needs 3 ms. 
+
+My Apple 1 6502 clone with Applesoft (floating point) BASIC on it needs 26 seconds for the loop running as a program or interactively. This shows the weak tokenisation strategy of the Microsoft BASIC Applesoft is based on.
