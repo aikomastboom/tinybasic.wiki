@@ -12,6 +12,6 @@ If you compile with ARDUINOSD the SD library is loaded. The takes 12 kB of PROGM
 
 ## File I/O 
 
-Basic file I/O is planned.
+Basic file I/O is implemented now. `OPEN "filename", 0` opens a file for reading while OPEN `"filename", 1` opens for writing. `CLOSE 0` and `CLOSE 1` closes the respective file. To write to a file the modifier `&16` has to be set in a print command. `PRINT &16, "hello world"` writes to a file. `INPUT &16, A$` reads from a file. Why is it &16? I will write a few lines on this later.
 
 
