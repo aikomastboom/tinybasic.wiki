@@ -4,17 +4,17 @@ The program comes in one source file0 lin, approx. 5000 lines in total, there is
 
 ## Windows 
 
-basic.c can be compiled with MINGW gcc just like on Mac/Linux. (https://sourceforge.net/projects/mingw/). Define the MINGW macro in the code (see next section).
+basic.c can be compiled with MINGW gcc just like on Mac/Linux. (https://sourceforge.net/projects/mingw/). Define the MINGW macro in the code (see next section). Main issue here is that time measurement code on ns level was not ported.
 
 ## Arduino, ESP and the likes
 
 You use the file Tinybasic/Tinybasic.ino and import it to the Arduino IDE. The file is strictly identical to basic.c. There may be some differences only in the initial lines with the Arduino definitions. 
 
-You can set the features by defining the appropriate macros at the beginning of the code.
+You can set the features by defining the appropriate macros at the beginning of the code. 
 
 ### ESP8266, RP2040, ARDUINODUE 
 
-#define ESP8266 has to be set if you compile for ESP8266 in the Arduino IDE. It tiggers the correct loading of some headers around PROGMEM. There is no change in functionality. Same for RP2040 and DUE boards.
+#define ESP8266 has to be set if you compile for ESP8266 in the Arduino IDE. It tiggers the correct loading of some headers around PROGMEM. There is no change in functionality. Same for RP2040 and DUE boards. Main difference here is the absence of PROGMEM, EEPROM and some Arduino library functions in some of the boards.
 
 ### LCDSHIELD, ARDUINOI2CLCD and ARDUINOTFT
 
@@ -28,6 +28,6 @@ Activates the EEPROM code. Saving and loading files from EEPROM is possible and 
 
 SD cards shields can be connected using the sd fat libraries.
 
+### Serial printers ARDUINOPRT
 
-
-
+Activates the serial printer features on Serial1. 
