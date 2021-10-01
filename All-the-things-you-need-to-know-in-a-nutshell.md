@@ -3,11 +3,11 @@
 ## The idea
 My attempt to create a small basic interpreter from scratch using frugal programming techniques and minimal memory. The project was inspired by Steve Wozniak's statement that the Apple 1 basic interpreter was the biggest challenge in his professional life. Bill Gates also had started his career and hir fortune by writing a basic interpreter for the Altair microcomputer. 
 
-The program is written in C but only putchar and getchar are used from the libraries. All other code is done by hand. The C stack is not used for arithemtic or runtime pruposes to keep it minimal. The interpreter uses a set of global variables, an own stack and a static memory array to emulate the low memory environment of the early microcomputers. 
+The program is written in C but only putchar and getchar are used from the libraries for the basic functionality. All other code is done by hand. The C stack is not used for arithemtic or runtime pruposes to keep it minimal. The interpreter uses a set of global variables, an own stack and a static memory array to emulate the low memory environment of the early microcomputers. 
 
-Arithmetic is 16 bit. The full set of logical expresssions with NOT, AND, OR is implemented C style. Conditions are part of the arithemtic and not separate like in many basic dialects. This makes the call stack of the recursive descent deeper but simplifies other code. To reduce the memory footprint an own multi purpose 16 bit stack is added. 
+Arithmetic is 16 bit by default but can be changed to any other value (32 bit and 64 bit has been tested). The full set of logical expresssions with NOT, AND, OR is implemented C style. Conditions are part of the arithemtic and not separate like in many basic dialects. This makes the call stack of the recursive descent deeper but simplifies other code. To reduce the memory footprint an own multi purpose 16 bit stack is added. 
 
-Memory access is strictly 16bit and 8bit. For memory, stack and variable access, array logic is used and not C pointers. This allows all pointers to be short integers which can be stored on the arithmetic stack if needed. An exception is string handling. 
+Memory access is strictly 8bit. For memory, stack and variable access, array logic is used and not C pointers. This allows all pointers to be integers which can be stored on the arithmetic stack if needed. An exception is string handling. 
 
 The interpreted can be compiled with standard gcc on almost any architecture or in the Arduino IDE.
 
@@ -22,13 +22,15 @@ See also:
 
 The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC offered as an add on to the Apple 1.
 
-16bit arithmetic with a range -32768 to 32767 
+16bit arithmetic with a range -32768 to 32767. 32 bit and 64 bit possible.
 
 26 integer variable A-Z stored in a static array. In addition a heap of dynamic variables is added like in Apple Integer BASIC. Variable names can be A-Z[0-9] for variables, strings and arrays. Arrays need to be created with DIM. Array indices start with 1. They can be as big as the memory permits.
 
-A single array @() gives access to the entire fre memory. (See Dr. Wang BASIC in my Wiki). On an Arduino @E() has a similar purpose. It gives access to the EEPROM. These arrays do not have to be created with DIM.
+An array @() gives access to the entire fre memory. (See Dr. Wang BASIC in my Wiki). On an Arduino @E() has a similar purpose. It gives access to the EEPROM. These arrays do not have to be created with DIM.
 
-Strings have to be dimensioned with the DIM statement and are placed on the heap. @$ is a predefined string. It is stored in the same memory location as the input buffer and overwritten on user input.
+Strings and general arrays have to be dimensioned with the DIM statement and are placed on a heap. 
+
+@$ is a predefined string. It is stored in the same memory location as the input buffer and overwritten on user input.
 
 Assess to the static vars A-Z, the string @$, and the array @() is approximately 30% faster than to the objects stored on the heap.
 
@@ -94,13 +96,17 @@ PUT writes one character. Its argument is an integer. It is mostly intended for 
 
 SET is a general command changing internal interpreter settings: implemented so far is the command group 1 trigged by set 1, x. set 1, 1 sets a program saved in EEPROM to autorun on Arduino, set 1, 0 sets the program back to normal mode, set 1, 255 removes the program flag and makes it unloadable. set 2, 1 sets the output device to the LCD display (see the LCD page for more information), set 2, 0 sets it back to serial mode. set 4, 1 activates a PS2 keyboard as input device, set 4, 0 sets this flag back to serial (see the keyboard page for details). 
 
+USR is a function calling low level functions from BASIC. 
+
+OPEN, CLOSE, DELETE, CATALOG are very basic file I/O functions.
+
 ## Target machines and compilation
 
-No makefile or headers are provided. All is in one C file, function definitions are in a initial section in the code. With this putchar and getchar are the only functions in the standard library for input and output. #define ARDUINO replaces these functions with Serial.write and Serial.read for the arduino. The code can be directly compiled in the arduino ide with the build in C++ compiler. The standard serial library costs 180 bytes RAM and 1 kB of flash memory. It is the single biggest library on an arduino. See the article on memory in this Wiki for more information. My main test system is a Arduino Uno, 32 kB flash, 2 kB memory. Other devices I have tested can be found in [Tested Hardware](https://github.com/slviajero/tinybasic/wiki/Tested-Hardware-Platforms).
+No makefile or headers are provided. All is in one C file, function definitions are in a initial section in the code. With this putchar and getchar are the only functions in the standard library for input and output. #define ARDUINO replaces these functions with Serial.write and Serial.read for the arduino. The code can be directly compiled in the arduino ide with the build in C++ compiler. The standard serial library costs 180 bytes RAM and 1 kB of flash memory. It is the single biggest library on an arduino. See the article on memory in this Wiki for more information. My main test system is a Arduino Uno, 32 kB flash, 2 kB memory. Other devices I have tested can be found in [Tested Hardware](https://github.com/slviajero/tinybasic/wiki/Tested-Hardware-Platforms). 
 
 ## Interpreter architecture
 
-The interpreter is build with the goal of minimal RAM footprint. Static global variables are used for most interpreter functions. The C stack is avoided. A set of global variables controls the interpreter
+The interpreter is build with the goal of minimal RAM footprint. Static global variables are used for most interpreter functions. The C stack is avoided. A set of global variables controls the interpreter. 
 
 mem: the basic memory array of 8 bit characters.
 
@@ -114,15 +120,17 @@ xc, yc: 8 bit accumulators.
 
 z: a union type as a combined 16/8 bit accumulator.
 
-here, top, himem: program memory pointes implemented as 16 bit integers.
+here, top, himem: program memory pointers implemented as 16 bit integers.
 
 ir: a general character pointer for the internal string operations.
 
 FOR and GOSUB have own shallow stacks controlled by constants.
 
-The intepreter is written in 3 layers
+Addresses and numbers are 16 bit by default but both can be changed by redefining the number_t and address_t declaration. It is assumed that number_t is always at least as big as address_t.
 
-Layer 0: variable handling, errors, stack, mathemetics and input/output. Layer 0 functions do not change the interpreter state.
+The interpreter is written in 3 layers
+
+Layer 0: variable handling, errors, stack, mathemetics and input/output. Layer 0 functions do not change the interpreter state. Also the Arduino I/O functions are layer 0.
 
 Layer 1: lexical analysis, storing and retrieving programs, expression evaluation. Layer 1 changes global variables and the intepreter state. 
 
@@ -154,4 +162,4 @@ The pin value is never checked for validity on the BASIC level. For all analog f
 
 ## Weaknesses and know bugs
 
-Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. Argument checking after NEXT in nested FOR loops is broken. There are many small inconsistencies. Picoserial doesn't work on a Mega. 
+Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. Argument checking after NEXT in nested FOR loops is weird. There are many small inconsistencies. Picoserial doesn't work on a Mega. 
