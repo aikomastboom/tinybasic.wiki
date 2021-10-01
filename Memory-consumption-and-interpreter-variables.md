@@ -1,5 +1,7 @@
 ## The big picture
 
+All this is for 16  bit code. Using a different number_t changes a lot.
+
 ## Table of memory use 
 
 Stack including stack pointer: 32 bytes
