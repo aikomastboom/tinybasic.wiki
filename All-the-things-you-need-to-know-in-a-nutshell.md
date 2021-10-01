@@ -88,9 +88,9 @@ DWRITE, DREAD, AWRITE, AREAD, PINM, and DELAY are the Arduino I/O functions.
 
 POKE is added to access the basic memory. Like for peek, negative values access the EEPROM.
 
-GET reads user input. It is non blocking only on the Arduino and returns one character in an integer variable. Strings or arrays cannot be used here. 
+GET reads user input. It is non blocking only on the Arduino and returns one character in an integer variable.  
 
-PUT writes one character. Its argument is an integer variable. It is mostly intended for control characters. 
+PUT writes one character. Its argument is an integer. It is mostly intended for control characters. 
 
 SET is a general command changing internal interpreter settings: implemented so far is the command group 1 trigged by set 1, x. set 1, 1 sets a program saved in EEPROM to autorun on Arduino, set 1, 0 sets the program back to normal mode, set 1, 255 removes the program flag and makes it unloadable. set 2, 1 sets the output device to the LCD display (see the LCD page for more information), set 2, 0 sets it back to serial mode. set 4, 1 activates a PS2 keyboard as input device, set 4, 0 sets this flag back to serial (see the keyboard page for details). 
 
