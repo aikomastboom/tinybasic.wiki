@@ -158,8 +158,14 @@ Syntax of the Arduino functions:
 
 "MILLIS(divisor)": the milliseconds since program start divided by the argument.
 
-The pin value is never checked for validity on the BASIC level. For all analog functions the numeric pin values need to be known. No translation to the conventinal A0-Ax values is done. In general A0 is the next pin after the last digital pin. On an UNO it is 14 and on a Mega it is 54. See https://www.arduino.cc/reference/de/language/functions/analog-io/analogwrite/ for more information.
+"PULSEIN pin, value, timeout": the pulse length on a pin in 10 microsecond units. Timeout is measures in ms. The units work well with ultrasonic pulses even with only 16 bit arithmetic available (see https://www.arduino.cc/reference/de/language/functions/advanced-io/pulsein/ for further info).
+
+The pin value is never checked for validity on the BASIC level. For all analog functions the numeric pin values need to be known. The constant AZERO is the lowest analog input pin. In general it isthe next pin after the last digital pin. On an UNO it is 14 and on a Mega it is 54. See https://www.arduino.cc/reference/de/language/functions/analog-io/analogwrite/ for more information. Other analog pins can be addressed by adding to AZERO.
+
+## Arithmetic and types
+
+The program was written with a 16 bit arithmetic 8 bit machine in mind. This can be changed by defining the types `number_t`, `address_t`, and changing the constant `strindexsize`. `number_t` is the arithmetic type, including the stack and variables. `address_t` controls the addressing of memory. 32 and 64 bit arithmetics have been tested on all platforms. `number_t` always as to be at least as big as `address_t` as addresses are sometimes stored on the stack. `strindexsize` is the length of strings. Setting it to 1 creates 1 byte string code allowing a maximum string length of 255. Setting it to two changes the maximum string length to 65535. 
 
 ## Weaknesses and know bugs
 
-Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. Argument checking after NEXT in nested FOR loops is weird. There are many small inconsistencies. Picoserial doesn't work on a Mega. 
+Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. Argument checking after NEXT in nested FOR loops is weird. There are many small inconsistencies. Picoserial doesn't work on a Mega. The program storage is not a chained list as in many BASIC interpreters but just a list of tokens. In long programs finding a line can take a lot of time. 
