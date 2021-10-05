@@ -23,7 +23,7 @@ Stefan's Tinybasic implements the full language definitions of the legendary  [P
 * SQR() calculates an integer square root.
 * Arduino I/O functions implemented. 
 * @$ is a string variable containing the input buffer. 
-* @0() is an array accessing the EEPROM of an Arduino as one single array just like @() does on Palo Alto BASIC.
+* @E() is an array accessing the EEPROM of an Arduino as one single array just like @() does on Palo Alto BASIC.
 
 ## Palo Alto BASIC Language set:
 
@@ -31,11 +31,15 @@ PRINT, LET, INPUT, GOTO, GOSUB, RETURN, IF, FOR, TO, NEXT, STOP, LIST, NEW, RUN,
 
 ## Apple Integer BASIC add ons:
 
-NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, SCR, LOMEM, HIMEM, TAB, THEN, POKE, dynamic variables A-Z[0-9], strings A-Z
+NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, SCR, LOMEM, HIMEM, TAB, THEN, POKE, dynamic variables A-Z[0-9], strings A-Z, arrays A-Z[0-9]
 
 ## Stefan's add ons
 
-SQR, FRE, DUMP, SAVE, LOAD, GET, PUT, SET, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, @0() EEPROM array, @$ string
+SQR, FRE, DUMP, SAVE, LOAD, GET, PUT, SET, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, PUSLEIN, @E() EEPROM array, @$ string
+
+## File system commands
+
+OPEN, CLOSE, DELETE, CATALOG
 
 
  
