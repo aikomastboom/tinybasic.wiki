@@ -1,16 +1,36 @@
 ## Connecting an LCD module
 
-LCD modules come in various shapes. The 16 character, 2 lines shield is found frequently (https://create.arduino.cc/projecthub/electropeak/using-1602-lcd-keypad-shield-w-arduino-w-examples-e02d95). The definition LCDSHIELD activates the code for shields. The buttons of the standard LCD shields are accessed reading analog input 14. This corresponds to A0 in the Arduino IDE. 
+LCD modules come in various shapes. The 16 character, 2 lines shield is found frequently (https://create.arduino.cc/projecthub/electropeak/using-1602-lcd-keypad-shield-w-arduino-w-examples-e02d95). The definition LCDSHIELD activates the code for shields. The buttons of the standard LCD shields are accessed reading analog input 14. This corresponds to A0 in the Arduino IDE. This shield works nicely with BASIC as an device for displaying data and for code that is autorun from the EEPROM.
 
-Better suited for the use with BASIC are the 20x4 modules described here https://www.instructables.com/Interfacing-20x4-LCD-with-Arduino/ I one of these modules to build a AIM 65 clone computer (http://www.obsoletecomputermuseum.org/aim65/) and developed most of the code for it. The smaller module was also tested but it makes less sense as an output device for BASIC. I used a serial I2C display and a directly connected model. The definition ARDUINOLCDI2C activates the I2C code. 
+Well suited for the use with BASIC as a standalone computer are the 20x4 modules described here https://www.instructables.com/Interfacing-20x4-LCD-with-Arduino/ . I used one of these modules to build a AIM 65 clone computer (http://www.obsoletecomputermuseum.org/aim65/). 
+Both serial I2C display and a directly connected model are supported. The definition ARDUINOLCDI2C activates the I2C code. 
+
+Libraries used here are the standard Arduino <LiquidCrystal.h> for directly attached displays like the shield and <Wire.h with <LiquidCrystal_I2C.h> for the I2C modules. 
 
 ## Connecting a TFT module 
 
-- to be done here. 
+TFT code is included and tested for a 7 inch SSD1963 display with a TFT shield on an Arduino Mega and DUE. The <UTFT.h> library is used for this.
+
+## The generic display driver code
+
+All display modules use a generic display driver code. It handles scrolling and buffering. It needs some functions and variables defined for the specific hardware. As an example the code for a TFT is used. There is a hardware depended part of the code between `#ifdef ARDUINOTFT` and 
+`#endif`. This part of the code has to define all low level objects, include the header and set the definition DISPLAYDRIVER. The display driver code is hardware independent and needs the following functions and variables:
+
+`const int dsp_rows=...;`
+
+`const int dsp_columns=...;`
+
+`void dspbegin() { ... }`
+
+`void dspprintchar(char c, short col, short row) { ... }`
+
+`void dspclear() { ... }`
+
+dsp_rows and dsp_columns set the size of the display. The display driver generates a buffer of rows*columns bytes to track all activities. dspbegin() is a low level start function to initialise the display. dspprintchar(...) prints one character cat the cursor position col and row. dspclear() hardware clears the display. All the function in the display driver are based on these 3 functions only. Scrolling is implemented as a full redraw of the display from the buffer. No hardware scrolling support is added. This is slow on a TFT. Please note the function dspsetscrollmode(,) in dspbegin(). This function tell the scroll code how scrolling should be done. Please look into the code for more info.
 
 ## Using a TFT or LCD as output device
 
-After upload and start of the program the Arduino communicates on the serial device. set 2, 1 activates LCD output, set 2, 0 switches back to serial. If the flag STANDALONE is set, output goes directly to the LCD. This only makes sense with a PS2 keyboard (https://github.com/slviajero/tinybasic/wiki/PS2-Keyboard-Access). 
+After upload and start of the program the Arduino communicates on the serial device. set 2, 1 activates display output, set 2, 0 switches back to serial.  When a program is going back to interactive mode, the display is disabled and serial is used again. If the flag STANDALONE is set, output goes directly to the display and input is taken from a keyboard. Alternative ways of addressing the display is to use &2 in PRINT, INPUT, PUT and GET. Example: `PRINT &2; "hello world"` writes to the display.  
 
 The display driver code in the BASIC code emulates a simple terminal. It handles scrolling down and cursor control. The following control characters are implemented
 
