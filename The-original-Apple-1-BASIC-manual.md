@@ -156,8 +156,8 @@ equal to expr.
 
 RND(expr) 
 if expr is positive - gives a random integer 
-between and (expr -1). if expr is negative - gives a random integer 
-between and (expr+1). 
+between 0 and (expr -1). if expr is negative - gives a random integer 
+between 0 and (expr+1). 
 
 LEN(var$) 
 returns the value equal to the number of characters 
