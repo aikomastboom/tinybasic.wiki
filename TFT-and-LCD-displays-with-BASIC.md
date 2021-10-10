@@ -28,6 +28,8 @@ All display modules use a generic display driver code. It handles scrolling and 
 
 dsp_rows and dsp_columns set the size of the display. The display driver generates a buffer of rows*columns bytes to track all activities. dspbegin() is a low level start function to initialise the display. dspprintchar(...) prints one character cat the cursor position col and row. dspclear() hardware clears the display. All the function in the display driver are based on these 3 functions only. Scrolling is implemented as a full redraw of the display from the buffer. No hardware scrolling support is added. This is slow on a TFT. Please note the function dspsetscrollmode(,) in dspbegin(). This function tell the scroll code how scrolling should be done. Please look into the code for more info.
 
+The definition DISPLAYCANSCROLL activates the compilation of the full display driver. If this is undefined, a minimal driver is compiled for low memory systems.
+
 ## Using a TFT or LCD as output device
 
 After upload and start of the program the Arduino communicates on the serial device. set 2, 1 activates display output, set 2, 0 switches back to serial.  When a program is going back to interactive mode, the display is disabled and serial is used again. If the flag STANDALONE is set, output goes directly to the display and input is taken from a keyboard. Alternative ways of addressing the display is to use &2 in PRINT, INPUT, PUT and GET. Example: `PRINT &2; "hello world"` writes to the display.  
@@ -43,9 +45,19 @@ The display driver code in the BASIC code emulates a simple terminal. It handles
 * Control M = 13: positions the cursor at the beginning of the actual line. 
 * Control N = 14: turns on the cursor symbol.
 * Control O = 15: turns off the cursor symbol.
+* Control Q = 17: set the cursor column to the following byte.
+* Control R = 18: set the cursor row to the following byte. 
 * Delete = 127: deletes one character and sets the cursor one position back.
 
 This is the minimum of cursor control for a terminal. PRINT, INPUT and program editing work well with this minimal terminal. PUT can be used to send any on the commands and create clean display output. 
+
+The display output vector is &2. Typical commands going to the display are 
+
+`PRINT &2, "Hello world"`
+
+`PUT &2, 17, 2, 18, 9 : REM "Set the cursor to column 2 and row 9"`
+
+
 
  
 
