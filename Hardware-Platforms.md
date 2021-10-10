@@ -1,6 +1,6 @@
 ## Arduino 
 
-Diecimila 168 (EEPROM): 512 byte of BASIC memory - not supported any more - not enough memory.
+Diecimila 168 (EEPROM): 512 byte of BASIC memory. Deactivate HASAPPLE1, and activate USEPICOSERIAL. 
 
 Uno with 328P (EEPROM and LCD Shield), Nano and Nano Wifi with 328 (EEPROM, no Wifi): 1024 bytes BASIC memory.
 
@@ -15,7 +15,7 @@ Arduino DUE, 32 kb BASIC memory, no tone function.
 
 Arduino RP2040 aka Raspberry PI Pico, generic Arduino model with 32 kb BASIC memory.
 
-_(Picoserial only tested / implemented on 328. Crashes on MEGA. )_
+_(Picoserial only tested / implemented on 168/328. Crashes on MEGA. Conflicts with SD library. )_
 
 ## Unix 
 
@@ -43,9 +43,7 @@ ESP8266: 374 ms / 1129 ms
 
 Arduino MKR1010 Wifi: 545 ms / 3395 ms
 
-Arduino Nano: 1168 ms / 8008 ms
-
-Arduino MEGA: 1270 ms / 7689 ms
+Arduino UNO/MEGA/Diecimila/Nano: 998 ms / 7207 ms
 
 All this is timed with millis() and therefore inaccurate. 
 
