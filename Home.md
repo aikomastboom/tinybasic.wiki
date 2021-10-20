@@ -1,6 +1,7 @@
 1976 was the year of BASIC interpreters. The legendary Dr. Dobb's magazine published many articles on designs and implementations of Tinybasic interpreters. I have added a [zipped copy](https://github.com/slviajero/tinybasic/blob/main/dr_dobbs_journal_vol_01.zip) of the entire 1976 Dr. Dobb's to my archive. The articles are really fun reading. 
 
-In the rainy summer weekends 2021 I first implemented a Tinybasic following essentially the specifications of the Dr. Wang Palo Alto BASIC using the [December article published by Roger Rauskolb.](https://github.com/slviajero/tinybasic/wiki/Unforgotten---Dr.-Wang's-BASIC) 
+In the rainy summer weekends 2021 I first implemented a Tinybasic following essentially the specifications of the Dr. Wang Palo Alto BASIC using the 
+ December article published by Roger Rauskolb (https://github.com/slviajero/tinybasic/wiki/Unforgotten---Dr.-Wang's-Palo-Alto-BASIC)
 
 Writing this was easy at first but adding the Arduino features like lean serial code, PROGMEM and EEPROM use as well as array code was mildly challenging for various reasons. The original code offered 850 bytes useable for basic programs on a 1 kRAM 8080. It fitted into a 4k EPROM. My first  code with almost exactly the same features I write needs 11 kB on an Arduino Diecimila. User programs can be 640 bytes long on this 1 kB machine. As an Arduino is a Havard machine with a strictly separated program and data storage, a few things are harder to implement than on an 8080 where you can address the EPROM as normal storage. 
 
