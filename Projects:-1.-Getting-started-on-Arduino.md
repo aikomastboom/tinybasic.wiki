@@ -87,13 +87,13 @@ will store the program into the EEPROM. You can try this out by resetting your A
 
 Type `LIST` to check it.
 
-## Arduino IO 
+## Next steps - Arduino IO 
 
 ### The blink program
 
 The equivalent to "Hello World" on Arduinos is the blink program. In BASIC it looks like this
 
-`10 PINM 13,0`
+`10 PINM 13,1`
 
 `20 DELAY 1000`
 
@@ -104,5 +104,7 @@ The equivalent to "Hello World" on Arduinos is the blink program. In BASIC it lo
 `50 DWRITE 13,0`
 
 `60 GOTO 20 `
+
+Type it in and start it with `RUN` command. The little LED on your Arduino should blink now in 1 second intervals. Sending the character '#' will interrupt the program and make the interpreter return to the command prompt. 
 
 
