@@ -1,6 +1,6 @@
 ## The big picture
 
-All this is for 16  bit code. Using a different number_t changes a lot.
+All this is for 16  bit code. Using a different number_t changes the memory consumption of some of the structures.
 
 ## Table of memory use 
 
@@ -44,7 +44,7 @@ Please ignore the warning of the IDE on low memory for local variables. As most 
 
 ## Maximum BASIC memory
 
-Theoretical maximum memory is 32kB if address_t is defined as a 16 bit quantity. Defining address type as a 32 bit quantity increases this into the MB range.
+Theoretical maximum memory is 64 kB if address_t is defined as a 16 bit quantity. Defining address type as a 32 bit quantity increases this into the MB range.
 
 ## Program memory
 
@@ -67,6 +67,12 @@ Several flags control the interpreter features and size.
 `#undef HASPULSE`
 
 `#undef HASSTEFANSEXT`
+
+`#define HASERRORMSG`
+
+`#define HASVT52`
+
+`#undef HASFLOAT`
 
 `#define USESPICOSERIAL`
 
@@ -104,7 +110,11 @@ Defining HASSTEFANSEXT adds the SQR, FRE and USR functions for the price of 1 k 
 
 The really memory hungry extensions are ARDUINOTFT with 18 k of flash memory for the UTFT library and ARDUINOSD with 11 kb of flash. These extensions are best used on the larger boards like the Arduino Mega 2560 which I used as a standalone computer.
 
+Another memory hungry feature is floats. HASFLOATS activates the floating point support. It costs approximately 7 kB on an UNO. As a side remark, this shows how memory efficient the programmers in the 70s worked with their all assembler code. The first floating point BASIC interpreters used 8kB of memory for the entire program.
 
+HASVT52 switched on vt52 terminal support. 
+
+Both floats and vt52 is still under development.
 
 
 
