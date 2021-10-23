@@ -2,5 +2,5 @@
 
 ### What do need?
 
-Any Arduino you still have in your box - a Diecimila, an Uno or a Mega.
+* Any Arduino you still have in your box - a Diecimila, an Uno or a Mega.
 
