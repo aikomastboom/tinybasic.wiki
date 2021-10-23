@@ -15,5 +15,5 @@ More articles in this Wiki
 - https://github.com/slviajero/tinybasic/wiki/Interpreter-architecture-and-how-to-add-own-commands-and-function (the interpreter architecture and how to add own code)
 - https://github.com/slviajero/tinybasic/wiki/Memory-consumption-and-interpreter-variables (a few words on memory)
 
-
+The implementation here grew beyond the Apple Integer BASIC language set and offers now floating point, printing, terminal support, Arduino I/O and file I/O as optional language set. Storing in and running programs from EEPROM is possible on the AVR platforms. Building standalone computers is possible. See the projects page for more info.
 
