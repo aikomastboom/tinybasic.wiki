@@ -48,7 +48,7 @@ As a language feature section below these settings can be
 
 `#undef HASFLOAT`
 
-The hardware definition section can be all on undef except for 
+The hardware definition section all should be on `#undef` except for 
 
 `#define ARDUINOEEPROM`
 
@@ -89,6 +89,20 @@ Type `LIST` to check it.
 
 ## Arduino IO 
 
+### The blink program
 
+The equivalent to "Hello World" on Arduinos is the blink program. In BASIC it looks like this
+
+`10 PINM 13,0`
+
+`20 DELAY 1000`
+
+`30 DWRITE 13,1`
+
+`40 DELAY 1000`
+
+`50 DWRITE 13,0`
+
+`60 GOTO 20 `
 
 
