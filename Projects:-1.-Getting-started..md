@@ -4,4 +4,4 @@
 
 Any Arduino you still have in your box - a Diecimila, an Uno or a Mega.
 
-![](https://1drv.ms/u/s!Agc_e3n0AYAhgQyyQH7n3gEzUbA2)
+![The Hardware](https://1drv.ms/u/s!Agc_e3n0AYAhgQyyQH7n3gEzUbA2)
