@@ -85,6 +85,8 @@ will store the program into the EEPROM. You can try this out by resetting your A
 
 `LOAD`
 
+Type `LIST` to check it.
+
 ## Arduino IO 
 
 
