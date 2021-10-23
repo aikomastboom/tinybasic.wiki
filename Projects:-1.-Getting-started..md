@@ -1,12 +1,88 @@
-## Getting BASIC up and running on an Arduino
+# Getting BASIC up and running on an Arduino
 
-### What do need?
+## What do need?
 
-* any Arduino you still have in your box - a Diecimila, an Uno or a Mega.
+* any Arduino you still have in your box - an Uno or a Mega.
 * a USB Cable to connect it to your computer
 * the working Arduino IDE on your computer
 
+## What to do?
 
+### Download and compile the BASIC interpreter
 
+Download the code in TinybasicArduino/TinybasicArduino.ino and import it into your Arduino IDE. Open the code and review the settings section a the very beginning of the code.
 
+For standard 8bit AVR systems like the ones mentioned above the initial sections needs to look like this
 
+`#undef ARDUINODUE`
+
+`#undef RP2040`
+
+`#undef ESP8266`
+
+`#undef MINGW`
+
+As a language feature section below these settings can be 
+
+`#define HASFORNEXT`
+
+`#define HASGOSUB`
+
+`#define HASDUMP`
+
+`#define HASAPPLE1`
+
+`#define HASARDUINOIO`
+
+`#undef HASFILEIO`
+
+`#undef HASTONE`
+
+`#undef HASPULSE`
+
+`#define HASSTEFANSEXT`
+
+`#define HASERRORMSG`
+
+`#undef HASVT52`
+
+`#undef HASFLOAT`
+
+The hardware definition section can be all on undef except for 
+
+`#define ARDUINOEEPROM`
+
+Compile the code with these settings and review the memory consumption. For an UNO this should be a 18 kB executable and there should be 1.5 kB of free RAM reported after compilation. Upload the code. 
+
+### Try it out! 
+
+Use the serial monitor of the Arduino IDE with the following settings 
+
+* baudrate 9600 
+* Newline 
+
+The interpreter should show a startup line like 
+
+`Stefan's Basic 1.2 Memory 1024 1024`
+
+and then prompt for input. The first number is the available RAM for BASIC, the second the available EEPROM.
+
+Enter your first BASIC program 
+
+`10 PRINT "HELLO WORLD"`
+
+and run it 
+
+`RUN`
+
+should display "HELLO WORLD" and return to the input prompt.
+
+Typing 
+
+`SAVE `
+
+will store the program into the EEPROM. You can try this out by resetting your Arduino and then reload the program with
+
+`LOAD`
+
+### What's next?
