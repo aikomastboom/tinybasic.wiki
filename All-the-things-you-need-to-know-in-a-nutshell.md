@@ -102,6 +102,8 @@ USR is a function calling low level functions from BASIC.
 
 OPEN, CLOSE, DELETE, CATALOG are very basic file I/O functions.
 
+If you compile for float SIN, COS, TAN, ATAN, LOG, EXP and INT are added and do what they are supposed to do.
+
 ## Target machines and compilation
 
 No makefile or headers are provided. All is in one C file, function definitions are in a initial section in the code. With this putchar and getchar are the only functions in the standard library for input and output. #define ARDUINO replaces these functions with Serial.write and Serial.read for the arduino. The code can be directly compiled in the arduino ide with the build in C++ compiler. The standard serial library costs 180 bytes RAM and 1 kB of flash memory. It is the single biggest library on an arduino. See the article on memory in this Wiki for more information. My main test system is a Arduino Uno, 32 kB flash, 2 kB memory. Other devices I have tested can be found in [Tested Hardware](https://github.com/slviajero/tinybasic/wiki/Tested-Hardware-Platforms). 
@@ -172,4 +174,4 @@ The program was originally written with a 16 bit arithmetic 8 bit machine in min
 
 ## Weaknesses and know bugs
 
-Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. Argument checking after NEXT in nested FOR loops is weird. There are many small inconsistencies. Picoserial doesn't work on a Mega. The program storage is not a chained list as in many BASIC interpreters but just a list of tokens. In long programs finding a line can take a lot of time. In practice this doesn't matter. Programs on Arduinos are small and the larger systems are so fast that one can afford this overhead. Floating point support is still very experimental. Side effects are possible and not all platforms have been tested.
+Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. Argument checking after NEXT in nested FOR loops is weird. There are many small inconsistencies. Picoserial doesn't work on a Mega. The program storage is not a chained list as in many BASIC interpreters but just a list of tokens. In long programs finding a line can take a lot of time. In practice this doesn't matter. Programs on Arduinos are small and the larger systems are so fast that one can afford this overhead. Floating point support is still very "basic". Side effects are possible and not all platforms have been tested.
