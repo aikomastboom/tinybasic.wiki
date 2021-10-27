@@ -36,27 +36,46 @@ After upload and start of the program the Arduino communicates on the serial dev
 
 The display driver code in the BASIC code emulates a simple terminal. It handles scrolling down and cursor control. The following control characters are implemented
 
-* Control B = 2: sets the cursor in the top left corner of the LCD.
-* Control H = 8: sets the cursor back one character (but no delete).
-* Control I = 9: sets the cursor forward one character.
 * Control J = 10: line feed and carriage return. This is the standard new line character in the code. 
-* Control K = 11: line feed, no carriage return.
 * Control L = 12: form feed - clears the entire display, the buffer and positions the cursor top-left.
 * Control M = 13: positions the cursor at the beginning of the actual line. 
-* Control N = 14: turns on the cursor symbol.
-* Control O = 15: turns off the cursor symbol.
-* Control Q = 17: set the cursor column to the following byte.
-* Control R = 18: set the cursor row to the following byte. 
 * Delete = 127: deletes one character and sets the cursor one position back.
 
 This is the minimum of cursor control for a terminal. PRINT, INPUT and program editing work well with this minimal terminal. PUT can be used to send any on the commands and create clean display output. 
+
+If the code is compiled with VT52 support by setting HASVT52, currently the following escape sequences can be uses
+
+* ESC A = 27 65: cursor up
+* ESC B = 27 66: cursor down
+* ESC C = 27 67: cursor right
+* ESC D = 27 68: cursor left
+* ESC E = 27 69: clear screen and cursor home (same as 12)
+* ESC H = 27 72: cursor home 
+* ESC Y x y = 27 80: set cursor to position x-31, y-31. The two values are encoded to be printable and the upper left is 1,1.
 
 The display output vector is &2. Typical commands going to the display are 
 
 `PRINT &2, "Hello world"`
 
-`PUT &2, 17, 2, 18, 9 : REM "Set the cursor to column 2 and row 9"`
+`PUT &2, 12`
 
+## Graphics (still rudimentary)
+
+Some part of the UTFT library are implemented as BASIC commands and tested for the SSD1963. Supported commands are
+
+`COLOR R, G, B`
+
+`PLOT X, Y`
+
+`LINE X0, Y0, X1, Y1`
+
+`RECT X0, Y0, x1, Y1`
+
+`FRECT X0, Y0, x1, Y1`
+
+`CIRCLE X0, Y0, R`
+
+`FCIRCLE X0, Y0, R`
 
 
  
