@@ -53,6 +53,8 @@ If the code is compiled with VT52 support by setting HASVT52, currently the foll
 * ESC H = 27 72: cursor home 
 * ESC Y x y = 27 80: set cursor to position x-31, y-31. The two values are encoded to be printable and the upper left is 1,1.
 
+These codes work for buffered and unbuffered displays. Other vt52 sequences are prepared but unimplemented (https://en.wikipedia.org/wiki/VT52).
+
 The display output vector is &2. Typical commands going to the display are 
 
 `PRINT &2, "Hello world"`
