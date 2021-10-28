@@ -6,8 +6,6 @@
 * a USB Cable to connect it to your computer
 * the working Arduino IDE on your computer
 
-![Any Arduino](https://1drv.ms/u/s!Agc_e3n0AYAhgQ6aozFEkSn8kxIH?e=dxes8H)
-
 ## What to do?
 
 ### Download and compile the BASIC interpreter
