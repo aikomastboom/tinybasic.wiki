@@ -6,7 +6,7 @@
 * a USB Cable to connect it to your computer
 * the working Arduino IDE on your computer
 
-![](https://www.dropbox.com/s/ao3r7ho2gy48gig/IMG_4089.png?dl=0)
+![Any Arduino](https://www.dropbox.com/s/ao3r7ho2gy48gig/IMG_4089.png?dl=0)
 
 ## What to do?
 
