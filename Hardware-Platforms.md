@@ -19,7 +19,7 @@ _(Picoserial only tested / implemented on 168/328. Crashes on MEGA. Conflicts wi
 
 ## Unix 
 
-MacOS X with gcc
+MacOS X with gcc and Xcode
 
 Raspberry PI / raspbian with gcc - Wiring library in preparation
 
