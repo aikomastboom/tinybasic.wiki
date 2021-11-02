@@ -1,4 +1,4 @@
-## Arduino 
+## Arduino / ESP / Raspberry Pi Pico
 
 Diecimila 168 (EEPROM): 512 byte of BASIC memory. Deactivate HASAPPLE1, and activate USEPICOSERIAL. 
 
