@@ -8,12 +8,12 @@ Mega 2560 (EEPROM): 6 kB BASIC memory.
 
 MKR 1010 Wifi (no EEPROM, no Wifi): 28 kB BASIC memory (the MKR code is large)
 
-Generic ESP8266 (no EEPROM, no Wifi) 32 kB BASIC memory.
-(no PROGMEM on esp, not needed, we have more than enough RAM).
+Generic ESP8266 (no EEPROM, no Wifi) 48 kB BASIC memory.
+(no PROGMEM on esp, not needed, we have more than enough RAM,) SPIFFS fully supported.
 
-Arduino DUE, 32 kb BASIC memory, no tone function.
+Arduino DUE, 60 kb BASIC memory, no tone function.
 
-Arduino RP2040 aka Raspberry PI Pico, generic Arduino model with 32 kb BASIC memory.
+Arduino RP2040 aka Raspberry PI Pico, generic Arduino model with 60 kb BASIC memory.
 
 _(Picoserial only tested / implemented on 168/328. Crashes on MEGA. Conflicts with SD library. )_
 
