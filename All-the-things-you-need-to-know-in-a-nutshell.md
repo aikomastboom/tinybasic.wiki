@@ -172,6 +172,12 @@ The program was originally written with a 16 bit arithmetic 8 bit machine in min
 
 `number_t` can be set to a float but this should only be done through the HASFLOAT definition. Although the code is mostly number type independent, input and output functions differ for floats and numbers as basic types.
 
-## Weaknesses and know bugs
+## Weaknesses, know bugs and differences to other BASICs.
 
-Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. Argument checking after NEXT in nested FOR loops is weird. There are many small inconsistencies. Picoserial doesn't work on a Mega. The program storage is not a chained list as in many BASIC interpreters but just a list of tokens. In long programs finding a line can take a lot of time. In practice this doesn't matter. Programs on Arduinos are small and the larger systems are so fast that one can afford this overhead. Floating point support is still very "basic". Side effects are possible and not all platforms have been tested.
+Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. There are many small inconsistencies. Picoserial doesn't work on a Mega. The program storage is not a chained list as in many BASIC interpreters but just a list of tokens. In long programs finding a line can take a lot of time. In practice this doesn't matter. Programs on Arduinos are small and the larger systems are so fast that one can afford this overhead. Floating point support is still very "basic".
+
+A main difference to other basics is the implementation of FOR loops. Jumping out of FOR loops is not allowed and the argument checking after NEXT not consistently implemented. If you want to leave a for loop you need to use a C style BREAK command to clean up the FOR stack. Some older BASIC programs don't like this and have to be adapted. 
+
+Some things other BASICs to as commands have been implemented as special variables. @R is the random number seed. Setting it to any values initialises the random number generator. @R=MILLIS(1) sets it to the milliseconds since start of the program. 
+
+There is no exponentiation operator `^`, no `DEF FN`, and no `READ/DATA` mechanism so for. `READ/DATA` has to be implemented with a fileio or as constants.
