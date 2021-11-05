@@ -10,6 +10,7 @@ Stefan's Tinybasic implements the full language definitions of the legendary  [P
 * HIMEM and LOMEM exist as constants but cannot be assigned.
 * String variables can be two letter like arrays and conventional variable.
 * Apple integer BASIC had an odd feature. Using an array or string variable without subscripts would evaluate to the first element of the object. This has been removed. 
+* Strings autocreate to SBUFSIZE=32 if not dimensioned 
 
 ## Concepts taken over from one of the two which are unusual for a modern BASIC interpreter
 * The @() array from Palo Alto has been ported. This array allows access to the free memory as one big array. 
