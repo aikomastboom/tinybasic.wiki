@@ -22,7 +22,7 @@ See also:
 
 The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC offered as an add on to the Apple 1.
 
-16bit arithmetic with a range -32768 to 32767. 32 bit and 64 bit possible. 32 bit float is also possible.
+16bit arithmetic with a range -32768 to 32767. 32 bit and 64 bit possible. 32 bit float is also possible. The internal typedef number_t and the compiler flag HASFLOAT controls this.
 
 26 integer variable A-Z stored in a static array. In addition a heap of dynamic variables is added like in Apple Integer BASIC. Variable names can be A-Z[0-9] for variables, strings and arrays. Arrays need to be created with DIM. Array indices start with 1. They can be as big as the memory permits.
 
@@ -38,9 +38,11 @@ Expressions include basic arithmetic, conditions and logical operators AND, OR, 
 
 Conditions work C style as part of the expression evaluation with 0 as FALSE and all other values as TRUE.
 
-Functions ABS, SGN, SQR, RND, FRE, PEEK are implemented. 
+Functions ABS, SGN, SQR, POW, RND, FRE, PEEK are implemented. 
 
 SQR is an approximate square root. It is exact for perfect squares with integer number types. For floats the standard C library is used.
+
+POW is exponentiation and requires two arguments. It replaces `^`. If floats are used it is just the standard C pow. For integers it is implemented standalone.
 
 RND is a 16 bit constant seed random number generator which always delivers the same sequence.
 
@@ -62,7 +64,7 @@ GOTO expects an expression, evaluates it and then jumps to the line number. This
 
 FOR TO STEP NEXT is implemented with a maximum nesting size of 4. STEP 0 is legal and generates an infinite loop. Leaving away TO and STEP is allowed. Array elements cannot be used as control variables in FOR to reduce complexity. 
 
-BREAK is "apocryphal" and not generally found in basic. It can be used to abort a FOR loop in the middle, clearing the FOR stack.
+BREAK is "apocryphal" and not generally found in BASIC. It can be used to abort a FOR loop, clearing the FOR stack.
 
 GOSUB, RETURN work in a standard way but GOSUB accepts expressions like GOTO (it is the same function). GOSUB stack depth is 4 by default.
 
@@ -84,7 +86,7 @@ CONT restarts the program where it ended, using only the here variable - (buggy,
 
 REM is a comment but behaves different than in other BASICs. The tokenizer tries to interpret the REM string which may change its format. I recommend to use string constants in REM.
 
-SAVE "!" on an Arduino writes a program to the EEPROM, LOAD "!" reloads it. An EEPROM autorun feature is added as well.  See the page on [SD Card DOS](https://github.com/slviajero/tinybasic/wiki/SD-Card-DOS,-EEPROM-and-related-stuff.) for more details. On a platform with a filesystem like Arduino with an SD as well as Mac, Windows, Linux LOAD "filename" and SAVE "filename" just load and save programs. Programs are stored as ASCII file. Without a parameter the default file name is "file.bas".
+SAVE "!" on an Arduino writes a program to the EEPROM, LOAD "!" reloads it. An EEPROM autorun feature is added as well.  See the page on [SD Card DOS](https://github.com/slviajero/tinybasic/wiki/SD-Card-DOS,-EEPROM-and-related-stuff.) for more details. On a platform with a filesystem like Arduino with an SD as well as Mac, Windows, Linux LOAD "filename" and SAVE "filename" just load and save programs. Programs are stored as ASCII file. Without a parameter the default file name is "file.bas". On ESP8266 SPIFFS is used as filesystem in the internal flash allowing true single board standalone computers.
  
 DWRITE, DREAD, AWRITE, AREAD, PINM, DELAY and MILLIS are the Arduino I/O functions.
 
@@ -130,11 +132,11 @@ ir: a general character pointer for the internal string operations.
 
 FOR and GOSUB have own shallow stacks controlled by constants.
 
-Addresses and numbers are 16 bit on an Arduino by default but both can be changed by redefining the number_t and address_t declaration. It is assumed that number_t is always at least as big as address_t. On 64 bit platforms like Mac, Windows and Linux the number type is a 32 bit signed integer and the address type is a 16 unsigned integer. 
+Addresses and numbers are 16 bit on an Arduino by default but both can be changed by redefining the number_t and address_t declaration. It is assumed that number_t is always at least as big as address_t. On 64 bit platforms like Mac, Windows and Linux the number type is a 32 bit signed integer and the address type is a 16 unsigned integer by default.
 
 The interpreter is written in 3 layers
 
-Layer 0: variable handling, errors, stack, mathemetics and input/output. Layer 0 functions do not change the interpreter state. Also the Arduino I/O functions are layer 0.
+Layer 0: variable handling, errors, stack, mathematics and input/output. Layer 0 functions do not change the interpreter state. Also the Arduino I/O functions are layer 0.
 
 Layer 1: lexical analysis, storing and retrieving programs, expression evaluation. Layer 1 changes global variables and the intepreter state. 
 
@@ -174,7 +176,7 @@ The program was originally written with a 16 bit arithmetic 8 bit machine in min
 
 ## Weaknesses, know bugs and differences to other BASICs.
 
-Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. There are many small inconsistencies. Picoserial doesn't work on a Mega. The program storage is not a chained list as in many BASIC interpreters but just a list of tokens. In long programs finding a line can take a lot of time. In practice this doesn't matter. Programs on Arduinos are small and the larger systems are so fast that one can afford this overhead. Floating point support is still very "basic".
+Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. There are many small inconsistencies. Picoserial doesn't work on a Mega. The program storage is not a chained list as in many BASIC interpreters but just a list of tokens. In long programs finding a line can take a lot of time. In practice this doesn't matter. Programs on Arduinos are small and the larger systems are so fast that one can afford this overhead. 
 
 A main difference to other BASICs is the implementation of FOR loops. Leaving out the beginning, end and step value is allowed and causes defaults 1 for the beginning, the maximum positive value for the end and 1 for the step to be used. Typical code could look like this: `FOR I : PRINT I : IF I>10 THEN BREAK : NEXT`.
 
