@@ -28,7 +28,7 @@ The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC 
 
 An array @() gives access to the entire fre memory. (See Dr. Wang BASIC in my Wiki). On an Arduino @E() has a similar purpose. It gives access to the EEPROM. These arrays do not have to be created with DIM.
 
-Strings and general arrays have to be dimensioned with the DIM statement and are placed on a heap. 
+Strings and general arrays have to be dimensioned with the DIM statement and are placed on a heap. If a string is used without dimenioning it with DIM before it is created with a default length of SBUFSIZE which is 32. 
 
 @$ is a predefined string. It is stored in the same memory location as the input buffer and overwritten on user input.
 
@@ -142,7 +142,7 @@ Layer 2: Statements, control commands and the statement loop.
 
 ## Strings
 
-Strings are implemented Apple Integer BASIC style. See the manual in this Wiki for more details. In expressions strings can be mixed with numbers (sometimes). This is unusual. `a$=a` assigns the character value of `a` to the first element of the string. `a=a$(1)` also works. Strings can be used as character arrays. The implicit character type is signed which is not surprising as the basic type in C is `signed character`. I recommend to use this feature only in simple assignments.
+Strings are implemented Apple Integer BASIC style. See the manual in this Wiki for more details. In expressions strings can be mixed with numbers (sometimes). This is unusual. `a$=a` assigns the character value of `a` to the first element of the string. `a=a$(1)` also works. Strings can be used as character arrays. The implicit character type is signed which is not surprising as the basic type in C is `signed character`. 
 
 ## Arduino I/O: DWRITE, DREAD, AWRITE, AREAD, PINM, DELAY, and MILLIS
 
@@ -180,4 +180,4 @@ A main difference to other BASICs is the implementation of FOR loops. Leaving ou
 
 Some things other BASICs to as commands have been implemented as special variables. @R is the random number seed. Setting it to any values initialises the random number generator. @R=MILLIS(1) sets it to the milliseconds since start of the program. 
 
-There is no exponentiation operator `^`, no `DEF FN`, and no `READ/DATA` mechanism so for. `READ/DATA` has to be implemented with a fileio or as constants.
+There is no exponentiation operator `^` this is replaced by the POW() function, no `DEF FN`, and no `READ/DATA` mechanism so for. `READ/DATA` has to be implemented with a fileio or as constants.
