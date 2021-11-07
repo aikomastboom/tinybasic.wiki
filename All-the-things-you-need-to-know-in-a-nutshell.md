@@ -60,7 +60,7 @@ IF THEN is standard, THEN allows a line number or a statement as an argument. TH
 
 GOTO expects an expression, evaluates it and then jumps to the line number. This is similar to the old small basic variants.
 
-FOR TO STEP NEXT is implemented with a maximum nesting size of 4. STEP 0 is legal and generates an infinite loop. Array elements cannot be used as control variables in FOR to reduce complexity. It is recommended to use the static single digit variables A-Z for this purpose for performance reasons.
+FOR TO STEP NEXT is implemented with a maximum nesting size of 4. STEP 0 is legal and generates an infinite loop. Leaving away TO and STEP is allowed. Array elements cannot be used as control variables in FOR to reduce complexity. 
 
 BREAK is "apocryphal" and not generally found in basic. It can be used to abort a FOR loop in the middle, clearing the FOR stack.
 
@@ -176,7 +176,7 @@ The program was originally written with a 16 bit arithmetic 8 bit machine in min
 
 Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. There are many small inconsistencies. Picoserial doesn't work on a Mega. The program storage is not a chained list as in many BASIC interpreters but just a list of tokens. In long programs finding a line can take a lot of time. In practice this doesn't matter. Programs on Arduinos are small and the larger systems are so fast that one can afford this overhead. Floating point support is still very "basic".
 
-A main difference to other basics is the implementation of FOR loops. Jumping out of FOR loops is not allowed and the argument checking after NEXT not consistently implemented. If you want to leave a for loop you need to use a C style BREAK command to clean up the FOR stack. Some older BASIC programs don't like this and have to be adapted. 
+A main difference to other BASICs is the implementation of FOR loops. Leaving out the beginning, end and step value is allowed and causes defaults 1 for the beginning, the maximum positive value for the end and 1 for the step to be used. Typical code could look like this: `FOR I : PRINT I : IF I>10 THEN BREAK : NEXT`.
 
 Some things other BASICs to as commands have been implemented as special variables. @R is the random number seed. Setting it to any values initialises the random number generator. @R=MILLIS(1) sets it to the milliseconds since start of the program. 
 
