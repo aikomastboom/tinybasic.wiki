@@ -27,6 +27,10 @@ Raspberry PI / raspbian with gcc - Wiring library in preparation
 
 Download MINGW (https://sourceforge.net/projects/mingw/) and set the MINGW macro. MILLIS is currently not implemented on Windows. All other functions work ok.
 
+## MSDOS
+
+Borland's Turbo C Compiler 2.01 is freely available for MSDOS. Use the program dosify in my repo to remove C++ style comments and add the obligatory CR characters at the end of each line. basic.c compiles nicely in DOSBOX including the file IO code. Catalogs and time measurement doesn't work as I didn't take the time to dive into MSDOS header files.
+
 ## Speed and performance
 
 In one of the old Dr. Dobbs journals the tiny program 
