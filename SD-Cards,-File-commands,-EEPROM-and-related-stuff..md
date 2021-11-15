@@ -1,6 +1,6 @@
-## Mac, Linux, and Windows
+## Mac, Linux, Windows, and MSDOS
 
-On a Mac, Linux, and Windows the commands LOAD and SAVE work on the filesystem. They store a file and load it. All files are always stored as ASCII files. Loading is done by calling the `storeline()` command used for adding new lines. It is essentially like typing in lines by hand. If you have an existing program in memory the loaded one is merged line by line. You need to clear the memory using "NEW" if a new program is to be loaded. If LOAD is called in a program, it clears the old program, loads the new one and then continues execution at the first line of the new program.
+On a Mac, Linux, Windows and MSDOS the commands LOAD and SAVE work on the filesystem. They store a file and load it. All files are always stored as ASCII files. Loading is done by calling the `storeline()` command used for adding new lines. It is essentially like typing in lines by hand. If you have an existing program in memory the loaded one is merged line by line. You need to clear the memory using "NEW" if a new program is to be loaded. If LOAD is called in a program, it clears the old program, loads the new one and then continues execution at the first line of the new program.
 
 ## EEPROM file storage
 
@@ -13,5 +13,7 @@ If you compile with ARDUINOSD the SD library is loaded. This costs 12 kB of PROG
 ## File I/O 
 
 Basic file I/O is implemented now. `OPEN "filename", 0` opens a file for reading while OPEN `"filename", 1` opens for writing. `CLOSE 0` and `CLOSE 1` closes the respective file. To write to a file the modifier `&16` has to be set in a print command. `PRINT &16, "hello world"` writes to a file. `INPUT &16, A$` reads from a file. Why is it &16? I will write a few lines on this later.
+
+
 
 
