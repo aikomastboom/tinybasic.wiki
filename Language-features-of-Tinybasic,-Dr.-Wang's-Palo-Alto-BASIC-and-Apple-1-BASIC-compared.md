@@ -46,6 +46,10 @@ DATA, READ, RESTORE
 
 EVAL, MALLOC, ITER
 
+## IoT addons 
+
+(not yet designed)
+
 ## File system commands
 
 OPEN, CLOSE, DELETE, CATALOG
