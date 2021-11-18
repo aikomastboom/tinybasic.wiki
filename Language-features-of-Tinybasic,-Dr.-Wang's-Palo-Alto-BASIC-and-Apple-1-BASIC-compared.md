@@ -38,6 +38,14 @@ NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, SCR, LOMEM, HIMEM, TAB, THEN, POKE, dyna
 
 SQR, FRE, DUMP, SAVE, LOAD, GET, PUT, SET, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, PUSLEIN, @E() EEPROM array, @$ string
 
+## DARTMOUTH BASIC add ons
+
+DATA, READ, RESTORE
+
+## DARKARTS add ons (planned, not yet done)
+
+EVAL, MALLOC, ITER
+
 ## File system commands
 
 OPEN, CLOSE, DELETE, CATALOG
