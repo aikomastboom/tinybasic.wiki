@@ -1,5 +1,7 @@
 ## Arduino / ESP / Raspberry Pi Pico
 
+All these boards are programmed using the Arduino IDE.
+
 Diecimila 168 (EEPROM): 512 byte of BASIC memory. Deactivate HASAPPLE1, and activate USEPICOSERIAL. 
 
 Uno with 328P (EEPROM and LCD Shield), Nano and Nano Wifi with 328 (EEPROM, no Wifi): 1024 bytes BASIC memory.
