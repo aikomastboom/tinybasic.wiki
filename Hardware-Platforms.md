@@ -18,20 +18,34 @@ The first Arduino board I owned. It has only 1kB of RAM and 512 bytes of EEPROM.
 
 ![Arduino Mega256](https://raw.githubusercontent.com/slviajero/tinybasic/main/docs/img/IMG_4210.png)
 
-MKR 1010 Wifi (no EEPROM, no Wifi): 28 kB BASIC memory
+**MKR 1010 Wifi** (no EEPROM, no Wifi): 28 kB BASIC memory
 
 ![Arduino MKR1010](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4216.png?raw=true)
 
-Generic ESP8266 (no EEPROM, no Wifi) 48 kB BASIC memory.
+**Generic ESP8266** (no EEPROM, no Wifi) 48 kB BASIC memory.
 (no PROGMEM on esp, not needed, we have more than enough RAM,) SPIFFS fully supported.
 
+![ESP8266 Module](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4214.png?raw=true)
 
+**Arduino DUE**, 60 kb BASIC memory, no tone function.
 
-Arduino DUE, 60 kb BASIC memory, no tone function.
+![Arduino DUE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4226.png?raw=true)
 
-Arduino RP2040 aka Raspberry PI Pico, generic Arduino model with 60 kb BASIC memory.
+**Arduino RP2040 aka Raspberry PI Pico**, generic Arduino model with 60 kb BASIC memory.
+
+![Arduino rp2040](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4215.png?raw=true)
 
 _(Picoserial only tested / implemented on 168/328. Crashes on MEGA. Conflicts with SD library. )_
+
+## Not yet supported but in preparation FreeRTOS related Hardware
+
+**TTGO ESP8266 with VGA and PS/2**
+
+![TTGO](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4231.png?raw=true)
+
+**STM32F4VE**
+
+![STM32F4VE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4221.png?raw=true)
 
 ## Unix 
 
