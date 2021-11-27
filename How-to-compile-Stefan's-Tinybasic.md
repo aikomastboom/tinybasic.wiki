@@ -1,10 +1,14 @@
 ## Mac, Linux and all the rest that can fork() and exec()
 
-The program comes in one source file with approx. 5000 lines in total, there is no header file or anything else. Just compile basic.c with gcc and you get a running executable. Make sure that the ARDUINO extension in the beginning are unset and adjust the memory size to the desired value and define the language features.
+The program comes in one source file with approx. 7000 lines in total, there is no header file or anything else. Just compile basic.c with gcc and you get a running executable. Make sure that the ARDUINO extension in the beginning are unset and adjust the memory size to the desired value and define the language features.
 
 ## Windows 
 
-basic.c can be compiled with MINGW gcc just like on Mac/Linux. (https://sourceforge.net/projects/mingw/). Define the MINGW macro in the code (see next section). Main issue here is that time measurement code on ns level was not ported.
+basic.c can be compiled with MINGW gcc just like on Mac/Linux. (https://sourceforge.net/projects/mingw/). Define the MINGW macro in the code (see next section). 
+
+## MSDOS
+
+Slightly exotic port. Use the dosify script on a Mac on basic.c to generate a dos basic.c source code. This script add CR and removes oneline comment. This file can be compiled with Turbo C version 2.01. It cannot be loaded in the editor because it is too big. The command line compiler tcc works well. 
 
 ## Arduino, ESP and the likes
 
