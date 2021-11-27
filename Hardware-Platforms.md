@@ -2,9 +2,13 @@
 
 All these boards are programmed using the Arduino IDE.
 
-Diecimila 168 (EEPROM): 512 byte of BASIC memory. Deactivate HASAPPLE1, and activate USEPICOSERIAL. 
+**Diecimila 168 (EEPROM)**: 512 byte of BASIC memory. Deactivate HASAPPLE1, and activate USEPICOSERIAL. 
 
-Uno with 328P (EEPROM and LCD Shield), Nano and Nano Wifi with 328 (EEPROM, no Wifi): 1024 bytes BASIC memory.
+
+
+**Uno with 328P (EEPROM and LCD Shield)**, Nano and Nano Wifi with 328 (EEPROM, no Wifi): 1024 bytes BASIC memory.
+
+
 
 **Mega 2560 (EEPROM):** 6 kB BASIC memory, ideal for a standalone system. 
 
