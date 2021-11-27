@@ -8,6 +8,7 @@ Uno with 328P (EEPROM and LCD Shield), Nano and Nano Wifi with 328 (EEPROM, no W
 
 Mega 2560 (EEPROM): 6 kB BASIC memory. 
 
+![Arduino Mega256](https://raw.githubusercontent.com/slviajero/tinybasic/main/docs/img/IMG_4210.png)
 
 MKR 1010 Wifi (no EEPROM, no Wifi): 28 kB BASIC memory (the MKR code is large)
 
