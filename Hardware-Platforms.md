@@ -10,16 +10,22 @@ The first Arduino board I owned. It has only 1kB of RAM and 512 bytes of EEPROM.
 
 **Uno with 328P (EEPROM and LCD Shield)**, Nano and Nano Wifi with 328 (EEPROM, no Wifi): 1024 bytes BASIC memory.
 
+![Arduino UNO and a LCD Shield](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4211.png?raw=true)
 
+![Pretzel Board](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4217.png?raw=true)
 
 **Mega 2560 (EEPROM):** 6 kB BASIC memory, ideal for a standalone system. 
 
 ![Arduino Mega256](https://raw.githubusercontent.com/slviajero/tinybasic/main/docs/img/IMG_4210.png)
 
-MKR 1010 Wifi (no EEPROM, no Wifi): 28 kB BASIC memory (the MKR code is large)
+MKR 1010 Wifi (no EEPROM, no Wifi): 28 kB BASIC memory
+
+![Arduino MKR1010](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4216.png?raw=true)
 
 Generic ESP8266 (no EEPROM, no Wifi) 48 kB BASIC memory.
 (no PROGMEM on esp, not needed, we have more than enough RAM,) SPIFFS fully supported.
+
+
 
 Arduino DUE, 60 kb BASIC memory, no tone function.
 
