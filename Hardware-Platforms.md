@@ -6,7 +6,7 @@ Diecimila 168 (EEPROM): 512 byte of BASIC memory. Deactivate HASAPPLE1, and acti
 
 Uno with 328P (EEPROM and LCD Shield), Nano and Nano Wifi with 328 (EEPROM, no Wifi): 1024 bytes BASIC memory.
 
-Mega 2560 (EEPROM): 6 kB BASIC memory. 
+**Mega 2560 (EEPROM):** 6 kB BASIC memory, ideal for a standalone system. 
 
 ![Arduino Mega256](https://raw.githubusercontent.com/slviajero/tinybasic/main/docs/img/IMG_4210.png)
 
