@@ -6,6 +6,8 @@ All these boards are programmed using the Arduino IDE.
 
 ![Diecimila 168 - real small](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4213.png?raw=true)
 
+The first Arduino board I owned. It has only 1kB of RAM and 512 bytes of EEPROM. It is my test board for real frugal code. It is still supported with BASIC version 1.2. 
+
 **Uno with 328P (EEPROM and LCD Shield)**, Nano and Nano Wifi with 328 (EEPROM, no Wifi): 1024 bytes BASIC memory.
 
 
