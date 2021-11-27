@@ -51,17 +51,31 @@ _(Picoserial only tested / implemented on 168/328. Crashes on MEGA. Conflicts wi
 
 MacOS X with gcc and Xcode
 
+![Mac OS](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5000.png?raw=true)
+
 Raspberry PI / raspbian with gcc - Wiring library in preparation
+
+![Raspberry PI](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4220.png?raw=true)
 
 ## Windows
 
-Download MINGW (https://sourceforge.net/projects/mingw/) and set the MINGW macro. MILLIS is currently not implemented on Windows. All other functions work ok.
+Download MINGW (https://sourceforge.net/projects/mingw/) and set the MINGW macro. 
 
 ## MSDOS
 
 Borland's Turbo C Compiler 2.01 is freely available for MSDOS (see here https://vetusware.com/download/Borland%20Turbo%20C%202.01/?id=168 or here - megapack - https://archive.org/details/msdos_borland_turbo_c_2.01). Use the program dosify in my repo to remove C++ style comments and add the obligatory CR characters at the end of each line. basic.c compiles nicely in DOSBOX including the file IO code. Catalog doesn't work as I didn't take the time to dive into MSDOS header files.
 
+![MSDOS / Dosbox](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5001.png?raw=true)
+
 ## Standalone system
+
+### Smallness 
+
+![Shielded UNO](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4223.png?raw=true)
+
+### The TFT/DUE machine
+
+![TFT Based system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4228.png?raw=true)
 
 
 ## Speed and performance
