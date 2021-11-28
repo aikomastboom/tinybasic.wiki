@@ -2,17 +2,19 @@
 
 All these boards are programmed using the Arduino IDE.
 
-**Diecimila 168 (EEPROM)**: 400 byte of BASIC memory. Deactivate HASAPPLE1 and all the rest after it, and activate USEPICOSERIAL. 
+**Diecimila 168 (EEPROM)**: 480 byte of BASIC memory. Deactivate HASAPPLE1 and all the rest after it, and activate USEPICOSERIAL. 
 
 ![Diecimila 168 - real small](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4236.png?raw=true)
 
-The first Arduino board I owned. It has only 1kB of RAM and 512 bytes of EEPROM. It is my test board for real frugal code. It is still supported with BASIC version 1.2. 
+The first Arduino board I owned. It has only 1kB of RAM and 512 bytes of EEPROM. It is my test board for real frugal code. It is still supported with BASIC version 1.2. For this board the Picoserial library should be downloaded and activated. This saves buffer space and memory. Picoserial can be found here: https://github.com/slviajero/PicoSerial
 
 **Uno with 328P (EEPROM and LCD Shield)**, Nano and Nano Wifi with 328 (EEPROM, no Wifi): 1024 bytes BASIC memory.
 
 ![Arduino UNO and a LCD Shield](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4211.png?raw=true)
 
 ![Pretzel Board](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4217.png?raw=true)
+
+For the LCD shield the standard Arduino Liquidcrystal library is used.  (https://www.arduino.cc/en/Reference/LiquidCrystal). See the projects page for more.
 
 **Mega 2560 (EEPROM):** 6 kB BASIC memory, ideal for a standalone system. 
 
@@ -104,4 +106,7 @@ Run times quotes in the old Dr. Dobbs were between 2.5 minutes and 10 seconds fo
 My Mac runs the program with Stefan's BASIC in 0.140 ms. This cannot be explained with clock frequency. The bottleneck of the Arduino's is memory access and flash read performance of the interpreter code. My Raspberry Pi 2 needs 3 ms. Both, the Raspberry and the Mac load the interpreter completely into memory or even cache and run it there while the microcontrollers have slow program memories. 
 
 ## Libraries 
+
+* Picoserial to save memory on Diecimila and UNO boards (https://github.com/slviajero/PicoSerial).
+* LCD shield uses LiquidCrystal.h (https://www.arduino.cc/en/Reference/LiquidCrystal).
 
