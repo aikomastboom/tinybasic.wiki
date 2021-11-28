@@ -28,8 +28,6 @@ As a language feature section below these settings can be
 
 `#define HASFORNEXT`
 
-`#define HASGOSUB`
-
 `#define HASDUMP`
 
 `#define HASAPPLE1`
@@ -60,7 +58,7 @@ The hardware definition section all should be on `#undef` except for
 
 `#define ARDUINOEEPROM`
 
-Compile the code with these settings and review the memory consumption. For an UNO this should be a 18 kB executable and there should be 1.5 kB of free RAM reported after compilation. Upload the code. 
+Compile the code with these settings and review the memory consumption. For an UNO this should be a 18 kB executable and there should be 1.3 kB of free RAM reported after compilation. Upload the code. 
 
 ### Try it out! 
 
