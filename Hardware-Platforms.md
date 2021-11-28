@@ -20,7 +20,7 @@ For the LCD shield the standard Arduino Liquidcrystal library is used.  (https:/
 
 ![Arduino Mega256](https://raw.githubusercontent.com/slviajero/tinybasic/main/docs/img/IMG_4210.png)
 
-The MEGA256 is ideal for standalone systems with a small display. 
+The MEGA256 is ideal for standalone systems with a small display. It has enough program memory for the PS2 keyboard library (https://github.com/slviajero/PS2Keyboard) and the 
 
 **MKR 1010 Wifi** (no EEPROM, no Wifi): 28 kB BASIC memory
 
@@ -111,4 +111,6 @@ My Mac runs the program with Stefan's BASIC in 0.140 ms. This cannot be explaine
 
 * Picoserial to save memory on Diecimila and UNO boards (https://github.com/slviajero/PicoSerial).
 * LCD shield uses LiquidCrystal.h (https://www.arduino.cc/en/Reference/LiquidCrystal).
+* PS2 Keyboards on Arduino (https://github.com/slviajero/PS2Keyboard and https://www.pjrc.com/teensy/td_libs_PS2Keyboard.html)
+* Wire.h and Lyquidcrystal_IC2.h for the connection of serial displays (https://github.com/slviajero/LiquidCrystal_I2C)
 
