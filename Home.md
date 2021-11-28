@@ -17,3 +17,7 @@ More articles in this Wiki
 
 The implementation here grew beyond the Apple Integer BASIC language set and offers now floating point, printing, terminal support, Arduino I/O and file I/O as optional language set. Storing in and running programs from EEPROM is possible on the AVR platforms. Building standalone computers is possible. [See the project page for more info on what one can do with this piece of software.](https://github.com/slviajero/tinybasic/wiki/Projects:-1.-Getting-started-on-Arduino)
 
+An Arduino based standalone computer using this BASIC interpreter:
+
+![DUE based standalone system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4228.png?raw=true)
+
