@@ -62,21 +62,21 @@ Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=10
 
 ![STM32F4VE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4221.png?raw=true)
 
-Powerful boards, see docs here https://www.st.com/en/microcontrollers-microprocessors/stm32f407ve.html#overview 
+Powerful boards, see docs here https://www.st.com/en/microcontrollers-microprocessors/stm32f407ve.html#overview or here https://os.mbed.com/users/hudakz/code/STM32F407VET6_Hello/shortlog/ 
 
 ## Unix 
 
-MacOS X with gcc and Xcode
+**MacOS X** with gcc and Xcode
 
 ![Mac OS](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5000.png?raw=true)
 
-Raspberry PI / raspbian with gcc - Wiring library in preparation
+**Raspberry PI** / raspbian with gcc - Wiring library in preparation
 
 ![Raspberry PI](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4220.png?raw=true)
 
 ## Windows
 
-Download MINGW (https://sourceforge.net/projects/mingw/) and set the MINGW macro. 
+**Download MINGW** (https://sourceforge.net/projects/mingw/) and set the MINGW macro. 
 
 ## MSDOS
 
