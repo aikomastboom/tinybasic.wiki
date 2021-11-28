@@ -19,6 +19,6 @@ Load the interpreter like in https://github.com/slviajero/tinybasic/wiki/Project
 
 This activates the display driver and the hardware code for the LCD shield. 
 
-## Example code - the stopwatch code
+## Example code - the stopwatch
 
 ![Stopwatch](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4223.png?raw=true)
