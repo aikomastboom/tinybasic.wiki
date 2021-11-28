@@ -11,13 +11,14 @@
 
 ## What to do?
 
-Load the interpreter like in https://github.com/slviajero/tinybasic/wiki/Projects:-1.-Getting-started-on-Arduino 
-
-Compile with the settings in "Getting started" plus 
+Load the interpreter like in https://github.com/slviajero/tinybasic/wiki/Projects:-1.-Getting-started-on-Arduino and compile with the same settings plus 
 
 `#define LCDSHIELD`
 
 `#define DISPLAYCANSCROLL`
 
+This activates the display driver and the hardware code for the LCD shield. 
+
+## Example code - the stopwatch code
 
 ![Stopwatch](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4223.png?raw=true)
