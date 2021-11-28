@@ -40,9 +40,13 @@ http://arduino.esp8266.com/stable/package_esp8266com_index.json load the board i
 
 ![Arduino DUE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4226.png?raw=true)
 
+The 32 bit workhorse of the Arduinos. Ideal for TFT based standalone systems. See https://github.com/slviajero/tinybasic/wiki/Projects:-4.-A-standalone-computer-with-a-TFT-screen for an example. This board requires the Arduino SAM board extension from board manager.
+
 **Arduino RP2040 aka Raspberry PI Pico**, generic Arduino model with 60 kb BASIC memory.
 
 ![Arduino rp2040](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4215.png?raw=true)
+
+I tried it out but didn't explore all its possibilities. This is a Raspberry Pi Pico branded as Arduino. Board manager has the Arduino Mbed OS extension for this board. Uploading software is a bit tricky. 
 
 _(Picoserial only tested / implemented on 168/328. Crashes on MEGA. Conflicts with SD library. )_
 
@@ -119,3 +123,6 @@ My Mac runs the program with Stefan's BASIC in 0.140 ms. This cannot be explaine
 * PS2 Keyboards on Arduino (https://github.com/slviajero/PS2Keyboard and https://www.pjrc.com/teensy/td_libs_PS2Keyboard.html)
 * Wire.h and Lyquidcrystal_IC2.h for the connection of serial displays (https://github.com/slviajero/LiquidCrystal_I2C)
 
+## Board extension URLs for the Arduino IDE
+
+* https://dl.espressif.com/dl/package_esp32_index.json and/or http://arduino.esp8266.com/stable/package_esp8266com_index.json for ESP8266
