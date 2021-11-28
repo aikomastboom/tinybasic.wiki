@@ -14,11 +14,13 @@ The first Arduino board I owned. It has only 1kB of RAM and 512 bytes of EEPROM.
 
 ![Pretzel Board](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4217.png?raw=true)
 
-For the LCD shield the standard Arduino Liquidcrystal library is used.  (https://www.arduino.cc/en/Reference/LiquidCrystal). See the projects page for more. The Pretzel board libraries for networking are not yet supported
+For the LCD shield the standard Arduino Liquidcrystal library is used.  (https://www.arduino.cc/en/Reference/LiquidCrystal). See the projects page (https://github.com/slviajero/tinybasic/wiki/Projects:-2.-LCD-shield-based-systems.) for more. The Pretzel board libraries for networking are not yet supported
 
 **Mega 2560 (EEPROM):** 6 kB BASIC memory, ideal for a standalone system. 
 
 ![Arduino Mega256](https://raw.githubusercontent.com/slviajero/tinybasic/main/docs/img/IMG_4210.png)
+
+The MEGA256 is ideal for standalone systems with a small display. 
 
 **MKR 1010 Wifi** (no EEPROM, no Wifi): 28 kB BASIC memory
 
