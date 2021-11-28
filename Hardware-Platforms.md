@@ -20,7 +20,7 @@ For the LCD shield the standard Arduino Liquidcrystal library is used.  (https:/
 
 ![Arduino Mega256](https://raw.githubusercontent.com/slviajero/tinybasic/main/docs/img/IMG_4210.png)
 
-The MEGA256 is ideal for standalone systems with a small display. It has enough program memory for the PS2 keyboard library (https://github.com/slviajero/PS2Keyboard) and the 
+The MEGA256 is ideal for standalone systems with a small display. It has enough program memory for the PS2 keyboard library (https://github.com/slviajero/PS2Keyboard) and the I2C Liquidcrystal libraries (https://github.com/slviajero/LiquidCrystal_I2C). Look at this project https://github.com/slviajero/tinybasic/wiki/Projects:-3.-Rockwell-AIM-65-lookalike-computer for more.
 
 **MKR 1010 Wifi** (no EEPROM, no Wifi): 28 kB BASIC memory
 
