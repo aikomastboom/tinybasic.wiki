@@ -62,7 +62,7 @@ Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=10
 
 ![STM32F4VE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4221.png?raw=true)
 
-Powerful board 
+Powerful boards, see docs here https://www.st.com/en/microcontrollers-microprocessors/stm32f407ve.html#overview 
 
 ## Unix 
 
