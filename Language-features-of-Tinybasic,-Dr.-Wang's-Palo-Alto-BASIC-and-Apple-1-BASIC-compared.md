@@ -46,7 +46,7 @@ SIN, COS, TAN, ATAN, POW, EXP, LOG
 
 ## DARTMOUTH BASIC add ons
 
-DATA, READ, RESTORE, ON .. GOTO/GOSUB
+DATA, READ, RESTORE, ON .. GOTO/GOSUB, DEF FN
 
 ## DARKARTS add ons (planned, not yet done)
 
