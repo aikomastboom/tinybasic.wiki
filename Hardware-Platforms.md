@@ -2,7 +2,7 @@
 
 All these boards are programmed using the Arduino IDE.
 
-**Diecimila 168 (EEPROM)**: 512 byte of BASIC memory. Deactivate HASAPPLE1, and activate USEPICOSERIAL. 
+**Diecimila 168 (EEPROM)**: 400 byte of BASIC memory. Deactivate HASAPPLE1 and all the rest after it, and activate USEPICOSERIAL. 
 
 ![Diecimila 168 - real small](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4236.png?raw=true)
 
@@ -77,7 +77,6 @@ Borland's Turbo C Compiler 2.01 is freely available for MSDOS (see here https://
 
 ![TFT Based system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4228.png?raw=true)
 
-
 ## Speed and performance
 
 In one of the old Dr. Dobbs journals the tiny program 
@@ -103,3 +102,6 @@ All this is timed with millis() and therefore inaccurate.
 Run times quotes in the old Dr. Dobbs were between 2.5 minutes and 10 seconds for old 8080 based BASIC interpreters under CP/M with floating point arithmetic. My Apple I clone with a 1 MHz 6502 and Applesoft (floating point) BASIC needs 26 seconds. It doesn't matter if it runs as a program or interactively. 
 
 My Mac runs the program with Stefan's BASIC in 0.140 ms. This cannot be explained with clock frequency. The bottleneck of the Arduino's is memory access and flash read performance of the interpreter code. My Raspberry Pi 2 needs 3 ms. Both, the Raspberry and the Mac load the interpreter completely into memory or even cache and run it there while the microcontrollers have slow program memories. 
+
+## Libraries 
+
