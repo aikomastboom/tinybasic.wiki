@@ -7,9 +7,14 @@ Both serial I2C display and a directly connected model are supported. The defini
 
 Libraries used here are the standard Arduino <LiquidCrystal.h> for directly attached displays like the shield and <Wire.h with <LiquidCrystal_I2C.h> for the I2C modules. 
 
+![Display prototype](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_3846.png?raw=true)
+
 ## Connecting a TFT module 
 
 TFT code is included and tested for a 7 inch SSD1963 display with a TFT shield on an Arduino Mega and DUE. The <UTFT.h> library is used for this.
+
+![TFT Display](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4020.png?raw=true)
+
 
 ## The generic display driver code
 
