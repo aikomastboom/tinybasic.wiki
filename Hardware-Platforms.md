@@ -46,9 +46,9 @@ The 32 bit workhorse of the Arduinos. Ideal for TFT based standalone systems. Se
 
 ![Arduino rp2040](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4215.png?raw=true)
 
-I tried it out but didn't explore all its possibilities. This is a Raspberry Pi Pico branded as Arduino. Board manager has the Arduino Mbed OS extension for this board. Uploading software is a bit tricky. 
+I tried it out but didn't explore all its possibilities. This is a Raspberry Pi Pico branded as Arduino. Board manager has the Arduino Mbed OS extension for this board. Uploading software is a bit tricky. Look here for more https://docs.arduino.cc/hardware/nano-rp2040-connect. 
 
-_(Picoserial only tested / implemented on 168/328. Crashes on MEGA. Conflicts with SD library. )_
+_(Picoserial only tested / implemented on 168/328. Crashes on MEGA. Conflicts with SD library.)_
 
 ## Not yet supported but in preparation FreeRTOS related Hardware
 
