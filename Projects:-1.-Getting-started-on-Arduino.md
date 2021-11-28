@@ -50,6 +50,12 @@ As a language feature section below these settings can be
 
 `#undef HASFLOAT`
 
+`#undef HASGRAPH`
+
+`#undef HASDARTMOUTH`
+
+`#undef HASDARKARTS`
+
 The hardware definition section all should be on `#undef` except for 
 
 `#define ARDUINOEEPROM`
