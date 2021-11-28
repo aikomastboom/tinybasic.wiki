@@ -56,9 +56,13 @@ _(Picoserial only tested / implemented on 168/328. Crashes on MEGA. Conflicts wi
 
 ![TTGO](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4231.png?raw=true)
 
+Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=1083 and this is the software https://github.com/slviajero/FabGL. 
+
 **STM32F4VE**
 
 ![STM32F4VE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4221.png?raw=true)
+
+Powerful board 
 
 ## Unix 
 
