@@ -26,10 +26,15 @@ The MEGA256 is ideal for standalone systems with a small display. It has enough 
 
 ![Arduino MKR1010](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4216.png?raw=true)
 
+This board required the Arduino SAMD board extension in the board manager menu. 
+
 **Generic ESP8266** (no EEPROM, no Wifi) 48 kB BASIC memory.
 (no PROGMEM on esp, not needed, we have more than enough RAM,) SPIFFS fully supported.
 
 ![ESP8266 Module](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4214.png?raw=true)
+
+ESP8266 boards extensions is needed - https://dl.espressif.com/dl/package_esp32_index.json and 
+http://arduino.esp8266.com/stable/package_esp8266com_index.json load the board infos when added in preferences.
 
 **Arduino DUE**, 60 kb BASIC memory, no tone function.
 
