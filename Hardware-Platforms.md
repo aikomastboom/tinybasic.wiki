@@ -124,6 +124,17 @@ My Mac runs the program with Stefan's BASIC in 0.140 ms. This cannot be explaine
 
 ### The timetester
 
+I use the timetester program (https://github.com/slviajero/tinybasic/blob/main/arduinotests/timetester.bas) to check the runtime speed of the interpreter. It does 1 million loops with array assignments, divisions, empty iterations.
+
+Typical numbers in seconds are 
+
+System / Divisions / Array / Empty
+
+DUE (Float) / 48.4 / 54.2 / 19.7
+
+ESP (Float) / 50.2 / 55.0 / 19.1
+
+MEGA (Int16) / 145 / 160 / 45 
 
 
 ## Libraries 
