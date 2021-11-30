@@ -136,7 +136,9 @@ ESP (Float) / 50.2 / 55.0 / 19.1 / 80 Mhz
 
 MEGA (Int16) / 145 / 160 / 45 / 16 Mhz
 
-Mac / 0.02 / 0.026 / 0.006 / Macbook Pro i5
+Mac / 0.252 / 0.328 / 0.075 / Macbook Air i3
+
+MINGW / 0.163 / 0.22 / 0.05 / Windows, i5 1.9 GHz
 
 Dosbox / 413 / 506 / 167 / 3000 cycles = 286@12 Mhz 
 
