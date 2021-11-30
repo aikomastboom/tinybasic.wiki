@@ -128,15 +128,17 @@ I use the timetester program (https://github.com/slviajero/tinybasic/blob/main/a
 
 Typical numbers in seconds are 
 
-System / Divisions / Array / Empty
+System / Divisions / Array / Empty / Comment
 
-DUE (Float) / 48.4 / 54.2 / 19.7
+DUE (Float) / 48.4 / 54.2 / 19.7 / 84 Mhz
 
-ESP (Float) / 50.2 / 55.0 / 19.1
+ESP (Float) / 50.2 / 55.0 / 19.1 / 80 Mhz
 
-MEGA (Int16) / 145 / 160 / 45 
+MEGA (Int16) / 145 / 160 / 45 / 16 Mhz
 
-Mac / 0.02 / 0.026 / 0.006 
+Mac / 0.02 / 0.026 / 0.006 / Macbook Pro i5
+
+Dosbox / 413 / 506 /  / 3000 cycles = 286@12 Mhz 
 
 
 ## Libraries 
