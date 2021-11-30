@@ -96,6 +96,8 @@ Borland's Turbo C Compiler 2.01 is freely available for MSDOS (see here https://
 
 ## Speed and performance
 
+### Dr. Dobbs method
+
 In one of the old Dr. Dobbs journals the tiny program 
 
 `10 FOR I=1 TO 10000 : A=5 : NEXT`
@@ -119,6 +121,10 @@ All this is timed with millis() and therefore inaccurate.
 Run times quotes in the old Dr. Dobbs were between 2.5 minutes and 10 seconds for old 8080 based BASIC interpreters under CP/M with floating point arithmetic. My Apple I clone with a 1 MHz 6502 and Applesoft (floating point) BASIC needs 26 seconds. It doesn't matter if it runs as a program or interactively. 
 
 My Mac runs the program with Stefan's BASIC in 0.140 ms. This cannot be explained with clock frequency. The bottleneck of the Arduino's is memory access and flash read performance of the interpreter code. My Raspberry Pi 2 needs 3 ms. Both, the Raspberry and the Mac load the interpreter completely into memory or even cache and run it there while the microcontrollers have slow program memories. 
+
+### The timetester
+
+
 
 ## Libraries 
 
