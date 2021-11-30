@@ -138,7 +138,7 @@ MEGA (Int16) / 145 / 160 / 45 / 16 Mhz
 
 Mac / 0.02 / 0.026 / 0.006 / Macbook Pro i5
 
-Dosbox / 413 / 506 /  / 3000 cycles = 286@12 Mhz 
+Dosbox / 413 / 506 / 167 / 3000 cycles = 286@12 Mhz 
 
 
 ## Libraries 
