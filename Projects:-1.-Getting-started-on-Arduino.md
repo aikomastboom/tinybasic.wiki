@@ -167,4 +167,4 @@ Running the program will record the value of the sensor read every second for 10
 
 will show the stored values. `AZERO` is a constant containing the lowest analog pin A0. A1 would be `AZERO+1`. 
 
-Please note that storing programs and data in the EEPROM has no safety net in Stefan's BASIC. Managing the free space is entirely up to the program. The program above uses 50 bytes for program storage at low address range of the EEPROM and 200 bytes in the high range. 
+Please note that storing programs and data in the EEPROM has no safety net in Stefan's BASIC. Managing the free space is entirely up to the program. The program above uses 50 bytes for program storage at low address range of the EEPROM and 200 bytes in the high range. It can be downloaded here: [eeprom.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/eeprom.bas)
