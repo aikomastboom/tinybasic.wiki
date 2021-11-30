@@ -141,5 +141,30 @@ The command prompt will appear after reset.
 
 There is more on this entire group of commands here ["SD Cards, File commands, EEPROM and related stuff"](https://github.com/slviajero/tinybasic/wiki/SD-Cards,-File-commands,-EEPROM-and-related-stuff.)
 
+## A mini datalogger
 
+You need any analog sensor and a cable for this project. One nice example would be the photo sensor shown in the picture. It returns an analog value 1023 at absolute darkness and 0 at maximum brightness. 
 
+![Photosensor on an UNO](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4249.png)
+
+Connect the analog output pin of the sensor to the analog port A0 and the digital output to the digital port D2 of the Arduino. Then type in the BASIC program
+
+`10 PINM AZERO, 0`
+
+`20 FOR I=1 TO 100`
+
+`30 @E(I)=AREAD(AZERO)`
+
+`40 DELAY 1000`
+
+`50 NEXT `
+
+and save it to the EEPROM with `SAVE`.
+
+Running the program will record the value of the sensor read every second for 100 times and store it to the EEPROM. @E() is the EEPROM array starting from the highest EEPROM address downward. The program will return after 100 reads. Typing in 
+
+`FOR I=1 TO 100 : PRINT I, @E(I) : NEXT` 
+
+will show the stored values. `AZERO` is a constant containing the lowest analog pin A0. A1 would be `AZERO+1`. 
+
+Please note that storing programs and data in the EEPROM has no safety net in Stefan's BASIC. Managing the free space is entirely up to the program. The program above uses 50 bytes for program storage at low address range of the EEPROM and 200 bytes in the high range. 
