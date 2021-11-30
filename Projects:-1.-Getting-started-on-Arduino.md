@@ -113,4 +113,31 @@ The equivalent to "Hello World" on Arduinos is the blink program. In BASIC it lo
 
 Type it in and start it with `RUN` command. The little LED on your Arduino should blink now in 1 second intervals. Sending the character '#' will interrupt the program and make the interpreter return to the command prompt. You can download the blink program here [blink.bas.](https://github.com/slviajero/tinybasic/blob/main/arduinotests/blink.bas)
 
+The Arduino LED will start to blink. Sending the character '#' will interrupt the program. All other input is ignored. Typing any other character than '#' will flood the serial buffer and the interrupt character will no longer be recognised. 
+
+The Arduino functions work pretty much as in C++. See here for the [ported commands.](https://github.com/slviajero/tinybasic/wiki/The-Arduino-IO-functions). You can try them in interactive mode. This is one of the advantages of running BASIC on an Arduino. 
+
+Again, you can save your work to the EEPROM by typing `SAVE` and reload the program at a later time using `LOAD`.
+
+### Autorun from EEPROM
+
+If you have saved a program to EEPROM you can activate the autorun flag by typing 
+
+`SET 1,1` 
+
+If you reset the Arduino now using the reset button or disconnecting and connecting the power supply, the program is started automatically. No command prompt will appear. Sending '#' from the serial console will interrupt the program.
+
+If you type 
+
+`LIST`
+
+now, no program will be shown. Autorun programs are not loaded to RAM but are executed directly from the EEPROM. This way, the entire RAM is available in autorun mode. 
+
+The autorun flag can be removed by the command 
+
+`SET 1,0`
+
+The command prompt will appear after reset. 
+
+
 
