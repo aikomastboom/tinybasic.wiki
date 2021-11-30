@@ -115,7 +115,7 @@ Type it in and start it with `RUN` command. The little LED on your Arduino shoul
 
 The Arduino LED will start to blink. Sending the character '#' will interrupt the program. All other input is ignored. Typing any other character than '#' will flood the serial buffer and the interrupt character will no longer be recognised. 
 
-The Arduino functions work pretty much as in C++. See here for the [ported commands.](https://github.com/slviajero/tinybasic/wiki/The-Arduino-IO-functions). You can try them in interactive mode. This is one of the advantages of running BASIC on an Arduino. 
+The Arduino functions work pretty much as in C++. See here for the [ported commands.](https://github.com/slviajero/tinybasic/wiki/The-Arduino-IO-functions) You can try them in interactive mode. This is one of the advantages of running BASIC on an Arduino. 
 
 Again, you can save your work to the EEPROM by typing `SAVE` and reload the program at a later time using `LOAD`.
 
@@ -138,6 +138,8 @@ The autorun flag can be removed by the command
 `SET 1,0`
 
 The command prompt will appear after reset. 
+
+There is more on this entire group of commands here ["SD Cards, File commands, EEPROM and related stuff"](https://github.com/slviajero/tinybasic/wiki/SD-Cards,-File-commands,-EEPROM-and-related-stuff.)
 
 
 
