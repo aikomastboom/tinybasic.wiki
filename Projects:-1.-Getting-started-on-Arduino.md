@@ -141,7 +141,7 @@ The command prompt will appear after reset.
 
 There is more on this entire group of commands here ["SD Cards, File commands, EEPROM and related stuff"](https://github.com/slviajero/tinybasic/wiki/SD-Cards,-File-commands,-EEPROM-and-related-stuff.)
 
-## A mini datalogger
+## Reading data
 
 You need any analog sensor and a cable for this project. One nice example would be the photo sensor shown in the picture. It returns an analog value 1023 at absolute darkness and 0 at maximum brightness. 
 
@@ -149,22 +149,28 @@ You need any analog sensor and a cable for this project. One nice example would 
 
 Connect the analog output pin of the sensor to the analog port A0 and the digital output to the digital port D2 of the Arduino. Then type in the BASIC program
 
-`10 PINM AZERO, 0`
+`10 PINM AZERO ,0`
 
-`20 FOR I=1 TO 100`
+`20 M0=1024:M1=0`
 
-`30 @E(I)=AREAD(AZERO)`
+`30 FOR I=1 TO 10`
 
-`40 DELAY 1000`
+`40 L=AREAD (AZERO )`
 
-`50 NEXT `
+`50 IF M0>L THEN M0=L`
+
+`60 IF M1<L THEN M1=L`
+
+`70 DELAY 1000`
+
+`80 NEXT I`
+
+`90 PRINT "Minimum ",M0`
+
+`100 PRINT "Maximum ",M1`
 
 and save it to the EEPROM with `SAVE`.
 
-Running the program will record the value of the sensor read every second for 100 times and store it to the EEPROM. @E() is the EEPROM array starting from the highest EEPROM address downward. The program will return after 100 reads. Typing in 
+Running the program will record the value of the sensor read every second for 10 times and calculate minimum and maximum values.
 
-`FOR I=1 TO 100 : PRINT I, @E(I) : NEXT` 
-
-will show the stored values. `AZERO` is a constant containing the lowest analog pin A0. A1 would be `AZERO+1`. 
-
-Please note that storing programs and data in the EEPROM has no safety net in Stefan's BASIC. Managing the free space is entirely up to the program. The program above uses 50 bytes for program storage at low address range of the EEPROM and 200 bytes in the high range. It can be downloaded here: [eeprom.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/eeprom.bas)
+`AZERO` is a constant containing the lowest analog pin A0. A1 would be `AZERO+1`. The program can be downloaded here [minmax.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/minmax.bas).
