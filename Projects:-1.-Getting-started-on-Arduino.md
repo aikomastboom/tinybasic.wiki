@@ -174,3 +174,6 @@ and save it to the EEPROM with `SAVE`.
 Running the program will record the value of the sensor read every second for 10 times and calculate minimum and maximum values.
 
 `AZERO` is a constant containing the lowest analog pin A0. A1 would be `AZERO+1`. The program can be downloaded here [minmax.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/minmax.bas).
+
+## Storing data
+
