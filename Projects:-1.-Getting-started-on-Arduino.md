@@ -171,9 +171,30 @@ Connect the analog output pin of the sensor to the analog port A0 and the digita
 
 and save it to the EEPROM with `SAVE`.
 
-Running the program will record the value of the sensor read every second for 10 times and calculate minimum and maximum values.
+Running the program will record the value of the sensor read every second for 10 times and calculate the minimum and maximum values.
 
 `AZERO` is a constant containing the lowest analog pin A0. A1 would be `AZERO+1`. The program can be downloaded here [minmax.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/minmax.bas).
 
 ## Storing data
+
+The EEPROM of the Arduino can be used to store measurement data. This sketch measures the average light intensity for one minute and stores the result in the EEPROM:
+
+`10 PRINT "Previous measurement ",@E(1)`
+
+`20 PRINT "Starting new measurement"`
+
+`30 L=0`
+
+`40 FOR I=1 TO 60`
+
+`50 L=L+AREAD (AZERO )/10`
+
+`60 DELAY 1000`
+
+`70 NEXT `
+
+`80 @E(1)=L/60`
+
+`90 PRINT "Average = ",@E(1)`
+
 
