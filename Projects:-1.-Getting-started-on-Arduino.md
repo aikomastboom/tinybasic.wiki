@@ -177,7 +177,7 @@ Running the program will record the value of the sensor read every second for 10
 
 ## Storing data
 
-The EEPROM of the Arduino can be used to store measurement data. This sketch measures the average light intensity for one minute and stores the result in the EEPROM:
+The EEPROM of the Arduino can be used to store measurement data. The sketch [eeprom.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/eeprom.bas) measures the average light intensity for one minute and stores the result in the EEPROM:
 
 `10 PRINT "Previous measurement ",@E(1)`
 
@@ -196,5 +196,7 @@ The EEPROM of the Arduino can be used to store measurement data. This sketch mea
 `80 @E(1)=L/60`
 
 `90 PRINT "Average = ",@E(1)`
+
+After activation of the autorun feature with `SET 1,1` the Arduino can be used without a computer to measure data. The value can be read the next time the Arduino is connected to a computer. 
 
 
