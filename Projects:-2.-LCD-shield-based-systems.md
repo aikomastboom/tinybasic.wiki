@@ -26,6 +26,8 @@ This activates the display driver and the hardware code for the LCD shield. Comp
 
 ## Try it out!
 
+### "Hello World"
+
 Connect to the Arduino with the Serial Monitor or CoolTerm. Enter 
 
 `print &2, "hello world"` 
@@ -39,6 +41,26 @@ The modifier `&2` redirects the output of the print command to the display. With
 `put &2, 12`
 
 to clear the display screen. 12 is the ASCII code of Form Feed and is used to clear the screen.
+
+### Keypad function
+
+Type in the code 
+
+`10 PRINT &2,"LCD shield test"`
+
+`20 PRINT &2,"Key code: ";`
+
+`30 @X=8:@Y=1`
+
+`40 GET &2,A`
+
+`50 IF A<>0 THEN PRINT &2,A;`
+
+`60 DELAY 10`
+
+`70 GOTO 30`
+
+or upload it to the Arduino with CoolTerm using [shield.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/shield.bas).
 
 ## Example code - the stopwatch
 
