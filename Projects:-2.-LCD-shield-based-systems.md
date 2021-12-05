@@ -46,19 +46,21 @@ to clear the display screen. 12 is the ASCII code of Form Feed and is used to cl
 
 Type in the code 
 
-`10 PRINT &2,"LCD shield test"`
+`10 PUT &2, 12`
 
-`20 PRINT &2,"Key code: ";`
+`20 PRINT &2,"LCD shield test"`
 
-`30 @X=8:@Y=1`
+`30 PRINT &2,"Key code: ";`
 
-`40 GET &2,A`
+`40 @X=8:@Y=1`
 
-`50 IF A<>0 THEN PRINT &2,A;`
+`50 GET &2,A`
 
-`60 DELAY 10`
+`60 IF A<>0 THEN PRINT &2,A;`
 
-`70 GOTO 30`
+`70 DELAY 10`
+
+`80 GOTO 30`
 
 or upload it to the Arduino with CoolTerm using [shield.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/shield.bas).
 
