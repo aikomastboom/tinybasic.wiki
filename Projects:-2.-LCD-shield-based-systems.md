@@ -3,7 +3,7 @@
 ## What do need?
 
 * an Arduino UNO or MEGA
-* a standard LCD shield with buttons
+* a standard LCD 16*2 shield with buttons, mine is from [SainSmart](https://www.sainsmart.com/products/1602-lcd-module-v3-display-with-keypad) 
 * a USB Cable to connect it to your computer
 * the working Arduino IDE on your computer
 * the Arduino LiquidCrystal library https://www.arduino.cc/en/Reference/LiquidCrystal
@@ -12,13 +12,15 @@
 
 ## What to do?
 
-Load the interpreter like in https://github.com/slviajero/tinybasic/wiki/Projects:-1.-Getting-started-on-Arduino and compile with the same settings plus 
+Load the interpreter like in [Project 1](https://github.com/slviajero/tinybasic/wiki/Projects:-1.-Getting-started-on-Arduino). Use the settings of this project for the language features. Change the definitions in the hardware section to
 
 `#define LCDSHIELD`
 
 `#define DISPLAYCANSCROLL`
 
-This activates the display driver and the hardware code for the LCD shield. 
+This activates the display driver and the hardware code for the LCD shield. Compile and upload the script.
+
+
 
 ## Example code - the stopwatch
 
