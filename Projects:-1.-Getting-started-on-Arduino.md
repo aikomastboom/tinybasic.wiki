@@ -201,4 +201,24 @@ The EEPROM of the Arduino can be used to store measurement data. The sketch [eep
 
 After activation of the autorun feature with `SET 1,1` the Arduino can be used without a computer to measure data. The value can be read the next time the Arduino is connected to a computer. 
 
+## Terminal programs
+
+The Arduino IDE has a simple serial monitor but no full featured terminal program that can download and upload data. Many solutions for this exist. I recommend and use Roger Meier's CoolTerm [CoolTerm.](  http://freeware.the-meiers.org) Binaries for Windows, Linux and Mac exist. The program is a full featured serial terminal. 
+
+Before connecting to the Arduino the terminal programs has to be configured in the Options menu:
+
+![Serial Options](https://github.com/slviajero/tinybasic/blob/main/docs/img/CoolTerm1.png)
+
+Set the port to your serial port (the same as the Arduino IDE used), the baudrate to 9600, data to 8, parity to none and stop to 1. These are the default settings of Arduino serial and Stefan's BASIC. 
+
+In the terminal configuration page chose these options:
+
+![Terminal Options](https://github.com/slviajero/tinybasic/blob/main/docs/img/CoolTerm2.png)
+
+Raw mode transfers every keystroke, key emulation has to be Unix style LF. In addition to this "Handle DEL and BS" is needed to delete data in a line and "Handle FF" enables clearing the screen from BASIC. These are the minimal terminal functions in the standard BASIC language set.
+
+The terminal settings for the use of Stefan's BASIC on an Arduino can be downloaded here: [CoolTerm settings](https://github.com/slviajero/tinybasic/blob/main/misc/stefansbasic.stc). 
+
+
+
 
