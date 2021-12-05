@@ -24,7 +24,15 @@ Change the definitions in the hardware section to
 
 This activates the display driver and the hardware code for the LCD shield. Compile and upload the script.
 
+## Try it out!
 
+Connect to the Arduino with the Serial Monitor or CoolTerm. Enter 
+
+`print &2, "hello world"` 
+
+and look on the display. It should display the string in the upper left corner of the display. 
+
+![Hello World](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5003.png)
 
 ## Example code - the stopwatch
 
