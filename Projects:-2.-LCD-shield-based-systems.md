@@ -66,6 +66,8 @@ or upload it to the Arduino with CoolTerm using [shield.bas](https://github.com/
 
 ![Shield test output](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4271.png)
 
+The keys are mapped to single character values - select = 's', right ='r', left = 'l', up = 'u' and down = 'd'.
+
 ## Example code - the stopwatch
 
 ![Stopwatch](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4223.png?raw=true)
