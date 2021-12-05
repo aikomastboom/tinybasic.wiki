@@ -203,7 +203,9 @@ After activation of the autorun feature with `SET 1,1` the Arduino can be used w
 
 ## Terminal programs
 
-The Arduino IDE has a simple serial monitor but no full featured terminal program that can download and upload data. Many solutions for this exist. I recommend and use Roger Meier's CoolTerm [CoolTerm.](  http://freeware.the-meiers.org) Binaries for Windows, Linux and Mac exist. The program is a full featured serial terminal. 
+### Settings 
+
+The Arduino IDE has a simple serial monitor but cannot download and upload data. Many solutions for this exist. I recommend and use Roger Meier's CoolTerm [CoolTerm.](  http://freeware.the-meiers.org) Binaries for Windows, Linux and Mac exist. The program is a full featured serial terminal. 
 
 Before connecting to the Arduino the terminal programs has to be configured in the Options menu:
 
@@ -217,8 +219,19 @@ In the terminal configuration page chose these options:
 
 Raw mode transfers every keystroke, key emulation has to be Unix style LF. In addition to this "Handle DEL and BS" is needed to delete data in a line and "Handle FF" enables clearing the screen from BASIC. These are the minimal terminal functions in the standard BASIC language set.
 
-The terminal settings for the use of Stefan's BASIC on an Arduino can be downloaded here: [CoolTerm settings](https://github.com/slviajero/tinybasic/blob/main/misc/stefansbasic.stc). 
+The terminal settings for the use of Stefan's BASIC on an Arduino can be downloaded here: [CoolTerm settings](https://github.com/slviajero/tinybasic/blob/main/misc/stefansbasic.stc). The program is not a full features vt52/100 compatible terminal program. It offers no cursor control. 
 
+### Uploading or downloading a program
+
+For file upload goto the Connection menu in CoolTerm and select Send Text/ Binary File. One nice example could the the [letter guessing game](https://github.com/slviajero/tinybasic/blob/main/basicgames/letter.bas) from 101 BASIC games. It fit's into a 1k Arduino BASIC memory. Upload the program and enjoy 1975 gaming fun. 
+
+With the current settings of CoolTerm there is no flow control. Timing problems can cause the upload to fail as BASIC on the Arduino doesn't receive characters fast enough. A simple fix would be to add small delays in the Transmit page of CoolTerm's configuration menu. A 3ms line delay does the job. 
+
+![Delay settings](https://github.com/slviajero/tinybasic/blob/main/docs/img/CoolTerm3.png)
+
+Alternatively one can activating XON/XOFF flow control in BASIC and in the terminal.
+
+A program can be downloaded from the Arduino using the Capture Text/ Binary File function. After starting the capture type `LIST` and then stop the capture. Edit the file on your computer to remove the last and first line.
 
 
 
