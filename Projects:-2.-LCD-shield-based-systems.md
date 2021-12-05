@@ -66,7 +66,9 @@ or upload it to the Arduino with CoolTerm using [shield.bas](https://github.com/
 
 ![Shield test output](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4271.png)
 
-The keys are mapped to single character values - select = 's', right ='r', left = 'l', up = 'u' and down = 'd'.
+The keys are mapped to single character ASCII values - select = 's', right ='r', left = 'l', up = 'u' and down = 'd'. `GET &2, A` returns these values into the variable A whenever the key is pressed and 0 if no key is pressed. 
+
+This code uses the special variables `@X` and `@Y` to position the cursor. They contain the horizontal and vertical position of the cursor starting at 0 and can be read or assigned by the program. 
 
 ## Example code - the stopwatch
 
