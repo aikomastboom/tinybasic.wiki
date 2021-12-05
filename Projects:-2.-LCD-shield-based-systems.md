@@ -34,6 +34,12 @@ and look on the display. It should display the string in the upper left corner o
 
 ![Hello World](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5003.png)
 
+The modifier `&2` redirects the output of the print command to the display. With the settings above the display can be accessed as a mini terminal, capable of scrolling and a few terminal commands. Type 
+
+`put &2, 12`
+
+to clear the display screen. 12 is the ASCII code of Form Feed and is used to clear the screen.
+
 ## Example code - the stopwatch
 
 ![Stopwatch](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4223.png?raw=true)
