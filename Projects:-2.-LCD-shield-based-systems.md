@@ -64,6 +64,8 @@ Type in the code
 
 or upload it to the Arduino with CoolTerm using [shield.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/shield.bas). Type `RUN` to start the program then press one of the shield keys. The key code is displayed in the second line. 
 
+![Shield test output](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4271.png)
+
 ## Example code - the stopwatch
 
 ![Stopwatch](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4223.png?raw=true)
