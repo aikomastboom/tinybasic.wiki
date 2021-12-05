@@ -12,7 +12,11 @@
 
 ## What to do?
 
-Load the interpreter like in [Project 1](https://github.com/slviajero/tinybasic/wiki/Projects:-1.-Getting-started-on-Arduino). Use the settings of this project for the language features. Change the definitions in the hardware section to
+Load the interpreter like in [Project 1](https://github.com/slviajero/tinybasic/wiki/Projects:-1.-Getting-started-on-Arduino). Use the settings of this project for the language features but add
+
+`define HASVT52`
+
+Change the definitions in the hardware section to
 
 `#define LCDSHIELD`
 
