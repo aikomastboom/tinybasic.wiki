@@ -62,7 +62,7 @@ Type in the code
 
 `80 GOTO 30`
 
-or upload it to the Arduino with CoolTerm using [shield.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/shield.bas).
+or upload it to the Arduino with CoolTerm using [shield.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/shield.bas). Type `RUN` to start the program then press one of the shield keys. The key code is displayed in the second line. 
 
 ## Example code - the stopwatch
 
