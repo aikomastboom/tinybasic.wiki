@@ -67,6 +67,8 @@ Use the serial monitor of the Arduino IDE with the following settings
 * baudrate 9600 
 * Newline 
 
+![Hello World](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5002.png)
+
 The interpreter should show a startup line like 
 
 `Stefan's Basic 1.2 Memory 1024 1024`
