@@ -108,10 +108,13 @@ Type in the following code or download it from this link [dispbuf.bas](https://g
 
 `220 RETURN`
 
+You can move around the 'X' symbol with the keys. Pressing select outputs the position of the symbol on the screen.
+
 ![Display buffer text](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4272.png)
 
+The code uses the display buffer array `@D()`. Writing to it displays a character directly on the screen. `@D()`starts at array subscript one and counts cells from left to right and top to bottom. Note how the program converts strings to integers in line 40 and 60. In assignments strings yield the ASCII code of the first character as their integer values. This only works in assignments or on the right hand side of integer expressions. 
 
-
+The program has the typical structure of Arduino sketches - line 10 and 20 are setup(), lines 30 to 140 are the loop and lines 200 to 220 are a function.
 
 ## Example code - the stopwatch
 
