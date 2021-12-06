@@ -70,6 +70,15 @@ The keys are mapped to single character ASCII values - select = 's', right ='r',
 
 This code uses the special variables `@X` and `@Y` to position the cursor. They contain the horizontal and vertical position of the cursor starting at 0 and can be read or assigned by the program. 
 
+### Display buffer array
+
+Type in the following code or download it from this link [dispbuf.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/dispbuf.bas) then type `RUN`. 
+
+![Display buffer text](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4272.png)
+
+
+
+
 ## Example code - the stopwatch
 
 ![Stopwatch](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4223.png?raw=true)
