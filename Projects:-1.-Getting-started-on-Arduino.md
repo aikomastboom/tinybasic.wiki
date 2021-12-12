@@ -205,7 +205,7 @@ After activation of the autorun feature with `SET 1,1` the Arduino can be used w
 
 ### Settings 
 
-The Arduino IDE has a simple serial monitor but cannot download and upload data. Many solutions for this exist. I recommend and use Roger Meier's CoolTerm [CoolTerm.](  http://freeware.the-meiers.org) Binaries for Windows, Linux and Mac exist. The program is a full featured serial terminal. 
+The Arduino IDE has a simple serial monitor but cannot download and upload data. Many solutions for this exist. I recommend and use Roger Meier's CoolTerm [CoolTerm.](  http://freeware.the-meiers.org) Binaries for Windows, Linux and Mac exist. The program is a full featured serial terminal. I downloaded my Mac binary from [MacUpdate](https://www.macupdate.com/app/mac/31352/coolterm).
 
 Before connecting to the Arduino the terminal programs has to be configured in the Options menu:
 
