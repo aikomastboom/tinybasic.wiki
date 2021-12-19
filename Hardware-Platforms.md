@@ -50,7 +50,7 @@ I tried it out but didn't explore all its possibilities. This is a Raspberry Pi 
 
 _(Picoserial only tested / implemented on 168/328. Crashes on MEGA. Conflicts with SD library.)_
 
-## Not yet supported but in preparation FreeRTOS related Hardware
+## Not yet supported but in preparation
 
 **TTGO ESP8266 with VGA and PS/2**
 
@@ -62,7 +62,9 @@ Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=10
 
 ![STM32F4VE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4221.png?raw=true)
 
-Powerful boards, see docs here https://www.st.com/en/microcontrollers-microprocessors/stm32f407ve.html#overview or here https://os.mbed.com/users/hudakz/code/STM32F407VET6_Hello/shortlog/ 
+Powerful boards, see docs here https://www.st.com/en/microcontrollers-microprocessors/stm32f407ve.html#overview or here https://os.mbed.com/users/hudakz/code/STM32F407VET6_Hello/shortlog/ or here https://stm32-base.org/boards/STM32F407VET6-STM32-F4VE-V2.0
+
+OS information in this repo https://github.com/stm32duino/Arduino_Core_STM32 
 
 ## Unix 
 
