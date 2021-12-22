@@ -122,9 +122,10 @@ We want a system with EEPROM support (ARDUINOEEPROM), PS2 keyboard support (ARDU
 
 Enjoy typing in your first BASIC commands. 
 
-## What's next*
+## What's next?
 
 ### Add a printer 
 
+There is a large number of small thermal printers on the market, all very similar to the one originally used in the AIM65.  These printer have serial TTL and RS232 interfaces. They need a lot of power and cannot be attached to the Arduino 5V lines. An additional 9V power supply with at least 2A current is needed. Specs of these printers typically look like this https://github.com/slviajero/tinybasic/blob/main/misc/ThermalprinterSpecs.pdf. 
 
 
