@@ -52,6 +52,71 @@ Connect the I2C and voltage wires to the Arduino. I used a small breadboard beca
 
 The upper two connectors are ground and 5V. This goes to the prototyping shield and the respective sockets. SDA and SCL are connected to PINs 20 and 21 of the Arduino MEGA.
 
+### Put everything together and upload the software.
+
+Put the prototype board on the Mega, plug in the PS2 keyboard and the USB cable. I mounted everything on a plywood board screwing the MEGA on its little plastic bed on the board.
+
+Load the BASIC interpreter into the ARDUINO IDE and set the following language settings
+
+`#define HASFORNEXT`
+
+`#define HASDUMP`
+
+`#define HASAPPLE1`
+
+`#define HASARDUINOIO`
+
+`#define HASFILEIO`
+
+`#define HASTONE`
+
+`#define HASPULSE`
+
+`#define HASSTEFANSEXT`
+
+`#define HASERRORMSG`
+
+`#define HASVT52`
+
+`#define HASFLOAT`
+
+`#undef HASGRAPH`
+
+`#define HASDARTMOUTH`
+
+`#define HASDARKARTS`
+
+`#define HASIOT`
+
+Only HASGRAPH is undefined, all other features are included. The MEGA has more than enough flash for the full BASIC language set.
+
+The hardware settings should be 
+
+`#undef USESPICOSERIAL`
+
+`#define ARDUINOEEPROM`
+
+`#define ARDUINOPS2`
+
+`#undef ARDUINOPRT`
+
+`#define DISPLAYCANSCROLL`
+
+`#define ARDUINOLCDI2C`
+
+`#undef LCDSHIELD`
+
+`#undef ARDUINOTFT`
+
+`#undef ARDUINOSD`
+
+`#undef ESPSPIFFS`
+
+`#undef HASDATASHIELD`
+
+`#define STANDALONE`
+
+We want a system with EEPROM support (ARDUINOEEPROM), PS2 keyboard support (ARDUINOPS2), an I2C display (ARDUINOLCDI2C) and full scroll support of the display (DISPLAYCANSCROLL).
 
 
 
