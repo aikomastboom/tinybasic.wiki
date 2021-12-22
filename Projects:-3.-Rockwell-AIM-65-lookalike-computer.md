@@ -28,4 +28,11 @@ The Rockwell AIM 65 was one of the early 6502 based computers of the 70s. It had
 
 ## What to do?
 
+### Prepare the prototype shield
+
+Solder the PS2 keyboard socket on the outer side of the prototype shield. Then connect the wires. My layout is to use pin 2 of the Arduino for the PS2 clock and pin 3 for the PS2 data line. Pinouts and instruction can be found following this link https://www.pjrc.com/teensy/td_libs_PS2Keyboard.html. My slightly messy prototype looks like this
+
+![Messy](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4296.png)
+
+Please make sure that you get the pinout right. PS2 keyboard can be fried easily with the wrong polarity.
 
