@@ -32,7 +32,9 @@ Solder the PS2 keyboard socket on the outer side of the prototype shield. Then c
 
 ![Messy](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4296.png)
 
-Please make sure that you get the pinout right. PS2 keyboard can be fried easily with the wrong polarity. Download the PS2 library. Paul Stoffregen's PS2 library is supplied through the Arduino IDE for download. The latest version is 2.4. This library has a bug in handling keymaps with altgr key like German. I fixed the bug in my fork if the library https://github.com/slviajero/PS2Keyboard.
+Please make sure that you get the pinout right. PS2 keyboard can be fried easily with the wrong polarity. Download the PS2 library. 
+
+Paul Stoffregen's PS2 library is supplied through the Arduino IDE for download. The latest version is 2.4. **This library has a bug in handling keymaps with altgr key like German.** I fixed the bug in my fork if the library https://github.com/slviajero/PS2Keyboard.
 
 ### Mount and connect the LCD display
 
