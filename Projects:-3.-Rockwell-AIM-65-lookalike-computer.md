@@ -42,8 +42,15 @@ Stefan's BASIC supports I2C and directly attached 20*4 LCD displays. For my firs
 
 Connect the I2C and voltage wires to the Arduino. I used a small breadboard because I want to use the I2C interface not only for the display but also for the other sensors. 
 
+### Mount and connect the LCD display
+
+Stefan's BASIC supports I2C and directly attached 20*4 LCD displays. For my first prototype I used a raw display with a parallel interface which leads to a lot of cables and breadboards. I2C is the better option.
+
+Connect the I2C and voltage wires to the Arduino. I used a small breadboard because I want to use the I2C interface not only for the display but also for the other sensors. 
+
 ![I2C Display](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4305.png)
 
+The upper two connectors are ground and 5V. This goes to the prototyping shield and the respective sockets. SDA and SCL are connected to PINs 20 and 21 of the Arduino MEGA.
 
 
 
