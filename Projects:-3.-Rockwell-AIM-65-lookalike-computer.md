@@ -122,3 +122,9 @@ We want a system with EEPROM support (ARDUINOEEPROM), PS2 keyboard support (ARDU
 
 Enjoy typing in your first BASIC commands. 
 
+## What's next*
+
+### Add a printer 
+
+
+
