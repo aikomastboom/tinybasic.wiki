@@ -126,6 +126,27 @@ Enjoy typing in your first BASIC commands.
 
 ### Add a printer 
 
-There is a large number of small thermal printers on the market, all very similar to the one originally used in the AIM65.  These printer have serial TTL and RS232 interfaces. They need a lot of power and cannot be attached to the Arduino 5V lines. An additional 9V power supply with at least 2A current is needed. Specs of these printers typically look like this https://github.com/slviajero/tinybasic/blob/main/misc/ThermalprinterSpecs.pdf. 
+There is a large number of small thermal printers on the market, all very similar to the one originally used in the AIM65.  These printer have serial TTL and RS232 interfaces. They need a lot of power and cannot be attached to the Arduino 5V lines. An additional 9V power supply with at least 2A current is needed. Specs of these printers typically look like this https://github.com/slviajero/tinybasic/blob/main/misc/ThermalprinterSpecs.pdf. Identify the right pinout can be a bit of a hassle. 
 
+![Printer](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4315.png)
+
+Connect the TX line of the printers serial port to the RX of Serial1 on the Arduino. This is pin 19. Connect RX of the printer to pin 18. Also connect the ground of the printer to ground on the Arduino. Power to the printer is connected to the external power supply via the separate power lines. 
+
+Recompile the BASIC interpreter adding the setting 
+
+`#define ARDUINOPRT`
+
+in the hardware section of the code. This activates the Serial1 interface of the Arduino and assigns it the the BASIC device number &4. Standard baudrate is 9600 which is very common for these printers.  
+
+`PRINT &4, "Hello World"` 
+
+should work now. Single bytes can be sent to the printer using PUT
+
+`PUT &4, 10`
+
+The I/O channel works bidirectionally. 
+
+`GET &4, A`
+
+collects a byte from the printer.
 
