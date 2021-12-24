@@ -69,6 +69,7 @@ Among the forgotten things around BASIC is the ECMA standard of a minimal BASIC 
 - Arrays can only be one dimensional and have to be DIMed. 
 - Arrays always start at 1. No OPTION BASE mechanism. 
 - String variable initialize to a fixed length of 32 and not 18.
+- Error handling is much more tolerant than the ECMA standard recommends.
 
 
 
