@@ -48,13 +48,15 @@ SIN, COS, TAN, ATAN, POW, EXP, LOG
 
 DATA, READ, RESTORE, ON .. GOTO/GOSUB, DEF FN
 
-## DARKARTS add ons (planned, not yet done)
+## DARKARTS add ons - things that don't really belong into a BASIC
 
-EVAL, MALLOC, FIND, and ITER
+EVAL, MALLOC, FIND
+
+ITER (iterables and streams not yet implemented)
 
 ## IoT addons 
 
-(not yet designed)
+(not yet designed) - currently only AVAIL is implemented, I am working on it
 
 ## File system commands
 
