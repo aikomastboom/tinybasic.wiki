@@ -62,6 +62,17 @@ ITER (iterables and streams not yet implemented)
 
 OPEN, CLOSE, DELETE, CATALOG
 
+## ECMA BASIC standards
+
+Among the forgotten things around BASIC is the ECMA standard of a minimal BASIC from 1978. It was the futile effort to generate a standard BASIC when Microsoft had already set the de facto standard. I still find the document interesting. Stefan*s BASIC implements the ECMA 55 standard with the following exceptions.
+
+- Arrays can only be one dimensional and have to be DIMed. 
+- Arrays always start at 1. No OPTION BASE mechanism. 
+- String variable initialize to a fixed length of 32 and not 18.
+
+
+
+
 
  
 
