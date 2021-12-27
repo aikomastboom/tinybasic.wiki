@@ -162,3 +162,10 @@ Connect a small SD card interface
 
 to the SPI port of the Arduino. For an ATMEGA 2560 MOSI is pin 51, MISO pin 50 and CLK pin 52. I use pin 53 - the default slave select of the SPI port - to activate the SD card reader. Add a small pre formated SD card with FAT12 filesystem and you are good to go. 
 
+This is how the entire system looks like now: 
+
+![AIM65 with HD](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4331.png) 
+
+Note that after boot it reports only 4096 bytes of free BASIC memory. The buffers of the SD card interface use 900 bytes. This is not surprising as the block size of SD cards is 512 byte. 
+
+
