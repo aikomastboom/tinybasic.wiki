@@ -148,5 +148,17 @@ The I/O channel works bidirectionally.
 
 `GET &4, A`
 
-collects a byte from the printer.
+collects a byte from the printer. This can be helpful as the printers have bidirectional communication protocols.
+
+## Add mass storage
+
+In the BASIC interpreter, SD card support is activated when compiled with 
+
+`#define ARDUINOSD`
+
+Connect a small SD card interface 
+
+![SD card reader](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4317.png)
+
+to the SPI port of the Arduino. For an ATMEGA 2560 MOSI is pin 51, MISO pin 50 and CLK pin 52. I use pin 53 - the default slave select of the SPI port - to activate the SD card reader. Add a small pre formated SD card with FAT12 filesystem and you are good to go. 
 
