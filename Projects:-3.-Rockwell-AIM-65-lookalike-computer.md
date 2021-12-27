@@ -168,4 +168,8 @@ This is how the entire system looks like now:
 
 Note that after boot it reports only 4096 bytes of free BASIC memory. The buffers of the SD card interface use 900 bytes. This is not surprising as the block size of SD cards is 512 byte. 
 
+## Libraries used 
+
+https://nrf24.github.io/RF24/
+
 
