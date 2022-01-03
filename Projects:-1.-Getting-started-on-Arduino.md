@@ -16,19 +16,11 @@ Download the code in TinybasicArduino/TinybasicArduino.ino and import it into yo
 
 For standard 8bit AVR systems like the ones mentioned above the initial sections needs to look like this
 
-`#undef ARDUINODUE`
-
-`#undef RP2040`
-
-`#undef ESP8266`
-
 `#undef MINGW`
 
+`#undef MSDOS`
+
 As a language feature section below these settings can be 
-
-`#define HASFORNEXT`
-
-`#define HASDUMP`
 
 `#define HASAPPLE1`
 
