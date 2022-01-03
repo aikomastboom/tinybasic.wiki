@@ -1,6 +1,6 @@
 ## Mac, Linux and all the rest that can fork() and exec()
 
-The program comes in one source file with approx. 7000 lines in total, there is no header file or anything else. Just compile basic.c with gcc and you get a running executable. Make sure that the ARDUINO extension in the beginning are unset and adjust the memory size to the desired value and define the language features.
+The program comes in one source file basic.c. Up to now there is no header file or anything else. Just compile basic.c with gcc and you get a running executable. Make sure that the ARDUINO extension in the beginning are unset and adjust the memory size to the desired value and define the language features.
 
 ## Windows 
 
