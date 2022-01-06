@@ -58,10 +58,6 @@ Put the prototype board on the Mega, plug in the PS2 keyboard and the USB cable.
 
 Load the BASIC interpreter into the ARDUINO IDE and set the following language settings
 
-`#define HASFORNEXT`
-
-`#define HASDUMP`
-
 `#define HASAPPLE1`
 
 `#define HASARDUINOIO`
@@ -92,15 +88,13 @@ Only HASGRAPH is undefined, all other features are included. The MEGA has more t
 
 The hardware settings should be 
 
-`#undef USESPICOSERIAL`
-
-`#define ARDUINOEEPROM`
+`#undef USESPICOSERIAL `
 
 `#define ARDUINOPS2`
 
 `#undef ARDUINOPRT`
 
-`#define DISPLAYCANSCROLL`
+`#undef DISPLAYCANSCROLL`
 
 `#define ARDUINOLCDI2C`
 
@@ -108,13 +102,19 @@ The hardware settings should be
 
 `#undef ARDUINOTFT`
 
+`#define ARDUINOEEPROM`
+
 `#undef ARDUINOSD`
 
 `#undef ESPSPIFFS`
 
-`#undef HASDATASHIELD`
+`#undef ARDUINORTC`
 
-`#define STANDALONE`
+`#undef ARDUINOWIRE`
+
+`#undef ARDUINORF24`
+
+`#undef STANDALONE`
 
 We want a system with EEPROM support (ARDUINOEEPROM), PS2 keyboard support (ARDUINOPS2), an I2C display (ARDUINOLCDI2C) and full scroll support of the display (DISPLAYCANSCROLL). The last setting STANDALONE causes the BASIC interpreter to use the display and the keyboard as default input and output devices after startup. Search for `#ifdef ARDUINOPS2` and `#ifdef ARDUINOLCDI2C` in the code to see the hardware settings. If you want to use a different layout modify the code in this section. The code has a German keyboard hardwired as default. Search and change the line `keyboard.begin(PS2DataPin, PS2IRQpin, PS2Keymap_German)` accordingly.
 
