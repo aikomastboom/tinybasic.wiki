@@ -190,6 +190,20 @@ and load it into the Arduino.
 
 A special array @T() is now available. @T(0) - seconds, @T(1) - minutes, @T(2) - hours, @T(3) - day, @T(4) - months, @T(5) - year, @T(6) - weekday, @T(7) - temperature. Except temperature all array elements are read/write. 
 
+A little clock program using the array would look like this 
+
+`10 CLS `
+
+`20 PRINT @T(2);":";@T(1);":";@T(0)`
+
+`30 PRINT @T(3);"/";@T(4);"/";@T(5)`
+
+`40 PRINT "Temp:",@T(7)/100`
+
+`50 DELAY 1000`
+
+`60 GOTO 10`
+
 The 4k EEPROM module of the clock appears as an extension to the build in EEPROM. An Arduino MEGA256 should show 8k EEPROM space after startup. The first 4k is the build in EEPROM of the microcontroller and the second block is the clock's EEROM. The clock EEPROM is very slow as all access needs to go through the wire interface. Programs stored with `SAVE "!"` to EEPROM are stored in the internal memory for faster execution time.
 
 ## Libraries used 
