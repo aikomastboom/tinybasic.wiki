@@ -206,6 +206,10 @@ A little clock program using the array would look like this
 
 The 4k EEPROM module of the clock appears as an extension to the build in EEPROM. An Arduino MEGA256 should show 8k EEPROM space after startup. The first 4k is the build in EEPROM of the microcontroller and the second block is the clock's EEROM. The clock EEPROM is very slow as all access needs to go through the wire interface. Programs stored with `SAVE "!"` to EEPROM are stored in the internal memory for faster execution time.
 
+## More stuff to come 
+
+I integrated RF2401 radio and I am working on Ethernet for this system to make it a small base station for IoT. 
+
 ## Libraries used 
 
 * https://github.com/PaulStoffregen/PS2Keyboard
