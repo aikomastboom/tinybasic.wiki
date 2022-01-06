@@ -50,7 +50,7 @@ The hardware definition section all should be on `#undef` except for
 
 `#define ARDUINOEEPROM`
 
-Compile the code with these settings and review the memory consumption. For an UNO this should be a 18 kB executable and there should be 1.3 kB of free RAM reported after compilation. Upload the code. 
+Compile the code with these settings and review the memory consumption. For an UNO this should be a 19 kB executable and there should be 1.4 kB of free RAM reported after compilation. Upload the code. 
 
 ## Try it out! 
 
