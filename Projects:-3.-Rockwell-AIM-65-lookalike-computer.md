@@ -168,12 +168,35 @@ This is how the entire system looks like now:
 
 Note that after boot it reports only 4096 bytes of free BASIC memory. The buffers of the SD card interface use 900 bytes. This is not surprising as the block size of SD cards is 512 byte. 
 
+Command like `CATALOG`, `LOAD`, `SAVE` should work now once you insert a preformated SD card. Details on the file command can be found here [SD card commands](https://github.com/slviajero/tinybasic/wiki/SD-Cards,-File-commands,-EEPROM-and-related-stuff.)
 
+## Add a real time clock
 
+There is a number of clock modules on the market for Arduino projects. I have integrated the DS3231 library with EEPROM into the BASIC interpreter. The devices look like this
+
+![RTC with DS3231](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4375.png)
+
+They can be cabled to the I2C port which is also used for the display. My prototype has the clock mounted directly behind the display
+
+![Clock](https://github.com/slviajero/tinybasic/commit/7df73149f685199f96e10bc0eb06ce751192a2e1)
+
+I don't use the standard RTC libraries from Adafruit as they bring a lot of functionality that the BASIC interpreter has anyway. Instead of the BASIC uses uRTCLib and uEEPROMLib. Both can be downloaded in the Arduino IDE or directly from the github repos below. 
+
+Compile the BASIC interpreter with 
+
+`#define ARDUINORTC`
+
+and load it into the Arduino.
+
+A special array @T() is now available. @T(0) - seconds, @T(1) - minutes, @T(2) - hours, @T(3) - day, @T(4) - months, @T(5) - year, @T(6) - weekday, @T(7) - temperature. Except temperature all array elements are read/write. 
+
+The 4k EEPROM module of the clock appears as an extension to the build in EEPROM. An Arduino MEGA256 should show 8k EEPROM space after startup. The first 4k is the build in EEPROM of the microcontroller and the second block is the clock's EEROM. The clock EEPROM is very slow as all access needs to go through the wire interface. Programs stored with `SAVE "!"` to EEPROM are stored in the internal memory for faster execution time.
 
 ## Libraries used 
 
 * https://github.com/PaulStoffregen/PS2Keyboard
+* https://github.com/Naguissa/uRTCLib
+* https://github.com/Naguissa/uEEPROMLib
 * https://nrf24.github.io/RF24/
 
 
