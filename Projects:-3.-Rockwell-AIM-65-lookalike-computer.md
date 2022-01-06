@@ -34,7 +34,7 @@ Solder the PS2 keyboard socket on the outer side of the prototype shield. Then c
 
 Please make sure that you get the pinout right. PS2 keyboard can be fried easily with the wrong polarity. Download the PS2 library. 
 
-Paul Stoffregen's PS2 library is supplied through the Arduino IDE for download. The latest version is 2.4. **This library has a bug in handling keymaps with altgr key like German.** I fixed the bug in my fork if the library https://github.com/slviajero/PS2Keyboard.
+Paul Stoffregen's PS2 library is supplied through the Arduino IDE for download. The latest version is 2.4. **This library has a bug in handling keymaps with altgr key like German.** I fixed the bug in my fork if the library https://github.com/slviajero/PS2Keyboard. Paul has included the fix also in his source but the code from the Arduino IDE still may be the old one.
 
 ### Mount and connect the LCD display
 
@@ -168,8 +168,12 @@ This is how the entire system looks like now:
 
 Note that after boot it reports only 4096 bytes of free BASIC memory. The buffers of the SD card interface use 900 bytes. This is not surprising as the block size of SD cards is 512 byte. 
 
+
+
+
 ## Libraries used 
 
-https://nrf24.github.io/RF24/
+* https://github.com/PaulStoffregen/PS2Keyboard
+* https://nrf24.github.io/RF24/
 
 
