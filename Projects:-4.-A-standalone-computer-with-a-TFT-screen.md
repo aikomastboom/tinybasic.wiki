@@ -38,7 +38,7 @@ My DUE shield as an own SD card slot. An old 2 GB SD card formated with a FAT fi
 
 Turning around the shield you see an important detail
 
-![DUE shield backside](https://github.com/slviajero/tinybasic/commit/73b24b6d96b0d3a173bf9a733d98f8f374e75496)
+![DUE shield backside](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4287.png)
 
 DUE shields have a SPI connector in the middle of board. Unlike the MEGA 256 the SPI bus of a DUE cannot be accessed from pins 50-53. It is only reachable through the middle SPI connector. A MEGA shield will not work on a DUE.
 
@@ -54,9 +54,23 @@ Pressing the DUE on the shield will hold the cables in place
 
 ![DUE closed](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4290.png)
 
+The plug DUE and shield to the backside of the display
+
+![Display back](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4289.png)
+
 ### Prepare the PS2 socket
 
+Solder wires on your PS2 sockets following the instructions on this page https://www.pjrc.com/teensy/td_libs_PS2Keyboard.html.
 
+If you use an Arduino MEGA 256 which is a 5V machine you are done after soldering. You can connect pin 8 of the Arduino to the clock pin of the keyboard socket and pin 9 to the data pin. Power for the keyboard comes from the GND and 5V soldered to the shield. Double check here as a wrong polarity of the power fries the keyboard.
+
+With an Arduino DUE it would be advisable to use a level converters between keyboard and the Arduino PIN as the DUE is a 3.3V system.
+
+![Level converters](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4288.png)
+
+The GND and +5V pins and the connectors of the PS2 socket are wired to the 5V side of the level converters while GND, 3.3V power and the two Arduino pins go to the 3.3V side. Best mount the level converter on a breadboard behind the screen.
+
+![TFT system backside](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4378.png)
 
 ## What's next?
 
