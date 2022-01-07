@@ -134,7 +134,9 @@ In the hardware section set
 
 `#define STANDALONE`
 
-Compile and upload to the Arduino DUE. Enjoy a fully featured 60kB BASIC home computer.
+Compile and upload to the Arduino DUE. Enjoy a fully featured 60kB BASIC home computer with graphics.
+
+![Graphics demo](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4382.png)
 
 ## What's next?
 
