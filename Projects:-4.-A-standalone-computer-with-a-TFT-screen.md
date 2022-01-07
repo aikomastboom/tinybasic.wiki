@@ -72,6 +72,70 @@ The GND and +5V pins and the connectors of the PS2 socket are wired to the 5V si
 
 ![TFT system backside](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4378.png)
 
+### Upload the software
+
+Load the UTFT library in your Arduino IDE from the website. Also make sure that you have the actual patched version of the PS2 library (see links below). If you plan to add a clock you should also download the uRTCLib and uEEPROMLib.
+
+Load the BASIC interpreter in the Arduino IDE and set all language features.
+
+`#define HASAPPLE1`
+
+`#define HASARDUINOIO`
+
+`#define HASFILEIO`
+
+`#define HASTONE`
+
+`#define HASPULSE`
+
+`#define HASSTEFANSEXT`
+
+`#define HASERRORMSG`
+
+`#define HASVT52`
+
+`#define HASFLOAT`
+
+`#define HASGRAPH`
+
+`#define HASDARTMOUTH`
+
+`#define HASDARKARTS`
+
+`#define HASIOT`
+
+In the hardware section set 
+
+`#undef USESPICOSERIAL `
+
+`#define ARDUINOPS2`
+
+`#define ARDUINOPRT`
+
+`#define DISPLAYCANSCROLL`
+
+`#undef ARDUINOLCDI2C`
+
+`#undef LCDSHIELD`
+
+`#define ARDUINOTFT`
+
+`#define ARDUINOEEPROM`
+
+`#define ARDUINOSD`
+
+`#undef ESPSPIFFS`
+
+`#define ARDUINORTC`
+
+`#undef ARDUINOWIRE`
+
+`#undef ARDUINORF24`
+
+`#define STANDALONE`
+
+Compile and upload to the Arduino DUE.
+
 ## What's next?
 
 ## Add mass storage
