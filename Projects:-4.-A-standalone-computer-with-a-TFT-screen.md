@@ -134,20 +134,22 @@ In the hardware section set
 
 `#define STANDALONE`
 
-Compile and upload to the Arduino DUE.
+Compile and upload to the Arduino DUE. Enjoy a fully featured 60kB BASIC home computer.
 
 ## What's next?
 
-## Add mass storage
-
-In the BASIC interpreter, SD card support is activated when compiled with 
-
-`#define ARDUINOSD`
-
 ## Add a real time clock
+
+Like in the recipe of the AIM65 clone a DS3231 can be used to add EEPROM and a real time clock to the home computer
+
+![Clock module](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4375.png)
+
+Power the module with the 3.3V power line and connect it to the prepared SDA and SCL wires.
 
 ## More stuff to come 
  
+Examples on how to use the software.
+
 ## Libraries used 
 
 * https://github.com/PaulStoffregen/PS2Keyboard
