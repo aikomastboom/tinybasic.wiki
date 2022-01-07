@@ -56,6 +56,8 @@ Pressing the DUE on the shield will hold the cables in place
 
 ### Prepare the PS2 socket
 
+
+
 ## What's next?
 
 ## Add mass storage
