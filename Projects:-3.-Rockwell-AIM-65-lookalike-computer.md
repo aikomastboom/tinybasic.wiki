@@ -108,7 +108,7 @@ The hardware settings should be
 
 `#undef ARDUINORF24`
 
-`#undef STANDALONE`
+`#define STANDALONE`
 
 We want a system with EEPROM support (ARDUINOEEPROM), PS2 keyboard support (ARDUINOPS2), an I2C display (ARDUINOLCDI2C) and full scroll support of the display (DISPLAYCANSCROLL). The last setting STANDALONE causes the BASIC interpreter to use the display and the keyboard as default input and output devices after startup. Search for `#ifdef ARDUINOPS2` and `#ifdef ARDUINOLCDI2C` in the code to see the hardware settings. If you want to use a different layout modify the code in this section. The code has a German keyboard hardwired as default. Search and change the line `keyboard.begin(PS2DataPin, PS2IRQpin, PS2Keymap_German)` accordingly.
 
