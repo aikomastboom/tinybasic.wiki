@@ -24,6 +24,8 @@ Buying the right display can be a bit tricky. There are many on the market with 
 
 Best consult the UTFT library manual before buying a display.
 
+There is one more important point when you use the TFT shield for DUEs. In the library folder of UTFT (UTFT/hardware/arm) you need to edit HW_ARM_defines.h and uncomment `#define CTE_DUE_SHIELD 1`. 
+
 ## What to do?
 
 ### Prepare the TFT shield and the TFT
