@@ -48,6 +48,12 @@ SIN, COS, TAN, ATAN, POW, EXP, LOG
 
 DATA, READ, RESTORE, ON .. GOTO/GOSUB, DEF FN
 
+## Graphics for TFT displays
+
+COLOR, PLOT, LINE, RECT, FRECT, CIRCLE, FCIRCLE
+
+([look here for more on graphics and the TFT display](https://github.com/slviajero/tinybasic/wiki/TFT-and-LCD-displays-with-BASIC))
+
 ## DARKARTS add ons - things that don't really belong into a BASIC
 
 EVAL, MALLOC, FIND
