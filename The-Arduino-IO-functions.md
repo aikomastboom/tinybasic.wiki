@@ -14,13 +14,13 @@ DELAY M: delay the program for M milliseconds.
 
 MILLIS(DIV): return the milliseconds from program start on divided by DIV
 
-ATONE PIN, FREQUENCY, DURATION: play a tone on a pin
+ATONE PIN, FREQUENCY, DURATION: play a tone on a pin (not available on DUE and ESP32)
 
 PUSLEIN(PIN, SIGNAL, TIMEOUT): reads a pulse from PIN and returns the duration.  
 
 ## PINM, pins and constants
 
-PINM is a direct copy of the Arduino function [pinMode()](https://www.arduino.cc/reference/en/language/functions/digital-io/pinmode/). The constants D0 to Dn, A0 to An and the modes OUTPUT, INPUT, INPUT_PULLUP are not implemented in BASIC to save keyword space. The respective integer values have to be used in BASIC programs. 
+PINM is a direct copy of the Arduino function [pinMode()](https://www.arduino.cc/reference/en/language/functions/digital-io/pinmode/). The constants D0 to Dn, A0 to An and the modes OUTPUT, INPUT, INPUT_PULLUP are not implemented in BASIC to save keyword space. The respective integer values have to be used in BASIC programs. AZERO is a predefined constant for the lowest analog pin A0. You would use AREZO + n to find the analog pin An. 
 
 Digital pins are numbered from 0-n followed by the analog pins which start at at n+1. For an Arduino UNO with 13 digital pins the first analog pin A0 is 14. For a Mega with 50 digital pins the first analog pin is 54.
 
