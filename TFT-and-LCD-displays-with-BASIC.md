@@ -76,7 +76,7 @@ If the interpreter is compiled with `#DISPLAYCANSCROLL` a display buffer is gene
 
 The two special variables are @X, @Y. They address the cursor position. Like @D() these variable are read/write and can be used to get or set the position of the cursor on the screen. 
 
-## Graphics (still rudimentary)
+## Graphics
 
 Some part of the UTFT library are implemented as BASIC commands and tested for the SSD1963. Supported commands are
 
@@ -86,18 +86,17 @@ Some part of the UTFT library are implemented as BASIC commands and tested for t
 
 `LINE X0, Y0, X1, Y1`
 
-`RECT X0, Y0, x1, Y1`
+`RECT X0, Y0, X1, Y1`
 
-`FRECT X0, Y0, x1, Y1`
+`FRECT X0, Y0, X1, Y1`
 
 `CIRCLE X0, Y0, R`
 
 `FCIRCLE X0, Y0, R`
 
+The commands hand through the parameters directly to the respective UTFT functions. FRECT and FCIRCLE are filled shapes while RECT and CIRCLE are empty shapes. The UTFT library addresses RGB 24 bit color values with the display I use (SD1963). Color values R, G, B are between 0-255. X and Y values are in the range of 0 to 799 and 0 to 479.
 
- 
-
- 
+VGA displays are in preparation. They will use a COLOR setting based on VGA colors. 
 
 
   
