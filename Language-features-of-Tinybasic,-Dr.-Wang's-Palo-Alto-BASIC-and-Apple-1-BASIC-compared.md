@@ -12,8 +12,8 @@ The interpreter was originally intended just to have Palo Alto and Apple 1 BASIC
 * HIMEM and LOMEM exist as constants but cannot be assigned.
 * String variables can be two letter like arrays and conventional variable.
 * Apple integer BASIC had an odd feature. Using an array or string variable without subscripts would evaluate to the first element of the object. This has been removed. 
-* Strings autocreate to size 32 if not dimensioned 
-* Arrays autocreate to size 10 if not dimensioned
+* Strings autocreate to size 32 if not dimensioned conforming with ECMA standard
+* Arrays autocreate to size 10 if not dimensioned conforming with ECMA standard
 
 ## Concepts taken over from one of the two which are unusual for a modern BASIC interpreter
 * The @() array from Palo Alto has been ported. This array allows access to the free memory as one big array. 
@@ -29,6 +29,9 @@ The interpreter was originally intended just to have Palo Alto and Apple 1 BASIC
 * @$ is a string variable containing the input buffer. 
 * @E() is an array accessing the EEPROM of an Arduino as one single array just like @() does on Palo Alto BASIC.
 
+## Features changing Dartmouth language behaviour
+* When READ has read the last DATA item the next READ always returns 0 and @S is set to 1. No error is thrown.
+
 ## Palo Alto BASIC Language set:
 
 PRINT, LET, INPUT, GOTO, GOSUB, RETURN, IF, FOR, TO, NEXT, STOP, LIST, NEW, RUN, ABS, RND, SIZE, REM, static Variables A-Z, @()
@@ -39,7 +42,7 @@ NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, SCR, LOMEM, HIMEM, TAB, THEN, POKE, dyna
 
 ## Stefan's add ons
 
-SQR, FRE, DUMP, SAVE, LOAD, GET, PUT, SET, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, PUSLEIN, @E() EEPROM array, @$ string, INT
+SQR, FRE, DUMP, SAVE, LOAD, GET, PUT, SET, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, PUSLEIN, @E() EEPROM array, @$ string, INT, special variables @D(), @X, @Y for display access, @C as GET synonym for the default character stream, @S as error status.
 
 ## Floating point add ons
 
@@ -63,7 +66,7 @@ ITER (iterables and streams not yet implemented)
 
 ## IoT addons 
 
-(not yet designed) - currently only AVAIL is implemented, I am working on it
+OPEN and CLOSE open Wire and RF2401 connections. AVAIL to check the streams (more to come here).
 
 ## File system commands
 
@@ -71,7 +74,7 @@ OPEN, CLOSE, DELETE, CATALOG
 
 ## ECMA BASIC standards
 
-Among the forgotten things around BASIC is the ECMA standard of a minimal BASIC from 1978  https://github.com/slviajero/tinybasic/blob/main/misc/ECMA-55_1st_edition_january_1978.pdf. It was the futile effort to generate a standard BASIC when Microsoft had already set the de facto standard. I still find the document interesting. Stefan*s BASIC implements the ECMA 55 standard with the following exceptions.
+Among the forgotten things around BASIC is the ECMA standard of a minimal BASIC from 1978  https://github.com/slviajero/tinybasic/blob/main/misc/ECMA-55_1st_edition_january_1978.pdf. It was am effort to generate a standard BASIC when Microsoft had already set the de facto standard. I still find the document interesting. My BASIC implements the ECMA 55 standard with the following exceptions.
 
 - Arrays can only be one dimensional and have to be DIMed. 
 - Arrays always start at 1. No OPTION BASE mechanism. 
