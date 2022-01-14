@@ -1,20 +1,19 @@
 ## Connecting an LCD module
 
-LCD modules come in various shapes. The 16 character, 2 lines shield is found frequently (https://create.arduino.cc/projecthub/electropeak/using-1602-lcd-keypad-shield-w-arduino-w-examples-e02d95). The definition LCDSHIELD activates the code for shields. The buttons of the standard LCD shields are accessed reading analog input 14. This corresponds to A0 in the Arduino IDE. This shield works nicely with BASIC as an device for displaying data and for code that is autorun from the EEPROM.
+LCD modules come in various shapes. The 16 character, 2 lines shield is found frequently ([16x2 LCD shield ](https://create.arduino.cc/projecthub/electropeak/using-1602-lcd-keypad-shield-w-arduino-w-examples-e02d95)). The definition LCDSHIELD activates the code for shields. The buttons of the standard LCD shields are accessed reading analog input 14. This corresponds to A0 in the Arduino IDE. This shield works nicely with BASIC as an device for displaying data and for code that is autorun from the EEPROM.
 
-Well suited for the use with BASIC as a standalone computer are the 20x4 modules described here https://www.instructables.com/Interfacing-20x4-LCD-with-Arduino/ . I used one of these modules to build a AIM 65 clone computer (http://www.obsoletecomputermuseum.org/aim65/). 
+Well suited for the use with BASIC as a standalone computer are the 20x4 modules [(LCD tutorial)](https://www.instructables.com/Interfacing-20x4-LCD-with-Arduino/). I used one of these modules to build a AIM 65 clone computer (http://www.obsoletecomputermuseum.org/aim65/). 
 Both serial I2C display and a directly connected model are supported. The definition ARDUINOLCDI2C activates the I2C code. 
 
-Libraries used here are the standard Arduino <LiquidCrystal.h> for directly attached displays like the shield and <Wire.h with <LiquidCrystal_I2C.h> for the I2C modules. 
+Libraries used here are the standard Arduino LiquidCrystal.h for directly attached displays like the shield and Wire.h with LiquidCrystal_I2C.h for the I2C modules. 
 
 ![Display prototype](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_3846.png?raw=true)
 
 ## Connecting a TFT module 
 
-TFT code is included and tested for a 7 inch SSD1963 display with a TFT shield on an Arduino Mega and DUE. The <UTFT.h> library is used for this.
+TFT code is included and tested for a 7 inch SSD1963 display with a TFT shield on an Arduino Mega and DUE. The UTFT library is used for this.
 
 ![TFT Display](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4020.png?raw=true)
-
 
 ## The generic display driver code
 
@@ -65,6 +64,17 @@ The display output vector is &2. Typical commands going to the display are
 `PRINT &2, "Hello world"`
 
 `PUT &2, 12`
+
+Compiling the BASIC interpreter with the option `#define STANDALONE` makes the display the standard output device. 
+
+## Special features of the display code
+
+If the interpreter is compiled with `#DISPLAYCANSCROLL` a display buffer is generated. This display buffer can be accessed through the special array @D(). This array starts at 1 in the top left corner of the display and addressed the character buffer line by line. Typical code could be 
+
+`IF @D(1)=65 then print "character is A"`
+`@D(1)="B"`
+
+The two special variables are @X, @Y. They address the cursor position. Like @D() these variable are read/write and can be used to get or set the position of the cursor on the screen. 
 
 ## Graphics (still rudimentary)
 
