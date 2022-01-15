@@ -48,15 +48,16 @@ The 32 bit workhorse of the Arduinos. Ideal for TFT based standalone systems. Se
 
 I tried it out but didn't explore all its possibilities. This is a Raspberry Pi Pico branded as Arduino. Board manager has the Arduino Mbed OS extension for this board. Uploading software is a bit tricky. Look here for more https://docs.arduino.cc/hardware/nano-rp2040-connect. 
 
-_(Picoserial only tested / implemented on 168/328. Crashes on MEGA. Conflicts with SD library.)_
-
-## Not yet supported but in preparation
-
-**TTGO ESP8266 with VGA and PS/2**
+**TTGO ESP32 with VGA and PS/2**
 
 ![TTGO](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4231.png?raw=true)
 
-Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=1083 and this is the software https://github.com/slviajero/FabGL. 
+Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=1083 and this is the software https://github.com/slviajero/FabGL. A first port of the BASIC interpreter is completed. Plain VGA without graphics but with PS2 keyboard and SD card running perfectly. 
+
+
+_(Picoserial only tested / implemented on 168/328. Crashes on MEGA. Conflicts with SD library.)_
+
+## Not yet supported but in preparation
 
 **STM32F4VE**
 
