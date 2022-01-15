@@ -54,9 +54,6 @@ I tried it out but didn't explore all its possibilities. This is a Raspberry Pi 
 
 Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=1083 and this is the software https://github.com/slviajero/FabGL. A first port of the BASIC interpreter is completed. Plain VGA without graphics but with PS2 keyboard and SD card running perfectly. 
 
-
-_(Picoserial only tested / implemented on 168/328. Crashes on MEGA. Conflicts with SD library.)_
-
 ## Not yet supported but in preparation
 
 **STM32F4VE**
@@ -70,8 +67,6 @@ OS information in this repo https://github.com/stm32duino/Arduino_Core_STM32
 ## Unix 
 
 **MacOS X** with gcc and Xcode
-
-![Mac OS](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5000.png?raw=true)
 
 **Raspberry PI** / raspbian with gcc - Wiring library in preparation
 
@@ -107,6 +102,8 @@ In one of the old Dr. Dobbs journals the tiny program
 
 is called the canonical benchmark. These were simpler times. Here are a few results for Stefan's BASIC. The first number is running as a program, the second interactively. Results differ so much because Stefan's BASIC, like Apple Integer BASIC, tokenises aggressively. 
 
+ESP32/VGA: 214 ms / 763 ms
+
 Arduino DUE: 274 ms / 1945 ms
 
 Arduino RP2040: 284 ms / 1223 ms
@@ -132,6 +129,8 @@ I use the timetester program (https://github.com/slviajero/tinybasic/blob/main/a
 Typical numbers in seconds are 
 
 System / Divisions / Array / Empty / Comment
+
+ESP32 (Float) / 24.5 / 26.6 / 10.1 / 240 MHz 
 
 DUE (Float) / 48.4 / 54.2 / 19.7 / 84 Mhz
 
