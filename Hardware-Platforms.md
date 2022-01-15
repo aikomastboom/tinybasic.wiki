@@ -88,9 +88,14 @@ Borland's Turbo C Compiler 2.01 is freely available for MSDOS (see here https://
 
 ![Shielded UNO](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4223.png?raw=true)
 
+### AIM65 lookalike 
+
+
 ### The TFT/DUE machine
 
 ![TFT Based system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4228.png?raw=true)
+
+### VGA based computer
 
 ## Speed and performance
 
