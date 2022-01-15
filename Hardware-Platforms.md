@@ -153,7 +153,8 @@ Dosbox / 413 / 506 / 167 / 3000 cycles = 286@12 Mhz
 * Wire.h and Lyquidcrystal_IC2.h for the connection of serial displays (https://github.com/slviajero/LiquidCrystal_I2C)
 * UTFT for the TFT
 * FabGL for VGA
-* uEEPROMLib and uRTCLIB for the clock
+* uEEPROMLib and uRTCLIB for the clock (https://github.com/Naguissa/uRTCLib and https://github.com/Naguissa/uEEPROMLib)
+* RF2401 for radio (https://nrf24.github.io/RF24/)
 
 ## Board extension URLs for the Arduino IDE
 
