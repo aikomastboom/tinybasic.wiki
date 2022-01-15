@@ -33,8 +33,8 @@ This board required the Arduino SAMD board extension in the board manager menu.
 
 ![ESP8266 Module](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4214.png?raw=true)
 
-ESP8266 boards extensions is needed - https://dl.espressif.com/dl/package_esp32_index.json and 
-http://arduino.esp8266.com/stable/package_esp8266com_index.json load the board infos when added in preferences.
+ESP8266 boards extensions is needed - https://dl.espressif.com/dl/package_esp32_index.json for ESP32 and 
+http://arduino.esp8266.com/stable/package_esp8266com_index.json for ESP8266 load the board infos when added in preferences.
 
 **Arduino DUE**, 60 kb BASIC memory, no tone function.
 
