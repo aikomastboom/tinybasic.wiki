@@ -4,7 +4,7 @@
 
 One of the most interesting little hardware devices currently on the market is the TTGO ESP32 VGA board. It has two PS2 connectors for a mouse and a keyboard, a VGA connector and a haedphone jack. Two GPIO pins are still usable and the SPI interface is available to connect further peripherals. 
 
-[Hardware](https://github.com/slviajero/tinybasic/raw/main/docs/img/IMG_4231.png?raw=true)
+![Hardware](https://github.com/slviajero/tinybasic/raw/main/docs/img/IMG_4231.png?raw=true)
 
 ## What do you need?
 
