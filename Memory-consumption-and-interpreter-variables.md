@@ -50,12 +50,6 @@ Theoretical maximum memory is 64 kB if address_t is defined as a 16 bit quantity
 
 Several flags control the interpreter features and size. 
 
-`#define HASFORNEXT`
-
-`#define HASGOSUB`
-
-`#undef HASDUMP`
-
 `#undef HASAPPLE1`
 
 `#define HASARDUINOIO`
@@ -96,15 +90,13 @@ Several flags control the interpreter features and size.
 
 `#undef ARDUINOSD`
 
-The minimal configuration would be to undefine all of them and define USEPICOSERIAL. This generates a plain Palo Alto BASIC which has no knowledge of any Arduino feature. Code size on an Arduino Diecimila is 10182 bytes. You will be able to use 512 bytes of RAM for BASIC. Adding GOSUB and FOR NEXT capabilities increases the code size to 11240 bytes. This is about the user experience you got when you loaded your Palo Alto BASIC interpreter on an ALTAIR or IMSAI 8080 computer back in 1975 if you could afford the 2k memory extension (in 1975 memory was really expensive - see https://en.wikipedia.org/wiki/Altair_8800 for more). 
+The minimal configuration would be to undefine all of them and define USEPICOSERIAL. This generates a plain Palo Alto BASIC which has no knowledge of any Arduino feature. This is about the user experience you got when you loaded your Palo Alto BASIC interpreter on an ALTAIR or IMSAI 8080 computer back in 1975 if you could afford the 2k memory extension (in 1975 memory was really expensive - see https://en.wikipedia.org/wiki/Altair_8800 for more). 
 
-Activating ARDUNINOIO and ARDUINOEEPROM makes the system a useful BASIC programmed microcontroller. 13314 bytes of memory are used on an Diecimila with the 168 chip. Analog and digital IO is possible now and programs can be saved on the EEPROM. This is way more a ALTAIR could do back then. 
+Activating ARDUNINOIO and ARDUINOEEPROM makes the system a useful BASIC programmed microcontroller. Analog and digital IO is possible now and programs can be saved on the EEPROM. This is way more a ALTAIR could do back then. 
 
 If you have a LCDSHIELD you could even try to set the LCDSHIELD code keeping DISPLAYCANSCROLL undefined. Currently the code compiles to a 14332 byte executable and you still can use it on an ATMEGA 168. The LCD can be used know and button input is possible. 
 
-This is all you can do with a Diecimila. 
-
-If you use BASIC on an UNO you could activate the HASAPPLE1. Without the LCDSHIELD this compiles to an executable of 15808 bytes. This is 2.5 k larger than the Palo Alto BASIC code. You get strings and arrays, two character variables and dynamic memory allocation for it. 1280 bytes of BASIC memory are safely possible on an UNO. 
+If you use BASIC on an UNO you could activate the HASAPPLE1. You get strings and arrays, two character variables and dynamic memory allocation for it. 1280 bytes of BASIC memory are safely possible on an UNO. 
 
 Defining HASSTEFANSEXT adds the SQR, FRE and USR functions for the price of 1 k program memory. HASDUMP activates the memory dump function which is useful for debugging. HASTONE and HASPULSE switch on more Arduino IO functions. HASFILEIO is a minimal DOS like command set. All features activated add up to 19 kb flash on an UNO.
 
@@ -112,9 +104,11 @@ The really memory hungry extensions are ARDUINOTFT with 18 k of flash memory for
 
 Another memory hungry feature is floats. HASFLOATS activates the floating point support. It costs approximately 7 kB on an UNO. As a side remark, this shows how memory efficient the programmers in the 70s worked with their all assembler code. The first floating point BASIC interpreters used 8kB of memory for the entire program.
 
-HASVT52 switched on vt52 terminal support. 
+HASVT52 switched on vt52 terminal support - still under development.
 
-Both floats and vt52 is still under development.
+ARDUINOVGA is the ESP32 VGA code. 
+
+
 
 
 
