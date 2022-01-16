@@ -18,6 +18,14 @@ One of the most interesting little hardware devices currently on the market is t
 
 ## What to do?
 
+### Connect the board
+
+Not much hardware work need to be done. The board integrates all we need. 
+
+![TTGO specs](https://github.com/slviajero/tinybasic/blob/main/docs/img/TTGO-VGA-HW.jpeg)
+
+Connect the board to a VGA monitor with a VGA cable and connect the PS2 keyboard to the keyboard socket. Format the SD card with FAT16 and pug it into the SD socket. Reset the board after inserting the SD card.
+
 ### Download the software  
 
 Load the FabGL library in your Arduino IDE from the website. It can be directly downloaded through the library menu in the Arduino IDE.
@@ -83,10 +91,6 @@ In the hardware section set
 `#define STANDALONE`
 
 Compile and upload to the ESP32 board. 
-
-### Connect the board
-
-Connect the board to a VGA monitor with a VGA cable and connect the PS2 keyboard to the keyboard socket. Format the SD card with FAT16 and pug it into the SD socket. Reset the board after inserting the SD card.
 
 ## What's next?
 
