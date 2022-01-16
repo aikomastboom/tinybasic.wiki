@@ -1,5 +1,3 @@
-![ESP32 VGA](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4403.png)
-
 # Build a standalone computer with VGA based on an ESP32
 
 One of the most interesting little hardware devices currently on the market is the TTGO ESP32 VGA board. It has two PS2 connectors for a mouse and a keyboard, a VGA connector and a haedphone jack. Two GPIO pins are still usable and the SPI interface is available to connect further peripherals. 
@@ -90,7 +88,9 @@ In the hardware section set
 
 `#define STANDALONE`
 
-Compile and upload to the ESP32 board. 
+Compile and upload to the ESP32 board and start programming BASIC.
+
+![ESP32 VGA](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4403.png)
 
 ## What's next?
 
