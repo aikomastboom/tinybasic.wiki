@@ -124,7 +124,7 @@ In one of the old Dr. Dobbs journals the tiny program
 
 `10 FOR I=1 TO 10000 : A=5 : NEXT`
 
-is called the canonical benchmark. These were simpler times. Here are a few results for Stefan's BASIC. The first number is running as a program, the second interactively. Results differ so much because Stefan's BASIC, like Apple Integer BASIC, tokenises aggressively. 
+is called the canonical benchmark. These were simpler times. Here are a few results for Stefan's BASIC. The first number is running as a program, the second interactively. Results differ so much because, like in Apple Integer BASIC, all program lines are tokenised before execution. Any interactive code with a FOR loop has to tokenise the loop over and over again while a program does it only once.. 
 
 ESP32/VGA: 214 ms / 763 ms
 
