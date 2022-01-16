@@ -1,5 +1,3 @@
-# Using BASIC on a UNO with the LCD shield
-
 ## What do need?
 
 * an Arduino UNO or MEGA
