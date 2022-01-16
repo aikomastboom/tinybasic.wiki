@@ -227,7 +227,61 @@ The really memory hungry extensions are ARDUINOTFT with 18 k of flash memory for
 
 Another memory hungry feature is floats. HASFLOATS activates the floating point support. It costs approximately 7 kB on an UNO. As a side remark, this shows how memory efficient the programmers in the 70s worked with their all assembler code. The first floating point BASIC interpreters used 8kB of memory for the entire program.
 
- 
+## Interpreter Architecture 
+
+### General Remarks
+
+The program was written wit the the intention to use as little memory as possible, run on really small systems and be as portable as possible. Many things are done by hand without the use of standard libraries. Everything is in C. No C++ language features as used.
+
+Global variables are used as much as possible and the C call stack is avoided to control the memory consumption. Arithmetic is happening on the BASIC stack. Even a full features system will run with a few hundred bytes of free C heap size. 
+
+All layer 2 functions will change the global variables. They cannot be used to store something while calling a function. 
+
+### Key data structures and their use 
+
+_x, y_ are the `number_t` accumulators and _xc, yc_ are the 8 bit accumulators. _z_ is a `number_t` accumulator used for type conversions. It is defined as a structure. _ir_ and _ir2_ are general string index pointer. _top_ is the top of program memory and _here_ is the current position of the interpreter in the code. _st_ is the state of the interpreter. It can be either _interactive_, _run_ or run from _eeprom_. There is a general input buffer _ibuffer_ with an own index _bi_ for processing input commands. A stack of integers _stack_ with a stackpointer _sp_ is used in arithemtic. It should only be accessed through `push()` and `pop()`. The buffer _sbuffer_ is needed for Arduino progmem access and used for number input. 
+
+## How does the interpreter work?
+
+The key function is `nexttoken()`. In interactive mode it reads _ibuffer_ step by step using the pointer _bi,_ does a lexical analysis and after isolation a token it returns. In run mode it calls `gettoken()` and returns the next token from memory for program execution. If a token is found its code is returned in the global variable _token_. If the token has arguments they are returned in _ir, xc, yc, x_.
+
+For a command keyword like PRINT or a single character token like '+' only _token_ is defined after `nexttoken()`. It contains the token code for keywords and the char value for single character tokens. All other registers are undefined after nexttoken(). 
+
+If a string is found the token code is STRING, _ir_ contains a pointer to the string with stripped '"' characters and _x_ is the length of the string. In interactive mode _ir_ points to the input buffer and in run mode it points directly to program memory.
+
+If a number is found the token code is either LINENUMBER or NUMBER. The value of the number is stored in _x_. 
+
+In the function _statement()_ tokens are identified and the worker functions are called. Look for _xget()_ in the code for an example of a very simple worker function. The first thing it does is to call `nexttoken()` and then decide what to do. If the expected token is found the workload code is executed and then `nexttoken()` is called before leaving. **Every worker function must do this because after returning to the `statement()` loop a new token is needed to continue with the execution. If a function doesn't call nexttoken() before returning the interpreter may block.**
+
+## The heap
+
+Variables are put on a heap that growth from the to the memory downward. `bmalloc` and `bfind` do this job for you. Search of a variable is done by using _xc_ and _yc_ to identify the variable and the token value to identify the type. Each variable on the heap needs at least 3 bytes for this header. For strings and arrays the header is followed by the byte length of the object while variables store the value of the integer directly. `bfind` scans the variable table using the size information. If you add commands, avoid using the heap functions directly. The set/get[variable, array, string] functions are a better ways of doing this. Use `DUMP` to see what happens if you add variables.
+
+Objects on the heap are not dynamic. They reserve their fixed maximum length on the heap. This is different from the classical Microsoft BASIC interpreters which implemented dynamic memory management for strings. For small systems and microcontrollers the static implementation has big advantages. No garbage collection is needed and the interpreter can be used for slow real time applications as it always as the same response time. No background garbage collection can slow down or interrupt a program.
+
+## The program storage
+
+Programs are always tokenized. This means that all keywords, the line number, constants and variable names are stored as tokens. Tokens are of type _signed char_. They are followed by a number of arguments. Examples for multibyte tokens in a 8 bit / 16 bit systems would be
+
+Constants like 13456: NUMBER LOWBYTE HIGHBYTE
+
+Line numbers: LINENUMBER LOWBYTE HIGHBYTE
+
+String: STRING LENGTH CHAR1 .. CHARn
+
+Variable: VARIABLE CHAR1 CHAR2
+
+Array: ARRAYVAR CHAR1 CHAR2 ( expression )
+
+String variable: STRINGVAR CHAR1 CHAR2
+
+The BASIC interpreter reads token from the program storage and ignores line numbers. They are treated as terminal symbols, indicating the end of a statement but not as part of a program cursor. The only cursor is _here_ which is the address of the next token to be loaded. _here_ is address_t and in general an unsigned integer. This means that the interpreter doesn't know in which line it is. This is very different from the typical tinybasic implementations for Arduino and elsewhere. These interpreters use line number and text position as a cursor. If the interpreter needs to know in which line it is, it has to use findline() to scan through the program storage. As the program storage is not a chained list but a simple heap, findline() is a compute time expensive function. For this reason loops should be implemented with FOR instead of GOTOs. 
+
+
+
+
+
+
 
 
 
