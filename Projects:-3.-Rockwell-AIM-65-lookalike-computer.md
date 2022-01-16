@@ -1,5 +1,3 @@
-# Build a standalone computer from Arduino standard components
-
 ## What do you need?
 
 * Arduino Mega 2560 
@@ -22,7 +20,6 @@
 The Rockwell AIM 65 was one of the early 6502 based computers of the 70s. It had a 20 character display, a little thermo printer and a fairly big keyboard. Standard memory was 1k or 4k. More details can be found [on the "old computers" page.](http://oldcomputers.net/AIM-65.html) A lot of software was available on ROM. I never had an AIM 65 but I always liked the barebone look of it:
 
 ![AIM 65](https://github.com/slviajero/tinybasic/blob/main/docs/img/Aim-65.jpeg)
-
 
 ## What to do?
 
