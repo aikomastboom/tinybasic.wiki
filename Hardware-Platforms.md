@@ -54,6 +54,8 @@ I tried it out but didn't explore all its possibilities. This is a Raspberry Pi 
 
 Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=1083 and this is the software https://github.com/slviajero/FabGL. A first port of the BASIC interpreter is completed. Plain VGA without graphics but with PS2 keyboard and SD card running perfectly. 
 
+![VGA ESP32 system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4403.png)
+
 ## Not yet supported but in preparation
 
 **STM32F4VE**
@@ -86,16 +88,33 @@ Borland's Turbo C Compiler 2.01 is freely available for MSDOS (see here https://
 
 ### Smallness 
 
+A LCD shield / UNO based standalone computer.
+
 ![Shielded UNO](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4223.png?raw=true)
+
+[Project link](https://github.com/slviajero/tinybasic/wiki/Projects:-2.-LCD-shield-based-systems)
 
 ### AIM65 lookalike 
 
+A standalone computer with a 4x20 display and a thermo printer based on a MEGA 265.
+
+![Rockwell AIM65](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4331.png)
+
+[Project link](https://github.com/slviajero/tinybasic/wiki/Projects:-3.-Rockwell-AIM-65-lookalike-computer)
 
 ### The TFT/DUE machine
 
+A standalone computer with a TFT screen based on an Arduino DUE.
+
 ![TFT Based system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4228.png?raw=true)
 
+[Project link](https://github.com/slviajero/tinybasic/wiki/Projects:-4.-A-standalone-computer-with-a-TFT-screen)
+
 ### VGA based computer
+
+The FabGL library makes it possible to build real VGA system based on an ESP32 CPU. 
+
+![VGA ESP32 system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4403.png) 
 
 ## Speed and performance
 
