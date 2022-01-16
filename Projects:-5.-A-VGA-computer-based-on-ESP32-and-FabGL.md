@@ -102,3 +102,6 @@ This is still an actice project. Graphics and WLAN will come next.
 
 * https://github.com/PaulStoffregen/PS2Keyboard
 * https://github.com/fdivitto/FabGL
+* https://github.com/LilyGO/FabG
+
+I have used this repo https://github.com/slviajero/ESP32-Basic-vga/blob/main/src/ESP32-Basic-vga.ino for ideas on how to integrate FabGL lib into a BASIC interpreter. No code from this BASIC interpreter has been used.
