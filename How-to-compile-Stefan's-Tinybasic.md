@@ -1,6 +1,6 @@
 ## Mac, Linux and all the rest that can fork() and exec()
 
-The program comes in one source file basic.c. Up to now there is no header file or anything else. Just compile basic.c with gcc and you get a running executable. Make sure that the ARDUINO extension in the beginning are unset and adjust the memory size to the desired value and define the language features.
+The program comes in one source file basic.c. Up to now there is no header file or anything else. Just compile basic.c with gcc and you get a running executable. Make sure to define language features as explained further down..
 
 ## Windows 
 
@@ -12,7 +12,7 @@ Slightly exotic port. Use the dosify script on a Mac on basic.c to generate a do
 
 ## Arduino, ESP and the likes
 
-You use the file Tinybasic/Tinybasic.ino and import it to the Arduino IDE. The file is strictly identical to basic.c. There may be some differences only in the initial lines with the Arduino definitions. These definitions control language features and hardware support. In the future the hardware support part will be reworked and separated from the code. At this stage I prefer to keep it in one file.
+You use the file Tinybasic/Tinybasic.ino and import it to the Arduino IDE. The file is strictly identical to basic.c. You need to review the Arduino definitions before compiling. These definitions control hardware support. In the future the hardware support part will be reworked and separated from the code. At this stage I prefer to keep it in one file.
 
 ## Language features
 
