@@ -62,6 +62,10 @@ The core language set is Palo Alto Tinybasic (although I never used any code fro
 
 The language features are fairly independent and can be activated in any combinations. There may be combinations which are more useful than others. 
 
+## Memory size 
+
+After the language feature setting you will see a macro MEMSIZE. It is normally set to 0. A heuristic in the code will determine the right memory size at runtime using malloc() to allocate the BASIC memory. This will fail sometime and stability problems may arise. If this happens, the memory size can be hardwired here and the heuristic is deactivated.
+
 ## Hardware definitions
 
 The hardware definition section in the code in version 1.2 looks like this 
