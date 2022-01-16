@@ -1,5 +1,3 @@
-# Getting BASIC up and running on an Arduino
-
 ## What do you need?
 
 * any Arduino you still have in your box - an Uno or a Mega.
