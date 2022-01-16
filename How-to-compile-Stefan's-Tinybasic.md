@@ -109,21 +109,55 @@ The BASIC interpreter code has quite a few device drivers and heuristics for typ
 * ARDUINOEEPROM: EEPROM support including external EEPROMS in real time clocks, can remain activated even if there is no EEPROM
 * ARDUINOSD: SD card filesystem support for Arduino MEGA 265, DUE, ESP8266 and ESP32. Low memory boards like the UNO and NANO are not supported.
 * ESPSPIFFS: SPIFFS filesystem support for the build in filesystem of an ESP8266 or ESP32. Cannot be used together with ARDUINOSD. You can have one or the other.
-* 
+* ARDUINORTC: connect a DS3231 clock via I2C. Clock EEPROM access is supported. The EEPROM of the clock added to the internal EEPROM. 
+* ARDUINOWIRE: use I2C directly via the BASIC I/O logic (OPEN, CLOSE, ....) - only master code implemented
+* ARDUINORF24: activate RF2401 wireless support - send and receive messages implemented
+* STANDALONE: if a keyboard and a display is available STANDALONE makes these devices standard I/O channels
+
+## Internal number types
+
+The BASIC interpreter can be used with different internal number types and lengths of number variables. They can be changes if there are special needs. You don't need to change anything here but you can. Only change the highlighted lines. The exact logic is controlled in this code section
+
+`#ifdef HASFLOAT`
+
+**`typedef float number_t;`**
+
+**`const number_t maxnum=16777216; `**
+
+`#else`
+
+`typedef int number_t;`
+
+`const number_t maxnum=(number_t)~((number_t)1<<(sizeof(number_t)*8-1));`
+
+`#endif`
+
+**`typedef unsigned short address_t;`**
+
+`const int numsize=sizeof(number_t);`
+
+`const int addrsize=sizeof(address_t);`
+
+`const int eheadersize=sizeof(address_t)+1;`
+
+**`const int strindexsize=2; **`
+
+`const address_t maxaddr=(address_t)(~0); `
+
+The core number type of the interpreter is **`number_t`**. This is what you see in the interpreter when you store numbers or calculate. All variables, arrays and numbers are number type. By default this is either float or int depending on the HASFLOAT macro. You can use any other type here like double or long if the type is signed and at least as long as `address_t`. 
+
+The type **`address_t`** is not seen directly in the interpreter. It is used for addressing the storage. The type is unsigned and has to be able to enumerate the entire memory. It can be smaller but never bigger in number of bytes than number_t. 
+
+With the default settings in the code and the compilers the following will happen
+
+* Arduino 8 bit systems: 16 bit signed integers or 32 bit floats as number type and 16 bit unsigned integers as for addressing storage. This is more then enough as the 8 bit systems have no more than 8kb RAM and 4 kb EEPROM.
+* 32 bit systems: 32 bit signed integers or 32 bit floats as number type and 16 bit unsigned integers for addressing storage limiting the address space to 64 kB. 
+
+If you want to address more storage you can change address_t to a 32 bit type (i.e. unsigned int) on 32 bit systems as long as you keep number_t at least 32 bit. If you need higher accuracy on 8 bit or 32 bit systems you can use the longer types as number type. If you change a floating point number_t to a higher value you could also set maxnum to a higher value. maxnum is the biggest integer that can still be represented accurately in the floating point type.
+
+A third parameter that can be customized here (although I don't recommend it) is **`strindexsize`**. This variable controls the number of bytes reserved in a string to store the length. The default setting is 2 bytes meaning that strings can be at most 65535 characters long. Any other value would also be possible as long as `address_t` can address the entire string.
 
 
-### LCDSHIELD, ARDUINOI2CLCD and ARDUINOTFT
 
-Displays can be connected and used as output devices with basic terminal functions. 16*2, 20*4 LCD displays are supported by default. They use the lcd and i2c libraries. TFT screens can be added using the UTFT library. All displays are driven by one generic display driver.
 
-### ARDUINOEEPROM 
 
-Activates the EEPROM code. Saving and loading files from EEPROM is possible and an EEPROM array can be used to store data permanently. 
-
-### SD card filesystems ARDUINOSD
-
-SD cards shields can be connected using the sd fat libraries.
-
-### Serial printers ARDUINOPRT
-
-Activates the serial printer features on Serial1. 
