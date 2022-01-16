@@ -1,4 +1,4 @@
-Stefan's Tinybasic implements the full language definitions of the legendary  [Palo Alto BASIC](https://github.com/slviajero/tinybasic/wiki/Unforgotten---Dr.-Wang's-Palo-Alto-BASIC) from 1976 Dr. Dobbs Magazine and the full [Apple Integer BASIC ](https://github.com/slviajero/tinybasic/wiki/The-original-Apple-1-BASIC-manual). 
+Stefan's BASIC implements the full language definitions of the legendary  [Palo Alto BASIC](https://github.com/slviajero/tinybasic/wiki/Unforgotten---Dr.-Wang's-Palo-Alto-BASIC) from 1976 Dr. Dobbs Magazine and the full [Apple Integer BASIC ](https://github.com/slviajero/tinybasic/wiki/The-original-Apple-1-BASIC-manual). 
 
 The interpreter was originally intended just to have Palo Alto and Apple 1 BASIC features. It has grown since then and is approaching now the full Dartmouth language set plus some weird add ons. 
 
