@@ -21,7 +21,7 @@ See also:
 
 ## Language features in a nutshell
 
-The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC offered as an add on to the Apple 1.
+The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC offered as an add on to the Apple 1. Floating point and Dartmouth BASIC language features can be switched on.
 
 16bit arithmetic with a range -32768 to 32767. 32 bit and 64 bit possible. 32 bit float is also possible. The internal typedef number_t and the compiler flag HASFLOAT controls this.
 
