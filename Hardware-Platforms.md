@@ -52,7 +52,7 @@ I tried it out but didn't explore all its possibilities. This is a Raspberry Pi 
 
 ![TTGO](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4231.png?raw=true)
 
-Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=1083 and this is the software https://github.com/slviajero/FabGL. A first port of the BASIC interpreter is completed. Plain VGA without graphics but with PS2 keyboard and SD card running perfectly. 
+Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=1083 and this is the software https://github.com/slviajero/FabGL. A first port of the BASIC interpreter is completed. Plain VGA including graphics but with PS2 keyboard and SD card running perfectly. 
 
 ![VGA ESP32 system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4403.png)
 
