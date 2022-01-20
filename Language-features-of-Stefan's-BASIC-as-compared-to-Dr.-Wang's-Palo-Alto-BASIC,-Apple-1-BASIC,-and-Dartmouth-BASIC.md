@@ -12,7 +12,7 @@ NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, SCR, LOMEM, HIMEM, TAB, THEN, POKE, dyna
 
 ## Stefan's add ons
 
-SQR, FRE, DUMP, SAVE, LOAD, GET, PUT, SET, POW, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, PUSLEIN, @E() EEPROM array, @$ string, INT, special variables @D(), @X, @Y for display access, @C as GET synonym for the default character stream, @S as error status. 
+SQR, FRM, DUMP, SAVE, LOAD, GET, PUT, SET, POW, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, PUSLEIN, @E() EEPROM array, @$ string, INT, special variables @D(), @X, @Y for display access, @C as GET synonym for the default character stream, @S as error status. 
 
 ## Floating point add ons
 
@@ -62,7 +62,7 @@ OPEN, CLOSE, DELETE, CATALOG
 * GOTO LINENUMBER switches on RUN mode.
 
 ## Addons which are neither in Palo Alto nor in Apple 1 BASIC are
-* FRE(-1) is the length of the EEPROM (if the system has one).
+* FRM(-1) is the length of the EEPROM (if the system has one).
 * PEEK and POKE for negative values access the EEPROM.
 * SQR() calculates an integer square root.
 * Arduino I/O functions implemented. 
