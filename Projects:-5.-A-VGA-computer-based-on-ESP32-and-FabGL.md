@@ -94,7 +94,7 @@ Compile and upload to the ESP32 board and start programming BASIC.
 
 ## What's next?
 
-This is still an actice project. Graphics and WLAN will come next.
+This is still an active project. Graphics is completed on it. WLAN might be next.
 
 ## Libraries used 
 
