@@ -56,13 +56,17 @@ Unfortunately the Wemos board designers either didn't know that or didn't care. 
 
 The shield designers assumed that it wouldn't matter and both ports can be used. They only connected to A4 and A5 and don't use the SDA, SCL pins on the upper right corner. This can be fixed on the shield adding two wires to connect the right pins.
 
-![Shield mod](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4418.png)
+![SDA mod](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4418.png)
 
 With this modification the shield works on the Wemos and the real time clock can be accessed. If you take a closer look at the photo you will see that I shortcut pins 9 and 10 on the shield. With this one could use pin D9 as SS for the SPI bus. Don't do this, use pin D8 instead.
 
+The schematics up to this point would look like this 
 
+![Wemos schematics](https://github.com/slviajero/tinybasic/blob/main/docs/img/shieldmod1_Steckplatine.png)
 
 ### Put everything together and upload the software.
+
+You can now put the shield on the Wemos. I use my IoT BASIC interpreter on the board. 
 
 ## What's next?
 
