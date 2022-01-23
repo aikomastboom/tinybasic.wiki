@@ -28,15 +28,29 @@ All this can be overcome with a bit of shield modding. This makes the project a 
 
 The prototype shield has two properties that prevent it from working on an Wemos D1. Both can be fixed by modding the board. This can be done step by step by using breadboard wires but eventually we will solder everything together. 
 
+**Fixing the SPI **
+
 The shield correctly assumes that the SPI bus of the controllers is on pins 10, 11, 12, and 13. This is standard on Arduino UNO with pin 10 being the slave select pin SS. To avoid SPI slaves from activating during boot, the shield pulls pin 10 on high with a small resistor. This is not uncommon and good practice when using SPI peripherals. 
 
-The designers of the Wemos board have attached one digital output of the ESP12 they use to this pin, named it D10 and even labeled it SS on the board. So fine, so good. Unfortunately they have used the GPIO15 pin of the ESP12 for this. Now, ESP8266 board don't boot if this pin is pulled to high during boot. This means that practically no shield which uses SPI and correctly pulls SS to high will run on the Wemos D1 board. 
+The designers of the Wemos board have attached one digital output of the ESP12 they use to this pin, named it D10 and even labeled it SS on the board. So fine, so good. Unfortunately they have used the GPIO15 pin of the ESP12 for this. Now, ESP8266 board don't boot if this pin is pulled to high during boot. This means that practically no shield using SPI and pulling up SS to high will run on the Wemos D1 board. 
 
 A simple solution of this is simply to bend the D10 pin upward or remove it altogether.
 
 ![Pin mod](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4417.png)
 
 With this modification the microcontroller will boot correctly. We can connect another pin of the Wemos to the shield SS pin later on and get the SD card reader running.
+
+** Fixing I2C ** 
+
+The designers of the Wemos hardware and of the shield both mode some decision saving hardware production costs. 
+
+The Wemos board uses the pins in the upper left corner next to the reset button for the two I2C signals SDA and SCL. This is what an Arduino UNO also would do. As the ESP12 microcontroller has only one analog pin the pins A2-A5 on the bottom right corner of the board are unconnected. 
+
+However, on an Arduino UNO with would look differently. The analog pins A4 and A5 where the primary I2C pins and only on later models the upper left pins appeared. In the UNO hardware design these pins are always connected. One can use either of the two to connect I2C peripherals. 
+
+Unfortunately the Wemos board designers either didn't know that or didn't care. They leave A4 and A5 open. 
+
+The shield designers assumed that it wouldn't matter and both ports can be used. They only connected to A4 and A5 and don't use the SDA, SCL pins on the upper right corner.
 
 
 
