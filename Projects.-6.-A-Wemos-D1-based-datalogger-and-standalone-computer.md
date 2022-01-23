@@ -58,7 +58,9 @@ The shield designers assumed that it wouldn't matter and both ports can be used.
 
 ![Shield mod](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4418.png)
 
-With this modification the shield works on the Wemos and the real time clock can be accessed. 
+With this modification the shield works on the Wemos and the real time clock can be accessed. If you take a closer look at the photo you will see that I shortcut pins 9 and 10 on the shield. With this one could use pin D9 as SS for the SPI bus. Don't do this, use pin D8 instead.
+
+
 
 ### Put everything together and upload the software.
 
