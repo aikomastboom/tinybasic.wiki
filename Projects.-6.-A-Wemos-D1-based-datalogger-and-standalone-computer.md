@@ -50,6 +50,8 @@ However, on an Arduino UNO with would look differently. The analog pins A4 and A
 
 Unfortunately the Wemos board designers either didn't know that or didn't care. They leave A4 and A5 open. 
 
+![Wemos pin flaw](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4415-1.png)
+
 The shield designers assumed that it wouldn't matter and both ports can be used. They only connected to A4 and A5 and don't use the SDA, SCL pins on the upper right corner.
 
 
