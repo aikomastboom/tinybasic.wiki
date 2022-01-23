@@ -32,6 +32,11 @@ The shield correctly assumes that the SPI bus of the controllers is on pins 10, 
 
 The designers of the Wemos board have attached one digital output of the ESP12 they use to this pin, named it D10 and even labeled it SS on the board. So fine, so good. Unfortunately they have used the GPIO15 pin of the ESP12 for this. Now, ESP8266 board don't boot if this pin is pulled to high during boot. This means that practically no shield which uses SPI and correctly pulls SS to high will run on the Wemos D1 board. 
 
+A simple solution of this is simply to bend the D10 pin upward or remove it altogether.
+
+![Pin mod](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4417.png)
+
+With this modification the microcontroller will boot correctly. We can connect another pin of the Wemos to the shield SS pin later on and get the SD card reader running.
 
 
 
@@ -39,10 +44,6 @@ The designers of the Wemos board have attached one digital output of the ESP12 t
 
 
 
-
-Solder the PS2 keyboard socket on the outer side of the prototype shield. Then connect the wires. My layout is to use pin 2 of the Arduino for the PS2 clock and pin 3 for the PS2 data line. Pinouts and instruction can be found following this link https://www.pjrc.com/teensy/td_libs_PS2Keyboard.html. My very messy experimental prototype looks like this
-
-![Messy](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4296.png)
 
 Please make sure that you get the pinout right. PS2 keyboard can be fried easily with the wrong polarity. Download the PS2 library. 
 
