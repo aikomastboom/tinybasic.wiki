@@ -1,3 +1,7 @@
+![Shield with Wemos](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4426.png)
+
+![Small system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4428.png)
+
 ## What do you need?
 
 * Wemos D1 R1 ESP8266 boards
