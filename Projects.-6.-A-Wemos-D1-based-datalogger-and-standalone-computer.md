@@ -28,7 +28,7 @@ All this can be overcome with a bit of shield modding. This makes the project a 
 
 The prototype shield has two properties that prevent it from working on an Wemos D1. Both can be fixed by modding the board. This can be done step by step by using breadboard wires but eventually we will solder everything together. 
 
-**Fixing the SPI **
+** Fixing the SPI pins **
 
 The shield correctly assumes that the SPI bus of the controllers is on pins 10, 11, 12, and 13. This is standard on Arduino UNO with pin 10 being the slave select pin SS. To avoid SPI slaves from activating during boot, the shield pulls pin 10 on high with a small resistor. This is not uncommon and good practice when using SPI peripherals. 
 
@@ -40,7 +40,9 @@ A simple solution of this is simply to bend the D10 pin upward or remove it alto
 
 With this modification the microcontroller will boot correctly. We can connect another pin of the Wemos to the shield SS pin later on and get the SD card reader running.
 
-** Fixing I2C ** 
+I recommend to use pin D8 for this. Reasons for this are explained later.
+
+** Fixing the I2C I2C ** 
 
 The designers of the Wemos hardware and of the shield both mode some decision saving hardware production costs. 
 
@@ -52,36 +54,17 @@ Unfortunately the Wemos board designers either didn't know that or didn't care. 
 
 ![Wemos pin flaw](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4415-1.png)
 
-The shield designers assumed that it wouldn't matter and both ports can be used. They only connected to A4 and A5 and don't use the SDA, SCL pins on the upper right corner.
+The shield designers assumed that it wouldn't matter and both ports can be used. They only connected to A4 and A5 and don't use the SDA, SCL pins on the upper right corner. This can be fixed on the shield adding two wires to connect the right pins.
 
+![Shield mod](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4418.png)
 
-
-
-
-
-
-
-Please make sure that you get the pinout right. PS2 keyboard can be fried easily with the wrong polarity. Download the PS2 library. 
-
-Paul Stoffregen's PS2 library is supplied through the Arduino IDE for download. The latest version is 2.4. **This library has a bug in handling keymaps with altgr key like German.** I fixed the bug in my fork if the library https://github.com/slviajero/PS2Keyboard. Paul has included the fix also in his source but the code from the Arduino IDE still may be the old one.
-
-### Mount and connect the LCD display
-
-Stefan's BASIC supports I2C and directly attached 20*4 LCD displays. For my first prototype I used a raw display with a parallel interface which leads to a lot of cables and breadboards. I2C is the better option.
-
-Connect the I2C and voltage wires to the Arduino. I used a small breadboard because I want to use the I2C interface not only for the display but also for the other sensors. 
-
-![I2C Display](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4305.png)
-
-The upper two connectors are ground and 5V. This goes to the prototyping shield and the respective sockets. SDA and SCL are connected to PINs 20 and 21 of the Arduino MEGA.
+With this modification the shield works on the Wemos and the real time clock can be accessed. 
 
 ### Put everything together and upload the software.
 
 ## What's next?
 
 ## More stuff to come 
-
-I integrated RF2401 radio and I am working on Ethernet for this system to make it a small base station for IoT. 
 
 ## Libraries used 
 
