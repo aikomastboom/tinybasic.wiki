@@ -98,7 +98,6 @@ This is still an active project. Graphics is completed on it. WLAN might be next
 
 ## Libraries used 
 
-* https://github.com/PaulStoffregen/PS2Keyboard
 * https://github.com/fdivitto/FabGL
 * https://github.com/LilyGO/FabG
 
