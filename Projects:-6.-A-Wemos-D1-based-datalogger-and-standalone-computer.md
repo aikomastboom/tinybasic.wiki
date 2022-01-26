@@ -78,7 +78,7 @@ You can now put the shield on the Wemos. I use my IoT BASIC interpreter on the b
 
 ## Libraries used 
 
-* https://github.com/PaulStoffregen/PS2Keyboard
+* https://github.com/slviajero/PS2Keyboard
 * https://github.com/Naguissa/uRTCLib
 * https://github.com/Naguissa/uEEPROMLib
 * https://nrf24.github.io/RF24/
