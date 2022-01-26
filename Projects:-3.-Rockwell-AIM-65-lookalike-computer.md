@@ -169,7 +169,7 @@ There is a number of clock modules on the market for Arduino projects. I have in
 
 They can be cabled to the I2C port which is also used for the display. My prototype has the clock mounted directly behind the display
 
-![Clock](https://github.com/slviajero/tinybasic/commit/7df73149f685199f96e10bc0eb06ce751192a2e1)
+![Clock](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4376.png)
 
 I don't use the standard RTC libraries from Adafruit as they bring a lot of functionality that the BASIC interpreter has anyway. Instead of the BASIC uses uRTCLib and uEEPROMLib. Both can be downloaded in the Arduino IDE or directly from the github repos below. 
 
