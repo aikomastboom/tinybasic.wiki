@@ -42,7 +42,7 @@ The language feature section of the code in version 1.2 look like this.
 
 `#define HASDARKARTS`
 
-`#define HASIOT'
+`#define HASIOT`
 
 The core language set is Palo Alto Tinybasic (although I never used any code from this BASIC, only the language defintion was used). All other features of the language have to be activated by the macros in this part of the code.
 
@@ -50,7 +50,7 @@ The core language set is Palo Alto Tinybasic (although I never used any code fro
 * HASARDUINOIO: writing und reading from analog and digital pins, millisecond time and delay function
 * HASFILEIO: commands to open and close files, reading and writing to files. This only makes sense if the target system has a filesystem. Otherwise the commands are all no operation but exist.
 * HASTONE: the Arduino tone function
-* HASPULESE: the Arduino pulse function
+* HASPULSE: the Arduino pulse function
 * HASSTEFANSEXT: extensions I added to the language set and that I found important, some functions like SQR and POW (exponentation), GET and PUT for single character output, memory dump, and extension to FOR NEXT, CALL and USR
 * HASERRORMSG: error messages 
 * HASV52: VT52 escape sequence handling for displays, only makes sense if the system has a display connected
