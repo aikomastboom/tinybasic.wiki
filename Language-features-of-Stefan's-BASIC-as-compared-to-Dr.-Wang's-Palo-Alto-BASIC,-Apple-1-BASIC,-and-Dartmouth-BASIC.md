@@ -74,7 +74,8 @@ OPEN, CLOSE, DELETE, CATALOG
 
 ## ECMA BASIC standards
 
-Among the forgotten things around BASIC is the ECMA standard of a minimal BASIC from 1978  https://github.com/slviajero/tinybasic/blob/main/misc/ECMA-55_1st_edition_january_1978.pdf. It was am effort to generate a standard BASIC when Microsoft had already set the de facto standard. I still find the document interesting. My BASIC implements the ECMA 55 standard with the following exceptions.
+Among the forgotten things around BASIC is the ECMA standard of a minimal BASIC from 1978  
+[[ECMA55]](https://github.com/slviajero/tinybasic/blob/main/misc/ECMA-55_1st_edition_january_1978.pdf). It was am effort to generate a standard BASIC when Microsoft had already set the de facto standard. I still find the document interesting. My BASIC implements the ECMA 55 standard with the following exceptions.
 
 - Arrays can only be one dimensional and have to be DIMed. 
 - Arrays always start at 1. No OPTION BASE mechanism. 
