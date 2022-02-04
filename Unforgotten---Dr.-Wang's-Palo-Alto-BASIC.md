@@ -1,5 +1,3 @@
-[https://github.com/slviajero/tinybasic/blob/main/TinyBASIC-2.0.pdf](https://github.com/slviajero/tinybasic/blob/main/TinyBASIC-2.0.pdf)
-
 ## Original Text DR. WANG'S PALO ALTO TINY BASIC by Roger Rauskolb
 
 Tiny Basic was first proposed in Dr. Dobb's Journal. Li-Chen Wang's version of Palo Alto Tiny Basic originally appeared in Issue No.5, May 1976 of Dr. Dobb's Journal. A complete listing was printed, but Dr. Wang did the assembly on an IBM computer and he defined different mnemonics. In order to assemble with an Intel Compatible Assembler a translation of most mnemonics had to be performed.
