@@ -1,7 +1,6 @@
 ## Apple 1 BASIC - the manual
 
-The full text has been taken from [https://archive.org/details/apple1_basic_manual](https://archive.org/details/apple1_basic_manual)
-See this [https://github.com/slviajero/tinybasic/blob/main/apple1_basic_manual.pdf](https://github.com/slviajero/tinybasic/blob/main/apple1_basic_manual.pdf)
+The full text has been taken from [https://archive.org/details/apple1_basic_manual](https://archive.org/details/apple1_basic_manual).
 
 ***
 
