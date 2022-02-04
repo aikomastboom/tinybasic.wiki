@@ -82,7 +82,7 @@ Among the forgotten things around BASIC is the ECMA standard of a minimal BASIC 
 - String variable initialize to a fixed length of 32 and not 18.
 - Error handling is much more tolerant than the ECMA standard recommends.
 
-There is a newer standard ECMA 116 https://www.ecma-international.org/wp-content/uploads/ECMA-116-1st-edition-June-1986.zip which contains quite a few interesting idea as well. 
+There is a newer standard[[ECMA116]](https://www.ecma-international.org/wp-content/uploads/ECMA-116-1st-edition-June-1986.zip) which contains quite a few interesting idea as well. 
 
 
 
