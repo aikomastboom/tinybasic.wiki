@@ -14,9 +14,13 @@ The first Arduino board I owned. It has only 1kB of RAM and 512 bytes of EEPROM.
 
 ![Pretzel Board](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4217.png?raw=true)
 
-For the LCD shield the standard Arduino Liquidcrystal library is used.  (https://www.arduino.cc/en/Reference/LiquidCrystal). See the projects page (https://github.com/slviajero/tinybasic/wiki/Projects:-2.-LCD-shield-based-systems) for more. The Pretzel board libraries for networking are not yet supported
+For the LCD shield the standard Arduino Liquidcrystal library is used.  (https://www.arduino.cc/en/Reference/LiquidCrystal). See the projects page (https://github.com/slviajero/tinybasic/wiki/Projects:-2.-LCD-shield-based-systems) for more. The Pretzel board libraries for networking are not supported and never will be. There is much better stuff on the market for networking now.
 
-**Mega 2560 (EEPROM):** 6 kB BASIC memory, ideal for a standalone system. 
+**Nano Every** 4 kB of BASIC memory.
+
+The Every has received little love in the community but for running BASIC it is a great system. With its 6 kB of memory and 48 kB of flash, a lot of features can be added to the BASIC interpreter and you still have a computer with 4kB RAM. It is the ideal system for small wearables and applications.
+
+**Mega 2560 (EEPROM):** 6 kB BASIC memory, ideal for a standalone 8bit system. 
 
 ![Arduino Mega256](https://raw.githubusercontent.com/slviajero/tinybasic/main/docs/img/IMG_4210.png)
 
