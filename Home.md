@@ -1,6 +1,6 @@
 1976 was the year of BASIC interpreters. The legendary Dr. Dobb's magazine published many articles on designs and implementations of Tinybasic interpreters [[Dobbs1976]](https://github.com/slviajero/tinybasic/blob/main/docs/dr_dobbs_journal_vol_01.zip). The articles are really fun reading. 
 
-In the rainy summer weekends of 2021 I decided to write a BASIC interpreter from scratch. This project has grown quite a bit. It is a full Dartmouth or MS type BASIC with IoT capabilities for various micro controllers, display drivers and a few unusual features for BASIC.
+In the rainy summer weekends of 2021 I decided to write a BASIC interpreter from scratch. Palo Alto and Apple 1 BASIC were the starting points. After that the project has grown quite a bit. It is now a Dartmouth standard or MS type BASIC with IoT capabilities for various micro controllers, display drivers and a few unusual features for BASIC.
 
 The core BASIC language is based on a Tinybasic following essentially the specifications of the Dr. Wang Palo Alto BASIC using the December article published by Roger Rauskolb (https://github.com/slviajero/tinybasic/wiki/Unforgotten---Dr.-Wang's-Palo-Alto-BASIC). No code from any source was used, just the language specification.
 
