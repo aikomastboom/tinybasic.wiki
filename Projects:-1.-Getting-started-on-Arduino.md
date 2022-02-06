@@ -10,7 +10,7 @@
 
 ### Download and compile the BASIC interpreter
 
-Download the code in TinybasicArduino/TinybasicArduino.ino and import it into your Arduino IDE. Open the code and review the settings section a the very beginning of the code.
+Download the code in `TinybasicArduino` and import it into your Arduino IDE. Open the code and review the settings section a the very beginning of `TinybasicArduino.ino` and `hardware.h`.
 
 For standard 8bit AVR systems like the ones mentioned above the initial sections needs to look like this
 
@@ -44,7 +44,9 @@ As a language feature section below these settings can be
 
 `#undef HASDARKARTS`
 
-The hardware definition section all should be on `#undef` except for 
+`#undef HASIOT`
+
+The hardware definition section in `hardware.h` all should be on `#undef` except for 
 
 `#define ARDUINOEEPROM`
 
@@ -61,7 +63,7 @@ Use the serial monitor of the Arduino IDE with the following settings
 
 The interpreter should show a startup line like 
 
-`Stefan's Basic 1.2 Memory 1024 1024`
+`Stefan's Basic 1.3b Memory 1024 1024`
 
 and then prompt for input. The first number is the available RAM for BASIC, the second the available EEPROM.
 
