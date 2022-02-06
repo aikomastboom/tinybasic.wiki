@@ -47,7 +47,7 @@ The upper two connectors are ground and 5V. This goes to the prototyping shield 
 
 Put the prototype board on the Mega, plug in the PS2 keyboard and the USB cable. I mounted everything on a plywood board screwing the MEGA on its little plastic bed on the board.
 
-Load the BASIC interpreter into the ARDUINO IDE and set the following language settings
+Load the BASIC interpreter `TinybasicArduino.ino` into the ARDUINO IDE and set the following language settings
 
 `#define HASAPPLE1`
 
@@ -77,7 +77,7 @@ Load the BASIC interpreter into the ARDUINO IDE and set the following language s
 
 Only HASGRAPH is undefined, all other features are included. The MEGA has more than enough flash for the full BASIC language set.
 
-The hardware settings should be 
+The `hardware.h` settings should be 
 
 `#undef USESPICOSERIAL `
 
@@ -123,7 +123,7 @@ There is a large number of small thermal printers on the market, all very simila
 
 Connect the TX line of the printers serial port to the RX of Serial1 on the Arduino. This is pin 19. Connect RX of the printer to pin 18. Also connect the ground of the printer to ground on the Arduino. Power to the printer is connected to the external power supply via the separate power lines. 
 
-Recompile the BASIC interpreter adding the setting 
+Recompile the BASIC interpreter adding the hardware setting in `hardware.h`
 
 `#define ARDUINOPRT`
 
@@ -147,7 +147,7 @@ In the BASIC interpreter, SD card support is activated when compiled with
 
 `#define ARDUINOSD`
 
-Connect a small SD card interface 
+in `hardware.h`. Connect a small SD card interface 
 
 ![SD card reader](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4317.png)
 
@@ -177,7 +177,7 @@ Compile the BASIC interpreter with
 
 `#define ARDUINORTC`
 
-and load it into the Arduino.
+in `hardware.h` and load it into the Arduino.
 
 A special array @T() is now available. @T(0) - seconds, @T(1) - minutes, @T(2) - hours, @T(3) - day, @T(4) - months, @T(5) - year, @T(6) - weekday, @T(7) - temperature. Except temperature all array elements are read/write. 
 
