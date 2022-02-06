@@ -28,13 +28,15 @@ The MEGA256 is ideal for standalone systems with a small display. It has enough 
 
 This board required the Arduino SAMD board extension in the board manager menu. 
 
-**Generic ESP8266** (no EEPROM, no Wifi) 48 kB BASIC memory.
-(no PROGMEM on esp, not needed, we have more than enough RAM,) SPIFFS fully supported.
+**ESP8266 boards**
+SPIFFS fully supported, simple Wifi support included.
 
 ![ESP8266 Module](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4214.png?raw=true)
 
 ESP8266 boards extensions is needed - https://dl.espressif.com/dl/package_esp32_index.json for ESP32 and 
 http://arduino.esp8266.com/stable/package_esp8266com_index.json for ESP8266 load the board infos when added in preferences.
+
+Depending on the memory of the board and the features activated up to 64 kB of memory is possible. I tested on NodeMCU ESP8266 board, Wemos boards and the newer ESP32 modules.
 
 **Arduino DUE**, 60 kb BASIC memory, no tone function.
 
