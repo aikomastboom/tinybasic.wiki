@@ -42,6 +42,12 @@ http://arduino.esp8266.com/stable/package_esp8266com_index.json for ESP8266 load
 
 Depending on the memory of the board and the features activated up to 64 kB of memory is possible. I tested on NodeMCU ESP8266 board, Wemos boards and the newer ESP32 modules.
 
+**Seeeduino Xiao** 24 kB of BASIC memory
+
+![Seeeduino](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4232.png)
+
+A super cheap, super small but powerful board. Fully supported with BASIC. Projects in preparation.
+
 **Arduino DUE**, 60 kb BASIC memory, no tone function.
 
 ![Arduino DUE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4226.png?raw=true)
@@ -71,6 +77,12 @@ Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=10
 Powerful boards, see docs here https://www.st.com/en/microcontrollers-microprocessors/stm32f407ve.html#overview or here https://os.mbed.com/users/hudakz/code/STM32F407VET6_Hello/shortlog/ or here https://stm32-base.org/boards/STM32F407VET6-STM32-F4VE-V2.0
 
 OS information in this repo https://github.com/stm32duino/Arduino_Core_STM32 
+
+**EPaper with ESP32**
+
+![EPaper](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4233.png)
+
+A small board with Wifi and an Epaper display. Great device for digital signage. 
 
 ## Unix 
 
