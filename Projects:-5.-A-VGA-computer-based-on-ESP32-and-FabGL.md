@@ -56,7 +56,7 @@ Load the BASIC interpreter from this repository in the Arduino IDE and set all l
 
 `#define HASIOT`
 
-In the hardware section set 
+In `hardware.h` set 
 
 `#undef USESPICOSERIAL `
 
