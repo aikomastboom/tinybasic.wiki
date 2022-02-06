@@ -1,22 +1,24 @@
 ## Mac, Linux and all the rest that can fork() and exec()
 
-The program comes in one source file basic.c. Up to now there is no header file or anything else. Just compile basic.c with gcc and you get a running executable. Make sure to define language features as explained further down..
+Originally the program came in one source file basic.c. There were no headers and all Arduino code was integrated in this one source file. After the code has grown to 8000 lines and the source file was 160 kB and growing, I decided to change this. Version 1.2.1 is the last released version with just one file. 
+
+The 1.3 beta I am currently preparing and that is now in the repo comes as `basic.c` and `basic.h`. These two files can be compiled with gcc. No makefile is supplied.
 
 ## Windows 
 
-basic.c can be compiled with MINGW gcc just like on Mac/Linux. (https://sourceforge.net/projects/mingw/). Define the MINGW macro in the code (see next section). 
+The monolithic 1.2 basic.c can be compiled with MINGW gcc just like on Mac/Linux. (https://sourceforge.net/projects/mingw/). Define the MINGW macro in the code (see next section). 1.3b not yet tested.
 
 ## MSDOS
 
-Slightly exotic port. Use the dosify script on a Mac on basic.c to generate a dos basic.c source code. This script add CR and removes oneline comment. This file can be compiled with Turbo C version 2.01. It cannot be loaded in the editor because it is too big. The command line compiler tcc works well. 
+Slightly exotic port. Use the dosify script on a Mac on basic.c to generate a dos basic.c source code. This script add CR and removes oneline comment. This file can be compiled with Turbo C version 2.01. It cannot be loaded in the editor because it is too big. The command line compiler tcc works well. Again, only 1.2.1 tested, 1.3b not tested.
 
 ## Arduino, ESP and the likes
 
-You use the file Tinybasic/Tinybasic.ino and import it to the Arduino IDE. The file is strictly identical to basic.c. You need to review the Arduino definitions before compiling. These definitions control hardware support. In the future the hardware support part will be reworked and separated from the code. At this stage I prefer to keep it in one file.
+You use the file `TinybasicArduino/TinybasicArduino.ino` and import it to the Arduino IDE. The file is strictly identical to basic.c. In addition to this there are three more files. `basic.h` is the standard header file. It is identical to the `basic.h` of the POSIX OSes. All Arduino hardware and device specific code has been moved to `hardware.h`. In addition to it, there is `wifisettings.h`. This is under development. 
 
 ## Language features
 
-The language feature section of the code in version 1.2 look like this.
+The language feature section of the code in `basic.c` or `TinybasicArduino/TinybasicArduino.ino` looks like this
 
 `#define HASAPPLE1`
 
@@ -58,7 +60,7 @@ The core language set is Palo Alto Tinybasic (although I never used any code fro
 * HASGRAPH: graphics functions for TFT or VGA displays
 * HASDARTMOUTH: ON GOTO/GOSUB, DEF FN, DATA/READ/RESTORE commands present in the early BASIC standards
 * HASDARKARTS: low level interpreter functions accessible to the user with many side effects, MALLOC and FIND to allocate memory on the heap, EVAL to convert strings to command lines at runtime and execute them
-* HASIOT: under development, commands around iterables and streams, currently only AVAIL is implemented to find out if there is input, more to come soon.
+* HASIOT: under development, more to come here.
 
 The language features are fairly independent and can be activated in any combinations. There may be combinations which are more useful than others. 
 
@@ -68,7 +70,7 @@ After the language feature setting you will see a macro MEMSIZE. It is normally 
 
 ## Hardware definitions
 
-The hardware definition section in the code in version 1.2 looks like this 
+For setting the hardware features open `hardware.h`. 
 
 `#undef USESPICOSERIAL `
 
@@ -87,6 +89,8 @@ The hardware definition section in the code in version 1.2 looks like this
 `#undef ARDUINOVGA`
 
 `#define ARDUINOEEPROM`
+
+`#undef ARDUINOEEPROMI2C`
 
 `#undef ARDUINOSD`
 
@@ -111,11 +115,13 @@ The BASIC interpreter code has quite a few device drivers and heuristics for typ
 * ARDUINOTFT: support of a SD1963 TFT display and CTE TFT shield for Arduino DUE and MEGA 256 including optionally the SD cards in the shield or display
 * ARDUINOVGA: ESP32 VGA display with the TTGO VGA card version 1.4
 * ARDUINOEEPROM: EEPROM support including external EEPROMS in real time clocks, can remain activated even if there is no EEPROM
+* ARDUINOEEPROMI2C: activate external EEPROMS via I2C.
 * ARDUINOSD: SD card filesystem support for Arduino MEGA 265, DUE, ESP8266 and ESP32. Low memory boards like the UNO and NANO are not supported.
 * ESPSPIFFS: SPIFFS filesystem support for the build in filesystem of an ESP8266 or ESP32. Cannot be used together with ARDUINOSD. You can have one or the other.
 * ARDUINORTC: connect a DS3231 clock via I2C. Clock EEPROM access is supported. The EEPROM of the clock added to the internal EEPROM. 
 * ARDUINOWIRE: use I2C directly via the BASIC I/O logic (OPEN, CLOSE, ....) - only master code implemented
 * ARDUINORF24: activate RF2401 wireless support - send and receive messages implemented
+* ARDUINOMQTT: MQTT support and Wifi - under development.
 * STANDALONE: if a keyboard and a display is available STANDALONE makes these devices standard I/O channels
 
 ## Internal number types
