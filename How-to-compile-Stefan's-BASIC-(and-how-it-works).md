@@ -6,11 +6,11 @@ The 1.3 beta I am currently preparing and that is now in the repo comes as `basi
 
 ## Windows 
 
-The monolithic 1.2 basic.c can be compiled with MINGW gcc just like on Mac/Linux. (https://sourceforge.net/projects/mingw/). Define the MINGW macro in the code (see next section). 1.3b not yet tested.
+The monolithic 1.2 `basic.c` can be compiled with MINGW gcc just like on Mac/Linux. (https://sourceforge.net/projects/mingw/). Define the MINGW macro in the code (see next section). 1.3b not yet tested.
 
 ## MSDOS
 
-Slightly exotic port. Use the dosify script on a Mac on basic.c to generate a dos basic.c source code. This script add CR and removes oneline comment. This file can be compiled with Turbo C version 2.01. It cannot be loaded in the editor because it is too big. The command line compiler tcc works well. Again, only 1.2.1 tested, 1.3b not tested.
+Slightly exotic port. Use the dosify script on a Mac on `basic.c` to generate a dos `basic.c` source code. This script add CR and removes oneline comment. This file can be compiled with Turbo C version 2.01. It cannot be loaded in the editor because it is too big. The command line compiler tcc works well. Again, only 1.2.1 tested, 1.3b not tested or supported.
 
 ## Arduino, ESP and the likes
 
