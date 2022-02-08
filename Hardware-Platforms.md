@@ -60,6 +60,8 @@ The 32 bit workhorse of the Arduinos. Ideal for TFT based standalone systems. Se
 
 I tried it out but didn't explore all its possibilities. This is a Raspberry Pi Pico branded as Arduino. Board manager has the Arduino Mbed OS extension for this board. Uploading software is a bit tricky. Look here for more https://docs.arduino.cc/hardware/nano-rp2040-connect. 
 
+Supports LittleFS now for an internal filesystem with BASIC.
+
 **TTGO ESP32 with VGA and PS/2**
 
 ![TTGO](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4231.png?raw=true)
