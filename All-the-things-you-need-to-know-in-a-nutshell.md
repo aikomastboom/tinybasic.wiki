@@ -113,7 +113,7 @@ More arcane features like a MALLOC, FIND and EVAL command are added now if the i
 
 ## Target machines and compilation
 
-No makefile or headers are provided. All is in one C file, function definitions are in a initial section in the code. The code can be directly compiled in the arduino ide with the build in C++ compiler. The standard serial library costs 180 bytes RAM and 1 kB of flash memory. It is the single biggest library on an arduino. See the article on memory in this Wiki for more information. My main test system is a Arduino Uno, 32 kB flash, 2 kB memory. Other devices I have tested can be found in [Tested Hardware](https://github.com/slviajero/tinybasic/wiki/Tested-Hardware-Platforms). 
+No makefile or headers are provided. All is in one C file, function definitions are in a initial section in the code. The code can be directly compiled in the arduino ide with the build in C++ compiler. The standard serial library costs 180 bytes RAM and 1 kB of flash memory. It is the single biggest library on an arduino. See the article on memory in this Wiki for more information. My main test system is a Arduino Uno, 32 kB flash, 2 kB memory. Other devices I have tested can be found in [Tested Hardware](https://github.com/slviajero/tinybasic/wiki/Hardware-Platforms). 
 
 ## Interpreter architecture
 
