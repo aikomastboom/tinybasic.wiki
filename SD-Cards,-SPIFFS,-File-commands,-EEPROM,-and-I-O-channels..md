@@ -16,7 +16,15 @@ If you compile with ARDUINOSD the SD library is loaded. This costs 12 kB of PROG
 
 ## ESPSPIFFS 
 
-On ESP SPIFFS is supported for the internal filesystem. The microcontroller has to be prepared and preformated. AZ Delivery has written a nice blog post on this ([AZ-Delivery, SPIFFS](https://www.az-delivery.de/en/blogs/azdelivery-blog-fur-arduino-und-raspberry-pi/esp8266-spiffs-dateisystem)). All filesystem commands work on the internal flash after compiling the interpreter with the flags `#define ESPSPIFFS`. I will migrate to LittleFs in the future. 
+On ESP SPIFFS is supported for the internal filesystem. The microcontroller has to be prepared and preformated. AZ Delivery has written a nice blog post on this ([AZ-Delivery, SPIFFS](https://www.az-delivery.de/en/blogs/azdelivery-blog-fur-arduino-und-raspberry-pi/esp8266-spiffs-dateisystem)). All filesystem commands work on the internal flash after compiling the interpreter with the flags `#define ESPSPIFFS`. 
+
+## RP2040LITTLEFS
+
+Support for LittleFS on RP2040 is added using the LittleFS POSIX API. All BASIC file commands supported.
+
+# Autoexec on Arduino and ESP
+
+Any system with a file storage has autorun now. The file `autoexec.bas` is automatically executed after start of the system. 
 
 ## File I/O 
 
@@ -39,6 +47,8 @@ BASIC has output stream numbers to steer the input and output of characters. Cur
 &7: I2C wire communication
 
 &8: RF2401 radio communication
+
+&9: MQTT communication via Wifi
 
 &16: File I/O
 
