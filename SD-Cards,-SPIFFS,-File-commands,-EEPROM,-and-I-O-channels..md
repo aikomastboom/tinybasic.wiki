@@ -28,7 +28,7 @@ On ESP SPIFFS is supported for the internal filesystem. The microcontroller has 
 
 Support for LittleFS on RP2040 is added using the LittleFS POSIX API. All BASIC file commands supported.
 
-# Autoexec on Arduino and ESP
+## Autoexec on Arduino and ESP
 
 Any system with a file storage has autorun now. The file `autoexec.bas` is automatically executed after start of the system. 
 
