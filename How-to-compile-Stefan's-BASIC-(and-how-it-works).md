@@ -2,7 +2,7 @@
 
 Originally the program came in one source file basic.c. There were no headers and all Arduino code was integrated in this one source file. After the code has grown to 8000 lines and the source file was 160 kB and growing, I decided to change this. Version 1.2.1 is the last released version with just one file. 
 
-The 1.3 beta I am currently preparing and that is now in the repo comes as `basic.c` and `basic.h`. These two files can be compiled with gcc. No makefile is supplied.
+The 1.3 beta I am currently preparing and that is now in the repo comes as `basic.c`, `basic.h` and `hardware.h`. These files can be compiled with gcc. No makefile is supplied.
 
 ## Windows 
 
