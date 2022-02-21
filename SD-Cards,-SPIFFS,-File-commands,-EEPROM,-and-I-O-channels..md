@@ -10,7 +10,7 @@ Programs stored in EEPROM can be autorun. After reset the Arduino starts the pro
 
 On Arduinos without mass storage, load and save can be used without a parameter. LOAD and SAVE are always available as commands even is the interpreter is compiled with a minimal configuration,
 
-## EEPROM Filesystem
+## External EEPROM Filesystem
 
 Storing data on the internal EEPROM works for small systems but the size of the EEPROM is limited and the storage cannot be replaced like for SD cards. For smaller microcontrollers with limited EEPROM space like the Nano Every a different solution is needed. SD card file systems use a lot of memory as internal buffers are needed to store the 512 byte block sizes of the SD card.
 
