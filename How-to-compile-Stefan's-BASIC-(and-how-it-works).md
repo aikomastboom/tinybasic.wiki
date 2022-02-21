@@ -92,6 +92,8 @@ For setting the hardware features open `hardware.h`.
 
 `#undef ARDUINOEEPROMI2C`
 
+`#undef ARDUINOEFS`
+
 `#undef ARDUINOSD`
 
 `#undef ESPSPIFFS`
@@ -116,6 +118,7 @@ The BASIC interpreter code has quite a few device drivers and heuristics for typ
 * ARDUINOVGA: ESP32 VGA display with the TTGO VGA card version 1.4
 * ARDUINOEEPROM: EEPROM support including external EEPROMS in real time clocks, can remain activated even if there is no EEPROM
 * ARDUINOEEPROMI2C: activate external EEPROMS via I2C.
+* ARDUINOEFS: activate external EEPROMS via I2C as a filesystem. Independent of ARDUINOEEPROM.
 * ARDUINOSD: SD card filesystem support for Arduino MEGA 265, DUE, ESP8266 and ESP32. Low memory boards like the UNO and NANO are not supported.
 * ESPSPIFFS: SPIFFS filesystem support for the build in filesystem of an ESP8266 or ESP32. Cannot be used together with ARDUINOSD. You can have one or the other.
 * ARDUINORTC: connect a DS3231 clock via I2C. Clock EEPROM access is supported. The EEPROM of the clock added to the internal EEPROM. 
