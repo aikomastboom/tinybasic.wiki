@@ -2,7 +2,7 @@
 
 In the rainy summer weekends of 2021 I decided to write a BASIC interpreter from scratch. Palo Alto and Apple 1 BASIC were the starting points. After that the project has grown quite a bit. It is now a Dartmouth standard or MS type BASIC with IoT capabilities for various micro controllers, display drivers and a few unusual features for BASIC.
 
-The core BASIC language is based on a Tinybasic following essentially the specifications of the Dr. Wang Palo Alto BASIC using the December article published by Roger Rauskolb (https://github.com/slviajero/tinybasic/wiki/Unforgotten:-Palo-Alto-BASIC). No code from any source was used, just the language specification.
+The core BASIC language is based on a Tinybasic following essentially the specifications of the Dr. Wang Palo Alto BASIC using the December article published by Roger Rauskolb [[Palo Alto BASIC]](https://github.com/slviajero/tinybasic/wiki/Unforgotten:-Palo-Alto-BASIC). No code from any source was used, just the language specification.
 
 The second source I used is Steve Wozniak's [preliminary manual on Apple 1 basic](https://github.com/slviajero/tinybasic/wiki/The-original-Apple-1-BASIC-manual). This language seems simple but is really hard to implement in a low memory design once you try to include arrays and strings code. The array and string code added the complexity of left hand side evaluation of expressions as compared to Palo Alto BASIC. The interpreter is compatible to the 1976 Apple Integer BASIC. See (https://github.com/slviajero/tinybasic/wiki/Language-features-of-Tinybasic,-Dr.-Wang's-Palo-Alto-BASIC-and-Apple-1-BASIC-compared) for differences. 
 
