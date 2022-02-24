@@ -204,6 +204,5 @@ Dosbox / 413 / 506 / 167 / 3000 cycles = 286@12 Mhz
 
 * https://dl.espressif.com/dl/package_esp32_index.json for ESP32
 * http://arduino.esp8266.com/stable/package_esp8266com_index.json for ESP8266
-* http://arduino.esp8266.com/stable/package_esp8266com_index.json
 * https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json
 * https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
