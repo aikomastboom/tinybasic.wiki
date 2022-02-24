@@ -11,7 +11,7 @@ It is worth mentioning the legendary book 101 BASIC Computer Games as well. A co
 Introduction articles in this Wiki
 - [Language features explained briefly](https://github.com/slviajero/tinybasic/wiki/All-the-things-you-need-to-know-in-a-nutshell) 
 - [Hardware platforms for BASIC](https://github.com/slviajero/tinybasic/wiki/Hardware-Platforms) 
-- [Interpreter architecture ](https://github.com/slviajero/tinybasic/wiki/Interpreter-architecture-and-how-to-add-own-commands-and-function)
+- [Interpreter architecture ](https://github.com/slviajero/tinybasic/wiki/How-to-compile-Stefan's-BASIC-(and-how-it-works))
 
 The implementation here grew beyond the Apple Integer BASIC language set and now offers floating point, printing, terminal support, Arduino I/O and file I/O as optional language set. Networking and some IoT features are also added. Storing in and running programs from EEPROM is possible on the AVR platforms. Building standalone computers is possible. [See the project page for more info on what one can do with this piece of software.](https://github.com/slviajero/tinybasic/wiki/Projects:-1.-Getting-started-on-Arduino)
 
