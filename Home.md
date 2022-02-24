@@ -8,11 +8,11 @@ The second source I used is Steve Wozniak's [preliminary manual on Apple 1 basic
 
 It is worth mentioning the legendary book 101 BASIC Computer Games as well. A copy of the 1975 edition can be found [[here]](ftp://bitsavers.informatik.uni-stuttgart.de/pdf/dec/_Books/101_BASIC_Computer_Games_Mar75.pdf). It is said that this was one main source of inspiration for Apple Integer BASIC. All the BASIC programs from this book have been typed in. I forked the repo here https://github.com/slviajero/bcg. They don't run because they have been ported to another BASIC dialect but maybe I will rewrite some of them.
 
-More articles in this Wiki
-- https://github.com/slviajero/tinybasic/wiki/All-the-things-you-need-to-know-in-a-nutshell (language features explained briefly)
-- https://github.com/slviajero/tinybasic/wiki/Hardware-Platforms (hardware platform I am testing against and hardware features)
-- https://github.com/slviajero/tinybasic/wiki/Interpreter-architecture-and-how-to-add-own-commands-and-function (the interpreter architecture and how to add own code)
-- https://github.com/slviajero/tinybasic/wiki/Memory-consumption-and-interpreter-variables (a few words on memory)
+Introduction articles in this Wiki
+- [Language features explained briefly](https://github.com/slviajero/tinybasic/wiki/All-the-things-you-need-to-know-in-a-nutshell) 
+- [Hardware platforms for BASIC](https://github.com/slviajero/tinybasic/wiki/Hardware-Platforms) 
+- [Interpreter architecture ](https://github.com/slviajero/tinybasic/wiki/Interpreter-architecture-and-how-to-add-own-commands-and-function)
+-  [Memory and other ideas](https://github.com/slviajero/tinybasic/wiki/Memory-consumption-and-interpreter-variables)
 
 The implementation here grew beyond the Apple Integer BASIC language set and now offers floating point, printing, terminal support, Arduino I/O and file I/O as optional language set. Networking and some IoT features are also added. Storing in and running programs from EEPROM is possible on the AVR platforms. Building standalone computers is possible. [See the project page for more info on what one can do with this piece of software.](https://github.com/slviajero/tinybasic/wiki/Projects:-1.-Getting-started-on-Arduino)
 
