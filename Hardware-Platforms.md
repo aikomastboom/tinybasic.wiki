@@ -195,9 +195,10 @@ Dosbox / 413 / 506 / 167 / 3000 cycles = 286@12 Mhz
 * LCD shield uses LiquidCrystal.h (https://www.arduino.cc/en/Reference/LiquidCrystal).
 * PS2 Keyboards on Arduino (https://github.com/slviajero/PS2Keyboard and https://www.pjrc.com/teensy/td_libs_PS2Keyboard.html)
 * Wire.h and Lyquidcrystal_IC2.h for the connection of serial displays (https://github.com/slviajero/LiquidCrystal_I2C)
-* UTFT for the TFT
-* FabGL for VGA
+* UTFT for the TFT (http://rinkydinkelectronics.com/library.php?id=51)
+* FabGL for VGA (http://www.fabglib.org/)
 * uEEPROMLib and uRTCLIB for the clock (https://github.com/Naguissa/uRTCLib and https://github.com/Naguissa/uEEPROMLib)
+* EepromFS for file systems on I2C EEPROMS (https://github.com/slviajero/EepromFS)
 * RF2401 for radio (https://nrf24.github.io/RF24/)
 
 ## Board extension URLs for the Arduino IDE
