@@ -203,7 +203,6 @@ I integrated RF2401 radio and I am working on Ethernet for this system to make i
 
 * https://github.com/PaulStoffregen/PS2Keyboard
 * https://github.com/Naguissa/uRTCLib
-* https://github.com/Naguissa/uEEPROMLib
 * https://nrf24.github.io/RF24/
 
 
