@@ -34,7 +34,7 @@ Any system with a file storage has autorun now. The file `autoexec.bas` is autom
 
 ## File I/O 
 
-Basic file I/O is implemented now. `OPEN "filename", 0` opens a file for reading while OPEN `"filename", 1` opens for writing. `CLOSE 0` and `CLOSE 1` closes the respective file. To write to a file the modifier `&16` has to be set in a print command. `PRINT &16, "hello world"` writes to a file. `INPUT &16, A$` reads from a file. 
+Basic file I/O is implemented. `OPEN "filename", 0` opens a file for reading, OPEN `"filename", 1` opens for writing and OPEN `"filename", 2` for append. `CLOSE 0`, `CLOSE 1` and CLOSE `2` closes the respective file. To write to a file the modifier `&16` has to be set in a print command. `PRINT &16, "hello world"` writes to a file. `INPUT &16, A$` reads from a file. There can be only one file open for read and one file for write/append at the same time. Opening an new file flushes the file and closes it. 
 
 File I/O status can be checked by reading the special variable @S. If @S is 0 the operation was successful, any other value indicates an exception. @S has to be reset by the program. It stays different from 0 after an exception until @S=0 is set. Typical conditions are EOF which leads to @S=1. 
 
@@ -58,5 +58,5 @@ BASIC has output stream numbers to steer the input and output of characters. Cur
 
 &16: File I/O
 
-The I/O channels are the BASIC version of the stream class. For all channels the function AVAIL() in BASIC corresponds to the available() function in C++.
+The I/O channels are the BASIC version of the stream class. For all channels the function AVAIL() in BASIC corresponds to the available() function in C++. 
 
