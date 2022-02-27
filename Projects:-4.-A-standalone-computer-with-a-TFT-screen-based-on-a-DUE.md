@@ -157,4 +157,3 @@ Examples on how to use the software.
 * https://github.com/PaulStoffregen/PS2Keyboard
 * http://www.rinkydinkelectronics.com/library.php?id=51
 * https://github.com/Naguissa/uRTCLib
-* https://github.com/Naguissa/uEEPROMLib
