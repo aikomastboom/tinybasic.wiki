@@ -197,7 +197,7 @@ Dosbox / 413 / 506 / 167 / 3000 cycles = 286@12 Mhz
 * Wire.h and Lyquidcrystal_IC2.h for the connection of serial displays (https://github.com/slviajero/LiquidCrystal_I2C)
 * UTFT for the TFT (http://rinkydinkelectronics.com/library.php?id=51)
 * FabGL for VGA (http://www.fabglib.org/)
-* uEEPROMLib and uRTCLIB for the clock (https://github.com/Naguissa/uRTCLib and https://github.com/Naguissa/uEEPROMLib)
+* uRTCLIB for the clock (https://github.com/Naguissa/uRTCLib)
 * EepromFS for file systems on I2C EEPROMS (https://github.com/slviajero/EepromFS)
 * RF2401 for radio (https://nrf24.github.io/RF24/)
 
