@@ -48,6 +48,8 @@ Depending on the memory of the board and the features activated up to 64 kB of m
 
 A super cheap, super small but powerful board. Fully supported with BASIC. Projects in preparation.
 
+https://wiki.seeedstudio.com/Seeeduino-XIAO/
+
 **Arduino DUE**, 60 kb BASIC memory, no tone function.
 
 ![Arduino DUE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4226.png?raw=true)
