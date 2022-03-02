@@ -20,13 +20,15 @@ For the LCD shield the standard Arduino Liquidcrystal library is used.  (https:/
 
 The Every has received little love in the community but for running BASIC it is a great system. With its 6 kB of memory and 48 kB of flash, a lot of features can be added to the BASIC interpreter and you still have a computer with 4kB RAM. It is the ideal system for small wearables and applications.
 
+https://docs.arduino.cc/hardware/nano-every
+
 **Mega 2560 (EEPROM):** 6 kB BASIC memory, ideal for a standalone 8bit system. 
 
 ![Arduino Mega256](https://raw.githubusercontent.com/slviajero/tinybasic/main/docs/img/IMG_4210.png)
 
 The MEGA256 is ideal for standalone systems with a small display. It has enough program memory for the PS2 keyboard library (https://github.com/slviajero/PS2Keyboard) and the I2C Liquidcrystal libraries (https://github.com/slviajero/LiquidCrystal_I2C). Look at this project https://github.com/slviajero/tinybasic/wiki/Projects:-3.-Rockwell-AIM-65-lookalike-computer for more.
 
-**MKR 1010 Wifi** (no EEPROM, no Wifi): 28 kB BASIC memory
+**MKR 1010 Wifi** 28 kB BASIC memory, Wifi and MQTT supported
 
 ![Arduino MKR1010](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4216.png?raw=true)
 
@@ -62,7 +64,7 @@ The 32 bit workhorse of the Arduinos. Ideal for TFT based standalone systems. Se
 
 I tried it out but didn't explore all its possibilities. This is a Raspberry Pi Pico branded as Arduino. Board manager has the Arduino Mbed OS extension for this board. Uploading software is a bit tricky. Look here for more https://docs.arduino.cc/hardware/nano-rp2040-connect. 
 
-Supports LittleFS now for an internal filesystem with BASIC.
+Supports LittleFS now for an internal filesystem with BASIC. Wifi and MQTT supported.
 
 **TTGO ESP32 with VGA and PS/2**
 
