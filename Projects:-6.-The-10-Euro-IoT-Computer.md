@@ -59,7 +59,9 @@ I recommend to use pin D8 for this. Reasons for this are explained later.
 
 There is another little incompatibility that needs to be fixed.
 
-The Wemos board uses the pins in the upper left corner next to the reset button for the two I2C signals SDA and SCL. This is what an Arduino UNO also would have. Older models of the Arduino, like the Diecimila, didn't have these pins. They used the A4 and A5 pins diagonally on the other side of the board. This is the standard definition in the Arduino IDE. On an Arduino UNO the A4 and A5 are connected with the SDA and SCL pins on the other side of the board. To Wemos D1 board designers didn't do the. The pins A2-A5 on the bottom right corner of the board are unconnected.  
+The Wemos board uses the pins in the upper left corner next to the reset button for the two I2C signals SDA and SCL. This is what an Arduino UNO also would have. Older models of the Arduino, like the Diecimila, didn't have these pins. They used the A4 and A5 pins diagonally on the other side of the board. This is the standard definition in the Arduino IDE. On an Arduino UNO the A4 and A5 are connected with the SDA and SCL pins on the other side of the board. 
+
+The Wemos D1 board designers didn't do the. The pins A2-A5 on the bottom right corner of the board are unconnected.  
 
 ![Wemos pin flaw](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4415-1.png)
 
