@@ -111,9 +111,27 @@ After uploading the software you should see the BASIC input prompt
 
 `> `
 
-Entering `netstat` here will show you the Wifi and MQTT server status.
+Entering `netstat` here will show you the Wifi and MQTT server status. The system will answer 
+
+`Wifi connected `
+
+`MQTT state -1`
+
+`MQTT out topic `
+
+`MQTT inp topic `
+
+`MQTT name iotbasicxxx`
+
+if Wifi is connected successfully. 
 
 ## What's next?
+
+### Writing BASIC programs 
+
+An overview of the BASIC commands and how to use IoT BASIC can be found on my [my wiki](https://github.com/slviajero/tinybasic/wiki/Language-features-of-Stefan's-BASIC-as-compared-to-Dr.-Wang's-Palo-Alto-BASIC,-Apple-1-BASIC,-and-Dartmouth-BASIC)
+
+
 
 ## More stuff to come 
 
