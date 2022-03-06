@@ -71,6 +71,16 @@ The schematics of the board modifications up to this point would look like this
 
 ![Wemos schematics](https://github.com/slviajero/tinybasic/blob/main/docs/img/shieldmod1_Steckplatine.png)
 
+With these two modifications you can use the shield on the Wemos. There is a real time clock, an SD card and a working I2C bus for all kind of sensors.
+
+** Adding a keyboard socket ** 
+
+There is a lot of space on the prototype area of the boards. A PS2 socket connected to two of the remaining PINs is useful either for standalone operation of the computer or for general peripherals to be connected to it. 
+
+PS2 needs two pins, one of them for the clock signal and the other for data input. The clock pin has to be interrupt ready. The only free interrupt ready pin of the Wemos with the shield is pin 9. Pin 8 cannot be used for interrupts on the ESP8266. This is the reason why pin 8 is used for the slave select and pin 9 is left free in the shield modding.
+
+
+
 
 
 
