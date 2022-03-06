@@ -223,7 +223,7 @@ If a program is saved with the name autoexec.bas, it will be started automatical
 
 The real time clock has to be set once to run. Setting the time is done using the special array @t(). Setting the clock to Sunday, March, 6th 2022, 14:10:00 can be done by entering 
 
-@t(1)=0 : @t(2)=10 : @t(3)=14 : @t(4)=6 : @t(5)=3 : @t(6)=22 : @t(7)=0
+@t(0)=0 : @t(1)=10 : @t(2)=14 : @t(3)=6 : @t(4)=3 : @t(5)=22 : @t(6)=0
 
 after the BASIC command prompt. The elements of the time can either be displayed individually or together using the special string @t$.
 
