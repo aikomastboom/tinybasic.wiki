@@ -131,9 +131,9 @@ if Wifi is connected successfully.
 
 ## What's next?
 
-### Writing BASIC programs to read and write MQTT messages
+### Read and write MQTT messages from BASIC
 
-An overview of the BASIC commands and how to use IoT BASIC can be found on my [my wiki](https://github.com/slviajero/tinybasic/wiki/Language-features-of-Stefan's-BASIC-as-compared-to-Dr.-Wang's-Palo-Alto-BASIC,-Apple-1-BASIC,-and-Dartmouth-BASIC)
+An overview of the BASIC commands and how to use IoT BASIC can be found on my [my wiki](https://github.com/slviajero/tinybasic/wiki/Language-features-of-Stefan's-BASIC-as-compared-to-Dr.-Wang's-Palo-Alto-BASIC,-Apple-1-BASIC,-and-Dartmouth-BASIC). The language is mostly standard BASIC with a few differences like Apple 1 style string handling and IoT helper functions.
 
 This tutorial will focus mainly on the MQTT features of the BASIC interpreter. MQTT is build in as a proof of concept code with unencrypted an unauthenticated communication. The MQTT broker address is compiled into the code:
 
@@ -177,7 +177,7 @@ The network status should now be
 
 `MQTT name iotbasicWOR`
 
-An MQTT state 0 indicates and active connection. The MQTT name is set randomly to make it unique. If you listen to the topic on a client program you can see the message. I recommend EasyMQTT app from https://www.easymqtt.app for this. It is free in a basic version and easy to use.
+An MQTT state 0 indicates and active connection. The MQTT name is set randomly to make it unique. If you listen to the topic on a client program you can see the message. I recommend EasyMQTT app from https://www.easymqtt.app for this. 
 
 A stream can be open for reading with the command 
 
@@ -189,7 +189,35 @@ The flag 0 opens the stream for reading. Sending a message to the topic from an 
 
 `PRINT A$`
 
-BASIC will keep the read stream open and active with keep alive mechanisms indefinitely. If the connection to the MQTT server fails it is automatically reconnected. If no read topic is specified, the MQTT connection is closed after a while but rebuild after the next PRINT to the channel &9.
+BASIC will keep the read stream open and active with keep alive mechanisms indefinitely. If the connection to the MQTT server fails it is automatically reconnected. If no read topic is specified, the MQTT connection is closed after a while but rebuild after the next PRINT to the channel &9. All the background tasks and ESP8266 specific yield() mechanisms are handled by the BASIC interpreter as well.
+
+### Measuring data and sending them via MQTT
+
+A typical device to connect to a board like this could be a soil humidity sensor. Every Arduino hobbyist has one laying around somewhere. Alternatively, an analog light sensor could also be used. 
+
+Connect the sensor to the power and the analog input A0. In BASIC, analog data is read with the AREAD() function. Check the sensor by typing 
+
+`PRINT AREAD(AZERO)` 
+
+The output should be a value between 0 and 1023 according to the conventions of Arduino analog data. 
+
+A small BASIC program to measure the soil humidity periodically and transfer the data to the MQTT broker could look like this: 
+
+`10 OPEN &9,"iotbasic/data",1`
+
+`20 H=AREAD(AZERO)`
+
+`30 PRINT &9,H`
+
+`40 DELAY 1000`
+
+`50 GOTO 20` 
+
+After typing this into the console, save the program with `SAVE "hum.bas"`to the SD card. Then start the program with RUN. You should see MQTT messages coming in in your EasyMQTT app every second. The program can be interrupted by sending the # character via the serial console and you return to the command prompt.
+
+If a program is saved with the name autoexec.bas, it will be started automatically after reboot of the system. This way you can disconnect the microcontroller from the computer, connect it to a power supply or battery and start to run it as a standalone sensor system. Like in interactive mode, sending # from the console will stop the program and give you access to the command prompt.
+
+
 
 
 
