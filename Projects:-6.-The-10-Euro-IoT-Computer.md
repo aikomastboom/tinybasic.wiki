@@ -263,6 +263,20 @@ clears the screen. 12 is the ASCII value for form feed. &2 is the display output
 
 Type in `NEW` to clear the program storage, then enter a small MQTT reader program.
 
+`10 OPEN &16,"iotbasic/commands",0`
+
+`20 IF AVAIL(9)=0:DELAY 1000:GOTO 20`
+
+`30 INPUT &9,A$`
+
+`40 PUT &2,12`
+
+`50 PRINT &2,@T$`
+
+`60 PRINT &2,A$`
+
+`70 GOTO 20`
+
 
 
 
