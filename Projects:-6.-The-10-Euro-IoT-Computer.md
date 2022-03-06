@@ -131,7 +131,31 @@ if Wifi is connected successfully.
 
 An overview of the BASIC commands and how to use IoT BASIC can be found on my [my wiki](https://github.com/slviajero/tinybasic/wiki/Language-features-of-Stefan's-BASIC-as-compared-to-Dr.-Wang's-Palo-Alto-BASIC,-Apple-1-BASIC,-and-Dartmouth-BASIC)
 
+This tutorial will focus mainly on the MQTT features of the BASIC interpreter. MQTT is build in as a proof of concept code with unencrypted communication. The MQTT broker address is compiled into the code:
 
+`const char* mqtt_server = "test.mosquitto.org";`
+
+`const short mqtt_port = 1883;`
+
+This is the mosquitto test server. 
+
+Writing to an MQTT topic is initiated by first opening the MQTT I/O stream with a topic name.
+
+`OPEN &9, "iotbasic/data" ,1`
+
+&9 is the MQTT I/O stream, the string is the topic name and 1 is the flag to open a stream for writing. The netstat command should now show an output like this
+
+`> netstat`
+
+`Wifi connected `
+
+`MQTT state -1`
+
+`MQTT out topic iobasic/data`
+
+`MQTT inp topic `
+
+`MQTT name iotbasicxxx`
 
 ## More stuff to come 
 
