@@ -245,6 +245,26 @@ Modify the program above by typing in a few more lines
 
 Save the program, then run it. You should see data in the MQTT channel. After a while, disconnect the microcontroller from the computer, remove the SD card and look at the file hum.dat on it. It will contain the data line by line with timestamp and measured value. The OPEN statement opens the file channel &16 with the filename "hum.dat" with the flag 2 which means append. The file is closed after every write to make sure it is flushed correctly to the disk. The SD card can be removed and reinserted 
 
+### Adding a display 
+
+For this extension you will need a 20x4 LCD display with an I2C interface. Smaller display also work but the display dimension have to be changed in the BASIC code. 
+
+Power the system down, then connect the display to the 5V and GND power pins and to the SCL and SDA pins of the microcontroller. Restart the system.
+
+`PRINT &2, "hello world"` 
+
+should show the text on the screen. 
+
+`PUT &2, 12`
+
+clears the screen. 12 is the ASCII value for form feed. &2 is the display output stream. The display can scroll and has a subset of the VT52 control characters for cursor control. 
+
+### Receive and display MQTT messages
+
+Type in `NEW` to clear the program storage, then enter a small MQTT reader program.
+
+
+
 
 
 
