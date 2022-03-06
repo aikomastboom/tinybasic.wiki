@@ -217,6 +217,24 @@ After typing this into the console, save the program with `SAVE "hum.bas"`to the
 
 If a program is saved with the name autoexec.bas, it will be started automatically after reboot of the system. This way you can disconnect the microcontroller from the computer, connect it to a power supply or battery and start to run it as a standalone sensor system. Like in interactive mode, sending # from the console will stop the program and give you access to the command prompt.
 
+### Activate the real time clock
+
+The real time clock has to be set once to run. Setting the time is done using the special array @t(). Setting the clock to Sunday, March, 6th 2022, 14:10:00 can be done by entering 
+
+@t(1)=0 : @t(2)=10 : @t(3)=14 : @t(4)=6 : @t(5)=3 : @t(6)=22 : @t(7)=0
+
+after the BASIC command prompt. The elements of the time can either be displayed individually or together using the special string @t$.
+
+`PRINT @T$`
+
+will show
+
+`14:10:02-6/3/22`
+
+
+
+
+
 
 
 
