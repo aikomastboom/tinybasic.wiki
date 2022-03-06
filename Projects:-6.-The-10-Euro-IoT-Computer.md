@@ -127,7 +127,7 @@ if Wifi is connected successfully.
 
 ## What's next?
 
-### Writing BASIC programs 
+### Writing BASIC programs to read and write MQTT messages
 
 An overview of the BASIC commands and how to use IoT BASIC can be found on my [my wiki](https://github.com/slviajero/tinybasic/wiki/Language-features-of-Stefan's-BASIC-as-compared-to-Dr.-Wang's-Palo-Alto-BASIC,-Apple-1-BASIC,-and-Dartmouth-BASIC)
 
@@ -151,11 +151,43 @@ Writing to an MQTT topic is initiated by first opening the MQTT I/O stream with 
 
 `MQTT state -1`
 
-`MQTT out topic iobasic/data`
+`MQTT out topic iotbasic/data`
 
 `MQTT inp topic `
 
 `MQTT name iotbasicxxx`
+
+The output topic is set to the specified value. Sending a message to this topics is done with the PRINT command
+
+`PRINT &9, "hello world"`
+
+The network status should now be 
+
+`Wifi connected `
+
+`MQTT state 0`
+
+`MQTT out topic iotbasic/data`
+
+`MQTT inp topic `
+
+`MQTT name iotbasicWOR`
+
+An MQTT state 0 indicates and active connection. The MQTT name is set randomly to make it unique. If you listen to the topic on a client program you can see the message. I recommend EasyMQTT app from https://www.easymqtt.app for this. It is free in a basic version and easy to use.
+
+A stream can be open for reading with the command 
+
+`OPEN &9, "iotbasic/commands", 0`
+
+The flag 0 opens the stream for reading. Sending a message to the topic from an MQTT client like EasyMQTT will cause the message to be buffered for reading in BASIC with a background task. The BASIC function AVAIL(9) checks if there is data to read. If `PRINT AVAIL(9)` delivers a value greater 0 you can input and display the message with
+
+`INPUT &9, A$`
+
+`PRINT A$`
+
+BASIC will keep the read stream open and active with keep alive mechanisms indefinitely. If the connection to the MQTT server fails it is automatically reconnected. If no read topic is specified, the MQTT connection is closed after a while but rebuild after the next PRINT to the channel &9.
+
+
 
 ## More stuff to come 
 
