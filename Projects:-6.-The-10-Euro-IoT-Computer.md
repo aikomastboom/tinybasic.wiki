@@ -39,7 +39,7 @@ All this can be overcome with a bit of shield modding. This makes the project a 
 
 The prototype shield has two properties that prevent it from working on an Wemos D1. Both can be fixed by modding the board. This could be done with breadboard wires at first but in the end all should be soldered together to build a useful small computer.
 
-** Fixing the SPI pins **
+### Fixing the SPI pins
 
 The shield correctly assumes that the SPI bus of the controllers is on pins 10, 11, 12, and 13. This is standard on Arduino UNO with pin 10 being the slave select pin SS. To avoid SPI slaves from activating during boot, the shield pulls pin 10 on HIGH with a small resistor. This is not uncommon and good practice when using SPI peripherals. So, the shield does everything right.
 
@@ -53,7 +53,7 @@ With this modification the microcontroller will boot correctly. We can connect a
 
 I recommend to use pin D8 for this. Reasons for this are explained later.
 
-** Fixing the I2C I2C ** 
+### Fixing the I2C interface
 
 There is another little incompatibility that needs to be fixed.
 
@@ -73,15 +73,21 @@ The schematics of the board modifications up to this point would look like this
 
 With these two modifications you can use the shield on the Wemos. There is a real time clock, an SD card and a working I2C bus for all kind of sensors.
 
-** Adding a keyboard socket ** 
+### Adding a keyboard socket 
 
 There is a lot of space on the prototype area of the boards. A PS2 socket connected to two of the remaining PINs is useful either for standalone operation of the computer or for general peripherals to be connected to it. 
 
-PS2 needs two pins, one of them for the clock signal and the other for data input. The clock pin has to be interrupt ready. The only free interrupt ready pin of the Wemos with the shield is pin 9. Pin 8 cannot be used for interrupts on the ESP8266. This is the reason why pin 8 is used for the slave select and pin 9 is left free in the shield modding.
+PS2 needs two pins, one of them for the clock signal and the other for data input. The clock pin has to be interrupt ready. The only free interrupt ready pin of the Wemos with the shield is pin 9. Pin 8 cannot be used for interrupts on the ESP8266. This is the reason why pin 8 is used for the slave select and pin 9 is left free in the shield modding. Pin 2 is available for the data connection of the PS2 socket. Connect the pins to the PS2 connector like this:
 
+![Schematics PS2](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4489.png)
 
+The complete shield looks like this.
 
+![Complete modified shield](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4488.png)
 
+It can now be mounted on the Wemos board. I usually put them on a small piece of plywood and add a breadboard if I use the parts in the lab.
+
+![Complete Wemos computer](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4487.png)
 
 
 
