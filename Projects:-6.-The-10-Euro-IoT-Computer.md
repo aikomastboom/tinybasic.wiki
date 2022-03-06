@@ -263,7 +263,7 @@ clears the screen. 12 is the ASCII value for form feed. &2 is the display output
 
 Type in `NEW` to clear the program storage, then enter a small MQTT reader program.
 
-`10 OPEN &16,"iotbasic/commands",0`
+`10 OPEN &9,"iotbasic/commands",0`
 
 `20 IF AVAIL(9)=0:DELAY 1000:GOTO 20`
 
@@ -277,13 +277,33 @@ Type in `NEW` to clear the program storage, then enter a small MQTT reader progr
 
 `70 GOTO 20`
 
+Save the program by typing in `SAVE "display.bas"` and run it with `RUN`.
 
+When the program is running, send MQTT message to the topic iotbasic/commands and see them displayed on the LCD screen with the respective time stamp.
 
+### Connect a keyboard
 
+Keyboards and standalone mode is described in detail in another recipe. Read here for more: https://github.com/slviajero/tinybasic/wiki/Projects:-3.-Rockwell-AIM-65-lookalike-computer
 
+### Evil electronics
 
+Some of you may have noticed the evil part in some of the things we are doing. The ESP8266 is a 3.3V machine. The chip is not specified for 5V operations. Yet we connect a PS2 keyboard and a LCD display to it. Both need 5V and will put that higher voltage on the input pins of the Wemos D1 R1. The shield we are using is also a 5V shield. Actually, our peripherals should fry the chip. 
+
+I have written a few mild words of criticism about the Wemos D1 R1 board design. The designers tried to create a UNO compatible board in a quick and dirty way. The thing they did right is voltage tolerance. There was a lot of discussion if the board is 5V tolerant when it appeared on the market. Officially and by specification it never was. In practice it is. I have tried all kinds of 5V components on its I2C bus and they all work fine. This is why I like the board so much despite its design flaws. It is not a beginner board but it has a lot of potential.
+
+### Why BASIC?
+
+Why on Earth use BASIC, the most outdated of the outdated programming languages to do IoT? Lua and Python are much better for it. C++ is the implementation language of most microcontroller software. And why a BASIC dialect which is based on language concepts from 1977 instead the newer one?
+
+First of all, because it is fun to create a programming language from scratch. 
+
+Secondly, I observed that most of my IoT programs have a very simple logic. They are of the type "Read a sensor and broadcast the value every 10 seconds." What makes them complex is the hardware integration, sensor code, I2C and SPI protocols and MQTT connection stuff. All this complexity is encapsulated in the BASIC interpreter code which currently is approximately 200 kB. this helps to focus on the simple things.
+
+Thirdly, the BASIC interpreter scales from very small Arduino UNO systems up to ESP32 and Raspberry PI. It is the some language with the same features. The small BASIC programs are fully portable between these different systems. I still compile the interpreter in its smallest version for a AVR 168 CPU to make sure that it stays compact. 
 
 ## More stuff to come 
+
+The Wifi and MQTT code is only a proof of concept. Encrypted and authenticated MQTT is needed. LoraWAN is in preparation. For Lora I worked with the Heltech Lora system which have many interesting features. 
 
 ## Libraries used 
 
