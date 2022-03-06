@@ -135,13 +135,13 @@ if Wifi is connected successfully.
 
 An overview of the BASIC commands and how to use IoT BASIC can be found on my [my wiki](https://github.com/slviajero/tinybasic/wiki/Language-features-of-Stefan's-BASIC-as-compared-to-Dr.-Wang's-Palo-Alto-BASIC,-Apple-1-BASIC,-and-Dartmouth-BASIC)
 
-This tutorial will focus mainly on the MQTT features of the BASIC interpreter. MQTT is build in as a proof of concept code with unencrypted communication. The MQTT broker address is compiled into the code:
+This tutorial will focus mainly on the MQTT features of the BASIC interpreter. MQTT is build in as a proof of concept code with unencrypted an unauthenticated communication. The MQTT broker address is compiled into the code:
 
 `const char* mqtt_server = "test.mosquitto.org";`
 
 `const short mqtt_port = 1883;`
 
-This is the mosquitto test server. 
+This is the mosquitto test server. Any other open MQTT broker can be used.
 
 Writing to an MQTT topic is initiated by first opening the MQTT I/O stream with a topic name.
 
