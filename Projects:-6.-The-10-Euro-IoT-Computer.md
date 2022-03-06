@@ -320,5 +320,10 @@ The Wifi and MQTT code is only a proof of concept. Encrypted and authenticated M
 
 * http://arduino.esp8266.com/stable/package_esp8266com_index.json
 
+## Last word
+
+This recipe has been published at instructables.com as https://www.instructables.com/The-10-Euro-IoT-Computer-With-ESP-8266/
+
+
 
 
