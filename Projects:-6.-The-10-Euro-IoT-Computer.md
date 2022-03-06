@@ -7,22 +7,29 @@
 * Wemos D1 R1 ESP8266 boards
 * USB Cable to connect it to your computer
 * a working Arduino IDE on your computer
-* I2C ready 20*4 LCD display
 * a datalogger shield with DS1307 real time clock and SD card reader
 * an SD card
-* optionally a PS2 connector socket and a PS2 keyboard 
+* a PS2 connector socket and a PS2 keyboard 
+
+Optionally a I2C LCD display.
 
 ## The story
 
 ![Wemos plus  datalogger](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4415.png)
 
-The Wemos D1 R1 boards appeared around 2015, are based on a ESP8266 and look like an Arduino UNO. The pinout is identical to the UNO which can be misleading if you just want to cook the same recipes with the Wemos as you would do with Arduinos. Some of the ESP8266 have different functions which makes it difficult to use UNO shields on the Wemos D1. Wemos tried to position them as an Arduino UNO competition but discontinued the Website and the manufacturing of the boards after a while. They are still on the market from third party vendors and incredibly cheap. They offer a lot of processing power and memory. This project is about building a small computer based on one of these boards - mostly as a BASIC programmable IoT hub.
+This project is about building a small IoT computer running with BASIC with low cost components. There is a lot of powerful hardware on the market that can be used for it. Integrating them properly can get a lot of compute power for almost no money. 
 
-The second ingredient to the recipe is a data logger shield. These shield where designed and manufactured for UNOs and contain a very cheap DS1307 real time clock, a SD card holder and a small prototype area. Many Chinese manufactures make them now following the original design.
+The computer presented here serves in my home as an MQTT display station. It is connected to Wifi, reads messages from an MQTT broker, displays and records them. It has an PS2 keyboard interface and can be used as a standalone system. Alternatively the programs on it can be changes via the serial or USB interface.
 
-Typical prices for the two components together would be 12 Euros. 
+I use some really funny, slightly outdated components to build it. The key ingredients to the recipe, the Wemos D1 R1 board and the SD/DS1307 datalogger shield are incompatible without hardware modifications. The fun in this project is to make two things work together that weren't properly designed for it.
 
-Now, if you simply plug the shield to to board and try to get it running, you will be disappointed. It will not even boot with the simplest hello world program. The reason for this is that the designers of the data logging shield interpreted Arduino specs very narrowly and the designers of the Wemos board interpreted them very generously. 
+The Wemos D1 R1 boards appeared around 2015. They are based on a ESP8266 and look like an Arduino UNO. The pinout is identical to the UNO which can be misleading if you just want to cook the same recipes with the Wemos as you would do with Arduinos. Some of the ESP8266 pins have different functions which makes it difficult to use UNO shields on the Wemos D1. Wemos tried to position them as an Arduino UNO competition and pretended them to be compatible with UNO shield. After a while they discontinued the Website and the manufacturing. The boards are still on the market from third party vendors at 6 Euros a piece. They offer a lot of processing power and memory. 
+
+The second ingredient to the recipe is a data logger shield. These shield where designed and manufactured for UNOs and contain a  DS1307 real time clock, a SD card holder and a small prototype area. Many Chinese manufactures make them now following and  original design from around 2010. They come at 4 Euros a piece.
+
+Typical prices for the two components together would be 10 Euros. 
+
+Now, if you simply plug the shield to to board and try to get it running, you will be disappointed. The ESP8266 cpu will not even boot. The reason for this is that the designers of the data logging shield interpreted Arduino specs very narrowly and the designers of the Wemos board interpreted them very generously. 
 
 All this can be overcome with a bit of shield modding. This makes the project a little more advanced. This tutorial is about the inner workings of some of these components and technologies used.
 
@@ -30,15 +37,15 @@ All this can be overcome with a bit of shield modding. This makes the project a 
 
 ### Prepare the prototype shield
 
-The prototype shield has two properties that prevent it from working on an Wemos D1. Both can be fixed by modding the board. This can be done step by step by using breadboard wires but eventually we will solder everything together. 
+The prototype shield has two properties that prevent it from working on an Wemos D1. Both can be fixed by modding the board. This could be done with breadboard wires at first but in the end all should be soldered together to build a useful small computer.
 
 ** Fixing the SPI pins **
 
-The shield correctly assumes that the SPI bus of the controllers is on pins 10, 11, 12, and 13. This is standard on Arduino UNO with pin 10 being the slave select pin SS. To avoid SPI slaves from activating during boot, the shield pulls pin 10 on high with a small resistor. This is not uncommon and good practice when using SPI peripherals. 
+The shield correctly assumes that the SPI bus of the controllers is on pins 10, 11, 12, and 13. This is standard on Arduino UNO with pin 10 being the slave select pin SS. To avoid SPI slaves from activating during boot, the shield pulls pin 10 on HIGH with a small resistor. This is not uncommon and good practice when using SPI peripherals. So, the shield does everything right.
 
-The designers of the Wemos board have attached one digital output of the ESP12 they use to this pin, named it D10 and even labeled it SS on the board. So fine, so good. Unfortunately they have used the GPIO15 pin of the ESP12 for this. Now, ESP8266 board don't boot if this pin is pulled to high during boot. This means that practically no shield using SPI and pulling up SS to high will run on the Wemos D1 board. 
+The designers of the Wemos board have attached one digital output of the ESP12 to this pin. They named it D10 and even labeled it SS on the board. So fine, so good. Unfortunately they have used the GPIO15 pin of the ESP12 for this. Now, ESP8266 board don't boot if this pin is pulled to high during boot. This means that practically no shield using SPI and (correctly) pulling up SS to HIGH will run on the Wemos D1 board. The board designers could have used any other ESP12 GIO for it but that would have made their life just a little more complicated. They probably did't understand SPI bus details and just copied the Arduino schematics. Big fail.
 
-A simple solution of this is simply to bend the D10 pin upward or remove it altogether.
+A simple solution for this is simply to bend the D10 pin upward or remove it altogether.
 
 ![Pin mod](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4417.png)
 
@@ -48,25 +55,25 @@ I recommend to use pin D8 for this. Reasons for this are explained later.
 
 ** Fixing the I2C I2C ** 
 
-The designers of the Wemos hardware and of the shield both mode some decision saving hardware production costs. 
+There is another little incompatibility that needs to be fixed.
 
-The Wemos board uses the pins in the upper left corner next to the reset button for the two I2C signals SDA and SCL. This is what an Arduino UNO also would do. As the ESP12 microcontroller has only one analog pin the pins A2-A5 on the bottom right corner of the board are unconnected. 
-
-However, on an Arduino UNO with would look differently. The analog pins A4 and A5 where the primary I2C pins and only on later models the upper left pins appeared. In the UNO hardware design these pins are always connected. One can use either of the two to connect I2C peripherals. 
-
-Unfortunately the Wemos board designers either didn't know that or didn't care. They leave A4 and A5 open. 
+The Wemos board uses the pins in the upper left corner next to the reset button for the two I2C signals SDA and SCL. This is what an Arduino UNO also would have. Older models of the Arduino, like the Diecimila, didn't have these pins. They used the A4 and A5 pins diagonally on the other side of the board. This is the standard definition in the Arduino IDE. On an Arduino UNO the A4 and A5 are connected with the SDA and SCL pins on the other side of the board. To Wemos D1 board designers didn't do the. The pins A2-A5 on the bottom right corner of the board are unconnected.  
 
 ![Wemos pin flaw](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4415-1.png)
 
-The shield designers assumed that it wouldn't matter and both ports can be used. They only connected to A4 and A5 and don't use the SDA, SCL pins on the upper right corner. This can be fixed on the shield adding two wires to connect the right pins.
+The shield designers assumed that it wouldn't matter and both ports can be used. They only connected to A4 and A5 and don't use the SDA, SCL pins on the upper right corner although they are labeled as SDA and SCL and although there is even a small area for an additional I2C socket in this area. 
+
+This mess can be fixed on the shield adding two wires to connect the right pins.
 
 ![SDA mod](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4418.png)
 
-With this modification the shield works on the Wemos and the real time clock can be accessed. If you take a closer look at the photo you will see that I shortcut pins 9 and 10 on the shield. With this one could use pin D9 as SS for the SPI bus. Don't do this, use pin D8 instead.
-
-The schematics up to this point would look like this 
+The schematics of the board modifications up to this point would look like this 
 
 ![Wemos schematics](https://github.com/slviajero/tinybasic/blob/main/docs/img/shieldmod1_Steckplatine.png)
+
+
+
+
 
 ### Put everything together and upload the software.
 
