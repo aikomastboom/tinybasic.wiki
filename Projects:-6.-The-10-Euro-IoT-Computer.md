@@ -195,6 +195,8 @@ BASIC will keep the read stream open and active with keep alive mechanisms indef
 
 A typical device to connect to a board like this could be a soil humidity sensor. Every Arduino hobbyist has one laying around somewhere. Alternatively, an analog light sensor could also be used. 
 
+![Humidity sensor](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4491.png)
+
 Connect the sensor to the power and the analog input A0. In BASIC, analog data is read with the AREAD() function. Check the sensor by typing 
 
 `PRINT AREAD(AZERO)` 
@@ -249,6 +251,8 @@ Save the program, then run it. You should see data in the MQTT channel. After a 
 
 For this extension you will need a 20x4 LCD display with an I2C interface. Smaller display also work but the display dimension have to be changed in the BASIC code. 
 
+![LCD display](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4492.png)
+
 Power the system down, then connect the display to the 5V and GND power pins and to the SCL and SDA pins of the microcontroller. Restart the system.
 
 `PRINT &2, "hello world"` 
@@ -280,6 +284,8 @@ Type in `NEW` to clear the program storage, then enter a small MQTT reader progr
 Save the program by typing in `SAVE "display.bas"` and run it with `RUN`.
 
 When the program is running, send MQTT message to the topic iotbasic/commands and see them displayed on the LCD screen with the respective time stamp.
+
+![MQTT data display](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4494.png)
 
 ### Connect a keyboard
 
