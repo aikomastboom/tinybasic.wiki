@@ -231,9 +231,19 @@ will show
 
 `14:10:02-6/3/22`
 
+### Saving data to the SD card
 
+Modify the program above by typing in a few more lines
 
+`50 OPEN &16,"hum.dat",2`
 
+`60 PRINT &16,@T$,H`
+
+`70 CLOSE &16,2`
+
+`80 GOTO 20`
+
+Save the program, then run it. You should see data in the MQTT channel. After a while, disconnect the microcontroller from the computer, remove the SD card and look at the file hum.dat on it. It will contain the data line by line with timestamp and measured value. The OPEN statement opens the file channel &16 with the filename "hum.dat" with the flag 2 which means append. The file is closed after every write to make sure it is flushed correctly to the disk. The SD card can be removed and reinserted 
 
 
 
