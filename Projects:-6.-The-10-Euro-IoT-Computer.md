@@ -89,11 +89,29 @@ It can now be mounted on the Wemos board. I usually put them on a small piece of
 
 ![Complete Wemos computer](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4487.png)
 
+### Upload the software. 
 
+I use my IoT BASIC interpreter on this hardware configuration. If you want to do this, download the software from my repo https://github.com/slviajero/tinybasic/tree/main/TinybasicArduino 
 
-### Put everything together and upload the software.
+You will need to edit the file hardware.h and set the definition 
 
-You can now put the shield on the Wemos. I use my IoT BASIC interpreter on the board. 
+#define WEMOSSHIELD 
+
+This will set all necessary hardware parameters for this configuration. If you want to use the PS2 keyboard, please download my patched PS2 library from https://github.com/slviajero/PS2Keyboard. The unmodified Arduino library doesn't work with ESP8266. You will also need uRTCLib with can be downloaded in the Arduino IDE. 
+
+Edit the file wifisettings.h and enter your WLAN settings.
+
+Compile the sketch with the board setting Wemos D1 R1 in the ESP8266 board menu of the Arduino IDE.
+
+After uploading the software you should see the BASIC input prompt
+
+`Stefan's Basic 1.3b Memory 32000 0`
+
+`SDcard ok `
+
+`> `
+
+Entering `netstat` here will show you the Wifi and MQTT server status.
 
 ## What's next?
 
@@ -103,4 +121,10 @@ You can now put the shield on the Wemos. I use my IoT BASIC interpreter on the b
 
 * https://github.com/slviajero/PS2Keyboard
 * https://github.com/Naguissa/uRTCLib
-* https://nrf24.github.io/RF24/
+
+## Board links
+
+* http://arduino.esp8266.com/stable/package_esp8266com_index.json
+
+
+
