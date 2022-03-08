@@ -94,7 +94,7 @@ A small board with Wifi and an Epaper display. Great device for digital signage.
 
 **MacOS X** with gcc and Xcode
 
-**Raspberry PI** / raspbian with gcc - Wiring library in preparation
+**Raspberry PI** / raspbian with gcc - Wiring implemented to support I/O pins. 
 
 ![Raspberry PI](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4220.png?raw=true)
 
