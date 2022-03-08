@@ -8,7 +8,13 @@ If you compile with ARDUINOEEPROM the EEPROM can be used as a file storage. SAVE
 
 Programs stored in EEPROM can be autorun. After reset the Arduino starts the program without showing a command prompt. Autorun of an EEPROM program is done directly from the EEPROM. There is no LOAD to memory needed. An EEPROM autorun program has the entire RAM for variables. An arduino in EEPROM autorun mode still listens to the Serial port. A running program can be interrupted by typing in the break character # as _first character_ after connecting the Arduino to the computer. 
 
-On Arduinos without mass storage, load and save can be used without a parameter. LOAD and SAVE are always available as commands even is the interpreter is compiled with a minimal configuration,
+On Arduinos without mass storage, load and save can be used without a parameter. LOAD and SAVE are always available as commands even is the interpreter is compiled with a minimal configuration.
+
+## EEPROM dummy 
+
+POSIX like OSes like Mac, Linux, and MINGW have an EEPROM dummy. It simulates a 1024 bytes EEPROM like on an Arduino UNO. This is controlled by the parameter EEPROMSIZE in basic.h. EPS8266 and ESP32 also have an EEPROM dummy. Maximum size would be 4096 bytes but it is set to 1024 bytes like the POSIX EEPROM dummy. 
+
+The EEPROM dummy is written to flash or disk after and END, STOP or CALL 0 statement. 
 
 ## External EEPROM Filesystem
 
