@@ -20,6 +20,8 @@ For the LCD shield the standard Arduino Liquidcrystal library is used.  (https:/
 
 The Every has received little love in the community but for running BASIC it is a great system. With its 6 kB of memory and 48 kB of flash, a lot of features can be added to the BASIC interpreter and you still have a computer with 4kB RAM. It is the ideal system for small wearables and applications.
 
+![Nano Every](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4498.png)
+
 https://docs.arduino.cc/hardware/nano-every
 
 **Mega 2560 (EEPROM):** 6 kB BASIC memory, ideal for a standalone 8bit system. 
