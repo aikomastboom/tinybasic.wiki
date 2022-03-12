@@ -183,4 +183,6 @@ A main difference to other BASICs is the implementation of FOR loops. Leaving ou
 
 Some things other BASICs to as commands have been implemented as special variables. @R is the random number seed. Setting it to any values initialises the random number generator. @R=MILLIS(1) sets it to the milliseconds since start of the program. 
 
-There is no exponentiation operator `^` this is replaced by the POW() function, no `DEF FN`, and no `READ/DATA` mechanism so for. `READ/DATA` has to be implemented with a fileio or as constants.
+There is no exponentiation operator `^` this is replaced by the POW() function. Arrays can only be one dimensional. There are no string arrays. This is done on purpose to keep the memory management extremely simple. 
+
+
