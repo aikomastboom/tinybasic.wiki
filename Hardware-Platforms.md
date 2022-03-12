@@ -74,6 +74,7 @@ Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=10
 
 ![VGA ESP32 system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4403.png)
 
+
 ## Not yet supported but in preparation
 
 **STM32F4VE**
@@ -89,6 +90,8 @@ OS information in this repo https://github.com/stm32duino/Arduino_Core_STM32
 ![EPaper](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4233.png)
 
 A small board with Wifi and an Epaper display. Great device for digital signage. 
+
+## Supported Arduino / ESP peripherals 
 
 ## Unix 
 
@@ -139,6 +142,15 @@ A standalone computer with a TFT screen based on an Arduino DUE.
 The FabGL library makes it possible to build real VGA system based on an ESP32 CPU. 
 
 ![VGA ESP32 system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4403.png) 
+
+### The 10 Euro IoT computer 
+
+A system build on the old Wemos D1 UNO lookalike boards integrated with a low cost SD and clock shield.
+
+https://github.com/slviajero/tinybasic/wiki/Projects:-6.-The-10-Euro-IoT-Computer
+
+https://www.instructables.com/The-10-Euro-IoT-Computer-With-ESP-8266/
+
 
 ## Speed and performance
 
