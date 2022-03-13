@@ -6,6 +6,8 @@ A standard PS2 keyboard can be connected using the PS2 library. This is a nice p
 
 PS2 keyboard use is tricky. Some newer keyboards PS2 keyboard do not recognise an Arduino as a PS2 host and try to switch to USB mode. Older PS2-only keyboard usually work well. Please make sure that the clock PIN of the keyboard is connected to an interrupt ready pin of the Arduino. See this page for details: https://www.arduino.cc/reference/de/language/functions/external-interrupts/attachinterrupt/
 
+Also, from version 1.3 on, IoT BASIC needs my fork of the PS2 keyboard library https://github.com/slviajero/PS2Keyboard. The standard PS2 library from the Arduino IDE doesn't work any more. I needed to add ESP8266 support and a keyboard peek function.
+
 ## Using the keyboard with BASIC
 
 The source has to be compiled with the ARDUINOPS2 flag enabled. Please add the right keymap in the function ioinit(). The PS2 keyboard code consumes a hefty 1.9 kB of PROGMEM and 128 bytes of RAM (keymaps and buffers!). Once the program is uploaded it first uses the serial line as an input device. set 4, 1 switched input to the keyboard. set 4, 0 goes back to serial. If the code is compiled with the additional flag STANDALONE, keyboard input is default. This only works with the LCD or TFT option (https://github.com/slviajero/tinybasic/wiki/Using-LCD-displays-with-BASIC).
