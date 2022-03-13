@@ -154,6 +154,6 @@ Examples on how to use the software.
 
 ## Libraries used 
 
-* https://github.com/PaulStoffregen/PS2Keyboard
+* https://github.com/slviajero/PS2Keyboard (my fork of the original https://github.com/PaulStoffregen/PS2Keyboard)
 * http://www.rinkydinkelectronics.com/library.php?id=51
 * https://github.com/Naguissa/uRTCLib
