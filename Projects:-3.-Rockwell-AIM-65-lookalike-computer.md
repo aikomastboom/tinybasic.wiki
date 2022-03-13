@@ -31,7 +31,7 @@ Solder the PS2 keyboard socket on the outer side of the prototype shield. Then c
 
 Please make sure that you get the pinout right. PS2 keyboard can be fried easily with the wrong polarity. Download the PS2 library. 
 
-Paul Stoffregen's PS2 library is supplied through the Arduino IDE for download. The latest version is 2.4. **This library has a bug in handling keymaps with altgr key like German.** I fixed the bug in my fork if the library https://github.com/slviajero/PS2Keyboard. Paul has included the fix also in his source but the code from the Arduino IDE still may be the old one.
+Paul Stoffregen's PS2 library is supplied through the Arduino IDE for download. From version 1.3 you need to download and install my fork https://github.com/slviajero/PS2Keyboard. I included some code needed for BASIC and for ESP8266 that I have not submitted into the standard library.
 
 ### Mount and connect the LCD display
 
@@ -201,7 +201,7 @@ I integrated RF2401 radio and I am working on Ethernet for this system to make i
 
 ## Libraries used 
 
-* https://github.com/PaulStoffregen/PS2Keyboard
+* https://github.com/slviajero/PS2Keyboard (my modified fork of the original https://github.com/PaulStoffregen/PS2Keyboard)
 * https://github.com/Naguissa/uRTCLib
 * https://nrf24.github.io/RF24/
 
