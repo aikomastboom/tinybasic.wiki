@@ -19,8 +19,8 @@ Look at these project pages for standalone systems with keyboard support
 
 ## On keyboard libraries
 
-The basis for this work is Paul Stoffregen's PS2 keyboard library. It doesn't support the ESP8266 platform as the underlying Free RTOS interrupt handling was not implemented in it. I have created a fork from it supporting ESP8266 and a few features I need in BASIC. 
+The basis for this work is Paul Stoffregen's PS2 keyboard library. It doesn't support the ESP8266 platform as the underlying Free RTOS interrupt handling was not implemented in it. I have created a fork from it supporting ESP8266 and a few features I need in BASIC. Version 1.3 needs the patched library.
 
-* Original library: https://github.com/PaulStoffregen/PS2Keyboard
 * My fork of it with ESP8266 support: https://github.com/slviajero/PS2Keyboard
+* Original library: https://github.com/PaulStoffregen/PS2Keyboard
 
