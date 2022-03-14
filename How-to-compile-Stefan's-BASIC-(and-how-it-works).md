@@ -104,6 +104,8 @@ For setting the hardware features open `hardware.h`.
 
 `#undef ARDUINORF24`
 
+`#undef ARDUINOMQTT`
+
 `#undef STANDALONE`
 
 The BASIC interpreter code has quite a few device drivers and heuristics for typical hardware configurations build in. The macros in this section of the code steer these heuristics. In standard hardware configurations they should work without further chances of the code. 
@@ -126,6 +128,12 @@ The BASIC interpreter code has quite a few device drivers and heuristics for typ
 * ARDUINORF24: activate RF2401 wireless support - send and receive messages implemented
 * ARDUINOMQTT: MQTT support and Wifi - under development.
 * STANDALONE: if a keyboard and a display is available STANDALONE makes these devices standard I/O channels
+
+## Libraries needed by language feature
+
+* PS2 Keyboards: https://github.com/slviajero/PS2Keyboard (patched PS2 keyboard library)
+* RTC clock: https://github.com/Naguissa/uRTCLib
+* EEPROM Filesystem: https://github.com/slviajero/EepromFS
 
 ## Internal number types
 
