@@ -76,13 +76,13 @@ Supports LittleFS now for an internal filesystem with BASIC. Wifi and MQTT suppo
 
 ![TTGO](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4231.png?raw=true)
 
-Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=1083 and this is the software https://github.com/slviajero/FabGL. Plain VGA including graphics with PS2 keyboard and SD card running perfectly.  
+Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=1083 and this is the software https://github.com/slviajero/FabGL. Plain 16 color VGA including graphics with PS2 keyboard and SD card running supported. Wifi also supported.   
 
 Needs ESP32 compiler core 1.0.x - the new 2.0.2 has changed a lot and the current fabgl is no longer compiling with it.
 
-60kB of BASIC memory without Wifi, with Wifi and MQTT 32 kB of BASIC memory.
+60kB of BASIC memory without Wifi, with Wifi, MQTT and SD 48 kB of BASIC memory.
 
-With Wifi the system cannot be powered any more from a standard USB port. It will crash periodically through the brownout detection mechanism. Use a sufficiently powerful external power source instead.
+With Wifi the system cannot be stably powered any more from a standard USB port. It will crash periodically through the brownout detection mechanism. Use a sufficiently powerful external power source instead.
 
 ![VGA ESP32 system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4403.png)
 
