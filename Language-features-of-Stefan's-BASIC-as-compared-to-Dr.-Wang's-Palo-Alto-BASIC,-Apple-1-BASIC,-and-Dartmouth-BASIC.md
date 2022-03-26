@@ -34,8 +34,8 @@ EVAL, MALLOC, FIND
 
 ## IoT addons 
 
-OPEN and CLOSE open Wire and RF2401 connections. AVAIL to check the streams (more to come here).
-ITER (not yet implemented), Network functions under construction.
+OPEN and CLOSE open Wire, RF2401, and MQTT connections. AVAIL to check the streams (more to come here).
+ITER (not yet implemented), Network functions under construction, Wifi and Ethernet implemented, simple unencrypted MQTT.
 
 ## File system commands
 
