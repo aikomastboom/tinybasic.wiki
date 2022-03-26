@@ -8,7 +8,7 @@ PRINT, LET, INPUT, GOTO, GOSUB, RETURN, IF, FOR, TO, NEXT, STOP, LIST, NEW, RUN,
 
 ## Apple Integer BASIC add ons:
 
-NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, SCR, LOMEM, HIMEM, TAB, THEN, POKE, dynamic variables A-Z[0-9], strings A-Z, arrays A-Z[0-9]
+NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, SCR, LOMEM, HIMEM, TAB, THEN, POKE, dynamic variables A-Z[0-9], strings A-Z[0-9], arrays A-Z[0-9]
 
 ## Stefan's add ons
 
