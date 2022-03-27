@@ -22,6 +22,8 @@ Change the definitions in `hardware.h` section to
 
 This activates the display driver and the hardware code for the LCD shield. Compile and upload the script.
 
+A simple, single file version for this configuration would be https://github.com/slviajero/tinybasic/tree/main/TinybasicAVRLCD. 
+
 ## Try it out!
 
 ### "Hello World"
