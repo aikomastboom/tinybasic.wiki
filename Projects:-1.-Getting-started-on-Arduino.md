@@ -52,6 +52,8 @@ The hardware definition section in `hardware.h` all should be on `#undef` except
 
 Compile the code with these settings and review the memory consumption. For an UNO this should be a 19 kB executable and there should be 1.4 kB of free RAM reported after compilation. Upload the code. 
 
+Alternatively, there is a single file version for this configuration in https://github.com/slviajero/tinybasic/tree/main/TinybasicUNOPLAIN with all the definitions already set.
+
 ## Try it out! 
 
 Use the serial monitor of the Arduino IDE with the following settings 
