@@ -128,6 +128,7 @@ The BASIC interpreter code has quite a few device drivers and heuristics for typ
 
 ## Libraries needed by language feature
 
+* Picoserial for very small systems: https://github.com/slviajero/PicoSerial
 * PS2 Keyboards: https://github.com/slviajero/PS2Keyboard (patched PS2 keyboard library)
 * RTC clock: https://github.com/Naguissa/uRTCLib
 * EEPROM Filesystem: https://github.com/slviajero/EepromFS
