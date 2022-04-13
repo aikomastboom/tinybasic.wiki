@@ -18,7 +18,7 @@ With the version 1.3 code cleanup even an LCDSHIELD and EEPROM can be again used
 
 For the LCD shield the standard Arduino Liquidcrystal library is used.  (https://www.arduino.cc/en/Reference/LiquidCrystal). See the projects page (https://github.com/slviajero/tinybasic/wiki/Projects:-2.-LCD-shield-based-systems) for more. The Pretzel board libraries for networking are not supported and never will be. There is much better stuff on the market for networking now.
 
-** Larduino with a LTG8F328P Chip
+**Larduino with a LTG8F328P Chip aka WEMOS XI aka other names.
 
 These boards have no real EEPROM. They use a flash EEPROM emulation. Supported now as well, PICOSERIAL does not work on them.
 
