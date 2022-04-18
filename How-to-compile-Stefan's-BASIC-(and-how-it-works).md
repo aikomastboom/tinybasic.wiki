@@ -292,20 +292,27 @@ String variable: STRINGVAR CHAR1 CHAR2
 
 The BASIC interpreter reads token from the program storage and ignores line numbers. They are treated as terminal symbols, indicating the end of a statement but not as part of a program cursor. The only cursor is _here_ which is the address of the next token to be loaded. _here_ is address_t and in general an unsigned integer. This means that the interpreter doesn't know in which line it is. This is very different from the typical tinybasic implementations for Arduino and elsewhere. These interpreters use line number and text position as a cursor. If the interpreter needs to know in which line it is, it has to use findline() to scan through the program storage. As the program storage is not a chained list but a simple heap, findline() is a compute time expensive function. For this reason loops should be implemented with FOR instead of GOTOs. 
 
-## ESP8266 - yielding and network functions on ESP8266, ESP32 and some of the others
+## Timescales, yielding and network functions on ESP8266, ESP32, Arduino MKR and RP2040
 
 On single core ESP based systems the main code has to yield the CPU periodically to allow the system to do necessary background task. An interpreter language like IoT BASIC spends almost all the CPU time in loops. Either it waits for input and output or it processes tokens from the program storage. Not yielding in these loops will crash an ESP8266 fast. 
 
 Yielding and background task handling is encapsulated in the `byield()` function. It is called in the statement loop after every statement and in all input and output loops. The statement loop is runs approximately at timescale between 10 and 100 microseconds depending on the commands and the micro controller. Yielding the CPU in these intervals is more than sufficient. 
 
-Byield also triggers the network helper functions. Currently this is only the MQTT client function. More is to come here. The `byield()` function remembers the last time it has called the helper function in `lastyield`. Calling the network helpers too often will crash the system as the function causes background tasks which need to be completed before it can be called again safely. For this reason the network helper is called every 32 milliseconds followed by a 2 ms delay / yield cycle to give the system time to sort things out in the background. The parameters `YIELDINTERVAL` and `YIELDTIME` control this behaviour.
+Byield also triggers the network helper functions. Currently this is only the MQTT and Ethernet client function. More is to come here. The `byield()` function remembers the last time it has called the helper function in `lastyield`. Calling the network helpers too often will crash the system as the function causes background tasks which need to be completed before it can be called again safely. For this reason the network helper is called every 32 milliseconds followed by a 2 ms delay / yield cycle to give the system time to sort things out in the background. The parameters `YIELDINTERVAL` and `YIELDTIME` control this behaviour.
 
 The BASIC `DELAY` function can also not be handled directly by the Arduino IDE delay() function. As the network helper has to be called periodically, delays are broken down in 1 ms intervals and byield() is triggered every `YIELDINTERVAL` milliseconds. 
-
-Please note the very different timescales here - yielding is done on a 10 _microsecond_ time scale while network processing is done on a 30 _millisecond_ time scale.
 
 A second parameters controls the long term activities. `LONGYIELDINTERVAL` is set to 1000 per default. Everything that needs to be done once per second but not more often is triggered in this part of byield(). Renewing DHCP leases for ethernet systems is one example.
 
 Yielding is particularly critical during I/O operations. Input loops yield after every attempt to read a character. At output the outs() function yields after every line. No yielding is done on a character output level, as the GET and PUT statement will do the yielding anyway. Theoretically, if very long strings (>1kB) are written as one single PRINT statement to a Serial buffer there is still a risk to crash an ESP8266 with the current yield strategy.
+
+In essence, there are 3 relevant timescales in the code
+* 10 microsconds: the timescale of the statement loop and the yielding -> call to byield()
+* 30 milliseconds: the timescale of low level networking (this is compatible with the 100ms beacon interval of Wifi) -> call to yieldfunction()
+* 1 second: slow housekeeping tasks -> call to longyieldfunction()
+
+
+
+
 
 
