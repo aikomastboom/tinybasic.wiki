@@ -307,7 +307,7 @@ A second parameters controls the long term activities. `LONGYIELDINTERVAL` is se
 Yielding is particularly critical during I/O operations. Input loops yield after every attempt to read a character. At output the outs() function yields after every line. No yielding is done on a character output level, as the GET and PUT statement will do the yielding anyway. Theoretically, if very long strings (>1kB) are written as one single PRINT statement to a Serial buffer there is still a risk to crash an ESP8266 with the current yield strategy.
 
 In essence, there are 3 relevant timescales in the code
-* 10 microsconds: the timescale of the statement loop and the yielding -> call to byield()
+* 10 microsconds: the timescale of the statement loop and the ESP8266  yielding -> call to byield()
 * 30 milliseconds: the timescale of low level networking (this is compatible with the 100ms beacon interval of Wifi) -> call to yieldfunction()
 * 1 second: slow housekeeping tasks -> call to longyieldfunction()
 
