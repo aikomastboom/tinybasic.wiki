@@ -59,7 +59,7 @@ LET is standard and can be ommited for assignments.
 
 INPUT is standard. Entering # as first character of input end the program (Arduino and Unix).
 
-IF THEN is standard, THEN allows a line number or a statement as an argument. THEN can also be omitted.
+IF THEN is standard, THEN allows a line number or a statement as an argument. THEN can also be omitted. ELSE is added if HASDARTMOUTH is set at compile time.  
 
 GOTO expects an expression, evaluates it and then jumps to the line number. This is similar to the old small basic variants.
 
@@ -107,7 +107,7 @@ OPEN, CLOSE, DELETE, CATALOG are very basic file I/O functions.
 
 If you compile for float SIN, COS, TAN, ATAN, LOG, EXP and INT are added and do what they are supposed to do.
 
-READ, DATA, RESTORE and ON GOTO/GOSUB is available following the Dartmouth standards. 
+READ, DATA, RESTORE and ON GOTO/GOSUB is available following the Dartmouth standards. If the Dartmouth option is set at compile time there is also ELSE. This was never part of Dartmouth. I put it into this language set because it was easier to do.
 
 More arcane features like a MALLOC, FIND and EVAL command are added now if the interpreter is compiled with the DARKARTS flag.
 
