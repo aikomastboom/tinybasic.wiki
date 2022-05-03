@@ -14,7 +14,7 @@ On Arduinos without mass storage, load and save can be used without a parameter.
 
 POSIX like OSes like Mac, Linux, and MINGW have an EEPROM dummy. It simulates a 1024 bytes EEPROM like on an Arduino UNO. This is controlled by the parameter EEPROMSIZE in basic.h. EPS8266 and ESP32 also have an EEPROM dummy. Maximum size would be 4096 bytes but it is set to 1024 bytes like the POSIX EEPROM dummy. 
 
-The EEPROM dummy is written to flash or disk after and END, STOP or CALL 0 statement. 
+The EEPROM dummy is written to flash or disk after and END, STOP, SLEEP or CALL 0 statement. 
 
 ## External EEPROM Filesystem
 
