@@ -35,7 +35,7 @@ EVAL, MALLOC, FIND
 ## IoT addons 
 
 OPEN and CLOSE open Wire, RF2401, and MQTT connections. AVAIL to check the streams (more to come here).
-ITER (not yet implemented), Network functions under construction, Wifi and Ethernet implemented, simple unencrypted MQTT.
+ITER (not yet implemented), Network functions under construction, Wifi and Ethernet implemented, simple unencrypted MQTT. SLEEP for ESP8266 and ESP32. 
 
 ## File system commands
 
@@ -71,6 +71,7 @@ OPEN, CLOSE, DELETE, CATALOG
 
 ## Features changing Dartmouth language behaviour
 * When READ has read the last DATA item the next READ always returns 0 and @S is set to 1. No error is thrown.
+* Dartmouth also has ELSE which was never part of the Dartmouth standard BASIC.
 
 ## ECMA BASIC standards
 
