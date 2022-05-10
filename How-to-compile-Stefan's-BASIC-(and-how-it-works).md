@@ -311,8 +311,37 @@ In essence, there are 3 relevant timescales in the code
 * 30 milliseconds: the timescale of low level networking (this is compatible with the 100ms beacon interval of Wifi) -> call to yieldfunction()
 * 1 second: slow housekeeping tasks -> call to longyieldfunction()
 
+## How to add your own commands.
 
+### Step 1: Create a token
 
+To add your own command you would first need to create a token. Review the definition section of `basic.h`. Tokens are numbered from -127 for NUMBER on upward up to -24 for SLEEP. This may change in the future as I will add a few more commands later on. To add another command MYCOMMAND after SLEEP, first add a token definition line 
+
+`#define TMYCOMMAND -23`
+
+Token values have to be consecutive. It has to be -23. I used the convention that keyword tokens begin with a T.
+
+### Step 2: Create a keyword string 
+
+You then will have to add the keyword string as
+
+`const char smycommand[]	PROGMEM  = "MYCOMMAND";`
+
+If you add it outside any #ifdef #endif definition, it will always be there. Otherwise you can add it to any of the language sets and it will only be there is the language set is activatd.
+
+### Step 3: Add the keyword string to the string storage
+
+The keyword has to added **at the end** of 
+
+`const char* const keyword[] PROGMEM = {..., smycommand, 0}`
+
+Again, order matters here. The keyword for -23 has to come after the keyword for -24. 
+
+### Step 4: Add the token to the token array
+
+The token then needs to added to the token array, again in the right order.
+
+`const signed char tokens[] PROGMEM = {..., TMYCOMMAND, 0}`
 
 
 
