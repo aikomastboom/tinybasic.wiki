@@ -377,7 +377,7 @@ Unlike commands in statement, functions do not call `nexttoken()` before returni
 
 `void xmycommand(){ x=pop()*2; push(x); }`
 
-Functions used in factor always need to get all their arguments from the stack and then **keep exactly** one argument on the stack as result. 
+Functions used in factor always need to get all their arguments from the stack and then keep **exactly one** argument on the stack as a result. 
 
 A command with two numerical arguments would be connected like this:
 
@@ -400,6 +400,10 @@ switched on the build in debug mode of the statement loop. The token stream is l
 Errors have to reported by calling the error() function. It takes a valid error number as an argument. EUNKNOWN is a good choice for a starter. It throws a syntax error. The global variable `er` contains the error state. It can and has to be checked after calling functions that can generate errors. 
 
 Segmentation fault crashes usually mean that the keyword array is messed up. Keyword and token array have to match exactly. Token values need to be consecutive. 
+
+Stack overrun and underrun errors usually mean that you have pop()ed or pushed() too many or too few arguments on the stack. All functions need to keep the stack clean. This is particularly important when errors are handled.
+
+
 
 
 
