@@ -343,5 +343,63 @@ The token then needs to added to the token array, again in the right order.
 
 `const signed char tokens[] PROGMEM = {..., TMYCOMMAND, 0}`
 
+After these for steps the lexical analyser will recognise the token and convert the string MYCOMMAND to the token -23 whenever it is found in the input stream. This is so complicated because the code is made for Arduino PROGMEM which is a bit weird as Arduinos are Harvard machines. The address space of the flash memory is different from the RAM address space.
+
+The lexer has a little peculiarity. It matches strings and once it has found a match it tokenises. This means that command strings have to be unique from the start. You could not add the commands MYCOMMAND and MYCOMMANDA in the interpreter as the latter would be tokenised to MYCOMMAND A. 
+
+### Step 5a: Create a command worker function and connect it.
+
+For a new command, create a worker function and then add the worker function to the statement loop. Worker functions are defined in basic.c and prototyped in basic.h. Your worker function would look like this: 
+
+`void xmycommand() {`
+    `.... some code ....`
+    `nexttoken();`
+`}`
+
+It would appear in the statement() function like this:
+
+`case TMYCOMMAND:`
+    `xmycommand();`
+    `break;`
+
+Worker functions are always void and get no argument. They take all their information from the interpreter state variables. Look at xset() or xget() to see how this works.
+
+Please keep in mind that worker functions always need to call `nexttoken()` before returning to keep the interpreter going. A fresh token needs to be stored in token for the statement loop not to get trapped in an infinite loop. There is a deeper reason for this.
+
+Step 5b: Create a function worker function and connect it.
+
+If you want to create a function to be evaluated in expression, you need to add it to factor.
+
+This would look like this 
+
+`case TMYCOMMAND: `
+    `parsefunction(xmycommand, 1);`
+    `break;`
+
+Unlike commands in statement, functions do not call `nexttoken()` before returning, as they are part of the recursive decent parser and follow their own rules. Hence you function might look like this example:
+
+`void xmycommand(){`
+  `x=pop()*2`
+  `push(x);`
+`}`
+
+Functions used in factor always need to get all their arguments from the stack and then **keep exactly** one argument on the stack as result. 
+
+A command with two numerical arguments would be connected like this:
+
+`case TMYCOMMAND: `
+    `parsefunction(xmycommand, 2);`
+    `break;`
+
+It would then have to do something like this with the stack
+
+`void xmycommand(){`
+  `x=pop()*2+pop();`
+  `push(x);`
+`}`
+
+Two pop(), one push(). A variable number of arguments is possible but a little bit more complicated to implement. 
+
+
 
 
