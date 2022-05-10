@@ -365,9 +365,9 @@ Please keep in mind that worker functions always need to call `nexttoken()` befo
 
 There is one pitfall. The function `expression()` and functions using it like `parsearguments()` already have `nexttoken()` called at the end. If you use `expression()` in a worker function you should not call `nexttoken()` at the end of the worker function. Again, there is a deeper reason for this.
 
-Step 5b: Create a function worker function and connect it.
+### Step 5b: Create a function worker function and connect it.
 
-If you want to create a function to be evaluated in expression, you need to add it to factor.
+If you want to create a function to be evaluated in expression, you need to add it to factor().
 
 This would look like this 
 
