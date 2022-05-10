@@ -327,7 +327,7 @@ You then will have to add the keyword string as
 
 `const char smycommand[]	PROGMEM  = "MYCOMMAND";`
 
-If you add it outside any #ifdef #endif definition, it will always be there. Otherwise you can add it to any of the language sets and it will only be there is the language set is activatd.
+If you add it outside any `#ifdef ... #endif` definition, it will always be there. Otherwise you can add it to any of the language sets and it will only be there is the language set is activatd.
 
 ### Step 3: Add the keyword string to the string storage
 
