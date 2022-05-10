@@ -335,7 +335,7 @@ The keyword has to added **at the end** of
 
 `const char* const keyword[] PROGMEM = {..., smycommand, 0}`
 
-Again, order matters here. The keyword for -23 has to come after the keyword for -24. 
+Again, order matters here. Mind the `#ifdef ... #endif` language set sections. Either consistently in one or outside of one. The keyword for -23 has to come after the keyword for -24. 
 
 ### Step 4: Add the token to the token array
 
@@ -343,13 +343,15 @@ The token then needs to added to the token array, again in the right order.
 
 `const signed char tokens[] PROGMEM = {..., TMYCOMMAND, 0}`
 
-After these for steps the lexical analyser will recognise the token and convert the string MYCOMMAND to the token -23 whenever it is found in the input stream. This is so complicated because the code is made for Arduino PROGMEM which is a bit weird as Arduinos are Harvard machines. The address space of the flash memory is different from the RAM address space.
+Again, mind the #ifdefs. 
+
+After these four steps the lexical analyser will recognise the token and convert the string MYCOMMAND to the token -23 whenever it is found in the input stream. This is so complicated because the code is made for Arduino PROGMEM. This is a bit weird as Arduinos are Harvard machines. The address space of the flash memory is different from the RAM address space.
 
 The lexer has a little peculiarity. It matches strings and once it has found a match it tokenises. This means that command strings have to be unique from the start. You could not add the commands MYCOMMAND and MYCOMMANDA in the interpreter as the latter would be tokenised to MYCOMMAND A. 
 
 ### Step 5a: Create a command worker function and connect it.
 
-For a new command, create a worker function and then add the worker function to the statement loop. Worker functions are defined in basic.c and prototyped in basic.h. Your worker function would look like this: 
+For a new command, create a worker function and then add the worker function to the statement loop. Worker functions are defined in `basic.c` and prototyped in `basic.h`. Your worker function would look like this: 
 
 `void xmycommand() {`
     `.... some code ....`
@@ -362,9 +364,11 @@ It would appear in the statement() function like this:
     `xmycommand();`
     `break;`
 
-Worker functions are always void and get no argument. They take all their information from the interpreter state variables. Look at xset() or xget() to see how this works.
+Worker functions are always void and get no argument. They take all their information from the interpreter state variables. Look at `xset()` or `xget()` to see how this works.
 
-Please keep in mind that worker functions always need to call `nexttoken()` before returning to keep the interpreter going. A fresh token needs to be stored in token for the statement loop not to get trapped in an infinite loop. There is a deeper reason for this.
+Please keep in mind that worker functions always need to call `nexttoken()` before returning to keep the interpreter going. A fresh token needs to be stored in token for the statement loop not to get trapped in an infinite loop. There is a deeper reason why this is done in the worker functions. It is not clumsiness. 
+
+There is one pitfall. The function `expression()` and functions using it like `parsearguments()` already have `nexttoken()` called at the end. If you use `expression()` in a worker function you should not call `nexttoken()` at the end of the worker function. Again, there is a deeper reason for this.
 
 Step 5b: Create a function worker function and connect it.
 
