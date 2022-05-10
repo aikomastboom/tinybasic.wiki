@@ -8,7 +8,7 @@ PRINT, LET, INPUT, GOTO, GOSUB, RETURN, IF, FOR, TO, NEXT, STOP, LIST, NEW, RUN,
 
 ## Apple Integer BASIC add ons:
 
-NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, SCR, LOMEM, HIMEM, TAB, THEN, POKE, dynamic variables A-Z[0-9], strings A-Z[0-9], arrays A-Z[0-9]
+NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, HIMEM, TAB, THEN, POKE, dynamic variables A-Z[0-9], strings A-Z[0-9], arrays A-Z[0-9]
 
 ## Stefan's add ons
 
@@ -49,7 +49,7 @@ OPEN, CLOSE, DELETE, CATALOG
 ## Main differences to Apple 1 BASIC
 * \# is replaced by <>.
 * The AUTO and DEL editor commands are not implemented (yet).
-* HIMEM and LOMEM exist as constants but cannot be assigned.
+* HIMEM is constants but cannot be assigned, LOMEM is removed.
 * String variables can be two letter like arrays and conventional variable.
 * Apple integer BASIC had an odd feature. Using an array or string variable without subscripts would evaluate to the first element of the object. This has been removed. 
 * Strings autocreate to size 32 if not dimensioned conforming with ECMA standard
