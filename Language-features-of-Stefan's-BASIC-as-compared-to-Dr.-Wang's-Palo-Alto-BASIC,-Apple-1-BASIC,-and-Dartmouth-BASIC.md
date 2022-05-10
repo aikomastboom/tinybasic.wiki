@@ -12,7 +12,7 @@ NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, HIMEM, TAB, THEN, POKE, dynamic variable
 
 ## Stefan's add ons
 
-SQR, FRM, DUMP, SAVE, LOAD, GET, PUT, SET, POW, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, PUSLEIN, @E() EEPROM array, @$ string, INT, special variables @D(), @X, @Y for display access, @C as GET synonym for the default character stream, @S as error status. 
+SQR, MAP, DUMP, SAVE, LOAD, GET, PUT, SET, POW, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, PUSLEIN, @E() EEPROM array, @$ string, INT, special variables @D(), @X, @Y for display access, @C as GET synonym for the default character stream, @S as error status. 
 
 ## Floating point add ons
 
@@ -62,12 +62,13 @@ OPEN, CLOSE, DELETE, CATALOG
 * GOTO LINENUMBER switches on RUN mode.
 
 ## Addons which are neither in Palo Alto nor in Apple 1 BASIC are
-* FRM(-1) is the length of the EEPROM (if the system has one).
+* MAP() is the ARDUINO map functions.
 * PEEK and POKE for negative values access the EEPROM.
 * SQR() calculates an integer square root.
 * Arduino I/O functions implemented. 
 * @$ is a string variable containing the input buffer. 
 * @E() is an array accessing the EEPROM of an Arduino as one single array just like @() does on Palo Alto BASIC.
+* @E is the size of the EEPROM, just like SIZE for regular memory
 
 ## Features changing Dartmouth language behaviour
 * When READ has read the last DATA item the next READ always returns 0 and @S is set to 1. No error is thrown.
@@ -84,8 +85,3 @@ Among the forgotten things around BASIC is the ECMA standard of a minimal BASIC 
 - Error handling is much more tolerant than the ECMA standard recommends.
 
 There is a newer standard[[ECMA116]](https://www.ecma-international.org/wp-content/uploads/ECMA-116-1st-edition-June-1986.zip) which contains quite a few interesting idea as well. 
-
-
-
- 
-
