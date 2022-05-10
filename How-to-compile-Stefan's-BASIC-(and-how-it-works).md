@@ -389,6 +389,17 @@ It would then have to do something like this with the stack
 
 Two pop(), one push(). A variable number of arguments is possible but a little bit more complicated to implement. 
 
+### Debugging the interpreter after adding a command, error handling, segmentation faults, and other nasty things.
+
+Using the command 
+
+`set 0,1 `
+
+switched on the build in debug mode of the statement loop. The token stream is logged after each command. If the interpreter hangs after a command it may be that `nexttoken()` is not called before returning. If commands are swallowed and not executed, `nexttoken()` is called to often. 
+
+Errors have to reported by calling the error() function. It takes a valid error number as an argument. EUNKNOWN is a good choice for a starter. It throws a syntax error. The global variable `er` contains the error state. It can and has to be checked after calling functions that can generate errors. 
+
+Segmentation fault crashes usually mean that the keyword array is messed up. Keyword and token array have to match exactly. Token values need to be consecutive. 
 
 
 
