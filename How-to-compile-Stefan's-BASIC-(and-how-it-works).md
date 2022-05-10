@@ -415,7 +415,7 @@ It would then have to do something like this with the stack
 
   push(x);
 
-`}`
+}`
 
 Two pop(), one push(). A variable number of arguments is possible but a little bit more complicated to implement. 
 
