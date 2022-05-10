@@ -409,11 +409,11 @@ A command with two numerical arguments would be connected like this:
 
 It would then have to do something like this with the stack
 
-`void xmycommand(){`
+`void xmycommand(){
 
-  `x=pop()*2+pop();`
+  x=pop()*2+pop();
 
-  `push(x);`
+  push(x);
 
 `}`
 
