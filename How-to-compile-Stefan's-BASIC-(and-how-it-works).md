@@ -354,14 +354,19 @@ The lexer has a little peculiarity. It matches strings and once it has found a m
 For a new command, create a worker function and then add the worker function to the statement loop. Worker functions are defined in `basic.c` and prototyped in `basic.h`. Your worker function would look like this: 
 
 `void xmycommand() {`
+
     `.... some code ....`
+
     `nexttoken();`
+
 `}`
 
 It would appear in the statement() function like this:
 
 `case TMYCOMMAND:`
+
     `xmycommand();`
+
     `break;`
 
 Worker functions are always void and get no argument. They take all their information from the interpreter state variables. Look at `xset()` or `xget()` to see how this works.
@@ -377,14 +382,19 @@ If you want to create a function to be evaluated in expression, you need to add 
 This would look like this 
 
 `case TMYCOMMAND: `
+
     `parsefunction(xmycommand, 1);`
+
     `break;`
 
 Unlike commands in statement, functions do not call `nexttoken()` before returning, as they are part of the recursive decent parser and follow their own rules. Hence you function might look like this example:
 
 `void xmycommand(){`
-  `x=pop()*2`
+
+  `x=pop()*2;`
+
   `push(x);`
+
 `}`
 
 Functions used in factor always need to get all their arguments from the stack and then **keep exactly** one argument on the stack as result. 
@@ -392,14 +402,19 @@ Functions used in factor always need to get all their arguments from the stack a
 A command with two numerical arguments would be connected like this:
 
 `case TMYCOMMAND: `
+
     `parsefunction(xmycommand, 2);`
+
     `break;`
 
 It would then have to do something like this with the stack
 
 `void xmycommand(){`
+
   `x=pop()*2+pop();`
+
   `push(x);`
+
 `}`
 
 Two pop(), one push(). A variable number of arguments is possible but a little bit more complicated to implement. 
