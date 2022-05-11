@@ -395,15 +395,15 @@ Using the command
 
 `set 0,1 `
 
-switched on the build in debug mode of the statement loop. The token stream is logged after each command. If the interpreter hangs after a command it may be that `nexttoken()` is not called before returning. If commands are swallowed and not executed, `nexttoken()` is called to often. 
+switches on the build in debug mode of the statement loop. The token stream is logged to the console after each command. 
 
-Errors have to reported by calling the error() function. It takes a valid error number as an argument. EUNKNOWN is a good choice for a starter. It throws a syntax error. The global variable `er` contains the error state. It can and has to be checked after calling functions that can generate errors. 
+If the interpreter hangs after a command, it may be that `nexttoken()` is not called before returning. Commands functions always must make sure that a new token is created before returning. If commands are swallowed and not executed, `nexttoken()` is called too often. Functions called in factor should not generate new tokens calling `nexttoken()`. The recursive decent parser code takes care of this.
 
-Segmentation fault crashes usually mean that the keyword array is messed up. Keyword and token array have to match exactly. Token values need to be consecutive. 
+Errors have to reported by calling the `error()` function. It takes a valid error number as an argument. EUNKNOWN is a good choice for a starter. This throws a syntax error. The global variable `er` contains the error state. It can and has to be checked after calling functions that can generate errors. If an error is produced from deeper down, simply return. `statement()` resets the error status after each iteration of the loop and then changes interpreter state to interactive. 
 
-Stack overrun and underrun errors usually mean that you have pop()ed or pushed() too many or too few arguments on the stack. All functions need to keep the stack clean. This is particularly important when errors are handled.
+Segmentation fault crashes usually mean that the keyword array is messed up. Keyword and token array have to match exactly. Token values need to be consecutive. A second source for segmentation faults is memory access and wrong string code. 
 
+Stack overrun and underrun errors usually mean that you have pop()ed or pushed() too many or too few arguments on the stack. All functions need to keep the stack clean. There is no stack reset mechanism except after `error()` when going to interactive. 
 
-
-
+Crashes can also happen when there is not enough heap memory. Commands should use a minimal set of local variables and should not use the C stack for recursion. If you need more memory for the heap. Either change the offset parameters in the freememory mechanism or set MEMSIZE by hand.
 
