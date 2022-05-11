@@ -108,25 +108,39 @@ A small board with Wifi and an Epaper display. Great device for digital signage.
 
 ## Supported Arduino / ESP peripherals 
 
+The hardware abstraction file `hardware-arduino.h` has become as big as the BASIC interpreter itself in the meantime. It contains a number of predefined drivers for hardware components. There is (almost) no Arduino library code any more in the basic interpreter `basic.c`. The hardware code includes displays, keyboards and keypads, sensors, networking, filesystems, and other peripherals. 
+
 ### Displays 
 
-Small LCD displays with and without I2C interface can be connected. The LCD shield is supported including the keypad. 
+Small LCD displays with and without I2C interface can be connected. 
+
+The LCD shield is supported including the keypad. The standard Arduino parallel LCD library is used for this.
 
 ![Shield](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4271.png)
 
-The bigger 20*4 displays are supported with I2C. 
+LCD I2C is also supported for any display size. 
 
 ![LCD](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4494.png)
+
+SSD1306 based OLEDS are very common. The are supported using the u8g2 drivers. Almost all common monochrome displays can be connected with this and accessed through BASIC by changing the constructor lines in the code.
+
+![SSD1306](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4671.png)
 
 Larger TFT displays based on the SSD1963 are supported with full graphics.
 
 ![TFT](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4020.png)
 
-Nokia 5110 and small ILI9488 can be used. They are really low cost and offer graphics. 
+Nokia 5110 and small ILI9488 can be used. They are really low cost and offer graphics.
 
-Standard OLEDS with a SSD 1306 are also supported.
+![ILI9488](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4663.png)
+
+![Nokia5110](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4669.png)
+
+### Real Time Clocks
 
 Arduino Real Time clocks with a DC3231 or DC1307 are supported. If the clocks have an EEPROM they can be integrated as a small file system. 
+
+
 
 
 ## Unix 
