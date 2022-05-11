@@ -108,6 +108,27 @@ A small board with Wifi and an Epaper display. Great device for digital signage.
 
 ## Supported Arduino / ESP peripherals 
 
+### Displays 
+
+Small LCD displays with and without I2C interface can be connected. The LCD shield is supported including the keypad. 
+
+![Shield](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4271.png)
+
+The bigger 20*4 displays are supported with I2C. 
+
+![LCD](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4494.png)
+
+Larger TFT displays based on the SSD1963 are supported with full graphics.
+
+![TFT](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4020.png)
+
+Nokia 5110 and small ILI9488 can be used. They are really low cost and offer graphics. 
+
+Standard OLEDS with a SSD 1306 are also supported.
+
+Arduino Real Time clocks with a DC3231 or DC1307 are supported. If the clocks have an EEPROM they can be integrated as a small file system. 
+
+
 ## Unix 
 
 **MacOS X** with gcc and Xcode
