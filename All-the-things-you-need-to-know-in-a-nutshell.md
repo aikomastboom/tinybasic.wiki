@@ -1,13 +1,13 @@
 # Building a BASIC Interpreter 
 
 ## The idea
-My attempt to create a BASIC interpreter from scratch using frugal programming techniques and minimal memory. The project was inspired by Steve Wozniak's statement that the Apple 1 basic interpreter was the biggest challenge in his professional life. Bill Gates also had started his career and created his fortune by writing a BASIC interpreter for the Altair microcomputer. 
+My attempt to create a BASIC interpreter from scratch using and minimal memory and hardware resources. The project was inspired by Steve Wozniak's statement that the Apple 1 basic interpreter was the biggest challenge in his professional life. Bill Gates also had started his career and created his fortune by writing a BASIC interpreter for the Altair microcomputer. 
 
-The program is written in C. The C stack is not used for arithemtic or runtime pruposes to keep it minimal. The interpreter uses a set of global variables, an own stack and a static memory array to emulate the low memory environment of the early microcomputers. 
+The program is written in C. The C stack is not used for arithmetic or runtime purposes to keep it minimal. The interpreter uses a set of global variables, an own stack and a static memory array to emulate the low memory environment of the early microcomputers. 
 
 Arithmetic is 16 bit by default but can be changed to any other value (32 bit and 64 bit integer and 32 bit float has been tested). The full set of logical expresssions with NOT, AND, OR is implemented C style. Conditions are part of the arithemtic and not separate like in many BASIC dialects. This makes the call stack of the recursive descent deeper but simplifies other code. To reduce the memory footprint an own multi purpose stack is added. 
 
-Memory access is strictly 8bit. For memory, stack and variable access, array logic is used and not C pointers. This allows all pointers to be integers which can be stored on the arithmetic stack if needed. An exception is string handling. 
+Memory access is 8bit. For memory, stack and variable access, array logic is used and not C pointers. This allows all pointers to be integers which can be stored on the arithmetic stack if needed. An exception is string handling. 
 
 The interpreted can be compiled with standard gcc on almost any architecture or in the Arduino IDE.
 
@@ -21,19 +21,19 @@ See also:
 
 ## Language features in a nutshell
 
-The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC offered as an add on to the Apple 1. Floating point and Dartmouth BASIC language features can be switched on.
+The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC offered as an add on to the Apple 1. Floating point and Dartmouth BASIC language features can be switched on. At the beginning of `basic.c` there is a section so switch on features and language sets.
 
 16bit, 32 bit and 64 bit arithmetic possible with the respective number ranges. 32 bit and 64 bit float is also possible. The internal typedef number_t and the compiler flag HASFLOAT controls this.
 
-26 integer variable A-Z stored in a static array. In addition a heap of dynamic variables is added like in Apple Integer BASIC. Variable names can be A-Z[0-9] for variables, strings and arrays. Arrays need to be created with DIM. Array indices start with 1. They can be as big as the memory permits.
+26 integer variable A-Z stored in a static array. In addition to this a heap of dynamic variables is added like in Apple Integer BASIC. Variable names can be A-Z[0-9] for variables, strings and arrays. Arrays need to be created with DIM. Array indices start with 1. They can be as big as the memory permits.
 
 An array @() gives access to the entire fre memory. (See Dr. Wang BASIC in my Wiki). On an Arduino @E() has a similar purpose. It gives access to the EEPROM. These arrays do not have to be created with DIM.
 
-Strings and general arrays have to be dimensioned with the DIM statement and are placed on a heap. If a string is used without dimenioning it with DIM before it is created with a default length of SBUFSIZE which is 32. 
+Strings and general arrays have to be dimensioned with the DIM statement and are placed on a heap. If a string is used without dimenioning it with DIM before it is created with a default length of STRSIZEDEF which is 32. Arrays are created with a default size of ARRAYSIZEDEF which is 10. Auto dimensioning of arrays was taken from ECMA BASIC.
 
 @$ is a predefined string. It is stored in the same memory location as the input buffer and overwritten on user input.
 
-Assess to the static vars A-Z, the string @$, and the array @() is approximately 30% faster than to the objects stored on the heap.
+Access to the static vars A-Z, the string @$, and the array @() is approximately 30% faster than to the objects stored on the heap.
 
 Expressions include basic arithmetic, conditions and logical operators AND, OR, NOT.
 
@@ -46,8 +46,6 @@ SQR is an approximate square root. It is exact for perfect squares with integer 
 POW is exponentiation and requires two arguments. It replaces `^`. If floats are used it is just the standard C pow. For integers it is implemented standalone.
 
 RND is a 16 bit constant seed random number generator which always delivers the same sequence.
-
-FRE takes a dummy argument and has the value of the rest of the core basic memory. Negative values of the argument mean EEPROM (see PEEK and POKE).
 
 PEEK access to memory works in a standard way. On an Arduino, negative values of the argument access the EEPROM.
 
@@ -63,11 +61,11 @@ IF THEN is standard, THEN allows a line number or a statement as an argument. TH
 
 GOTO expects an expression, evaluates it and then jumps to the line number. This is similar to the old small basic variants.
 
-FOR TO STEP NEXT is implemented with a maximum nesting size of 4. STEP 0 is legal and generates an infinite loop. Leaving away TO and STEP is allowed. Array elements cannot be used as control variables in FOR to reduce complexity. 
+FOR TO STEP NEXT is implemented with a maximum nesting size of 4 on small controllers and 8 on bigger ones. STEP 0 is legal and generates an infinite loop. Leaving away TO and STEP is allowed and also creates an infinite loop. FOR I : NEXT can be used as a while type loop. Array elements cannot be used as control variables in FOR. 
 
 BREAK is "apocryphal" and not generally found in BASIC. It can be used to abort a FOR loop, clearing the FOR stack.
 
-GOSUB, RETURN work in a standard way but GOSUB accepts expressions like GOTO (it is the same function). GOSUB stack depth is 4 by default.
+GOSUB, RETURN work in a standard way but GOSUB accepts expressions like GOTO (it is the same function). GOSUB stack depth is 4 by default on small controllers.
 
 Program control statements include RUN, CLR, NEW, LIST, DUMP, SAVE, LOAD. 
 
@@ -87,7 +85,7 @@ CONT restarts the program where it ended, using only the here variable - (buggy,
 
 REM is a comment but behaves different than in other BASICs. The tokenizer tries to interpret the REM string which may change its format. I recommend to use string constants in REM.
 
-SAVE "!" on an Arduino writes a program to the EEPROM, LOAD "!" reloads it. An EEPROM autorun feature is added as well.  See the page on [SD Card DOS](https://github.com/slviajero/tinybasic/wiki/SD-Cards,-SPIFFS,-File-commands,-EEPROM,-and-I-O-channels.) for more details. On a platform with a filesystem like Arduino with an SD as well as Mac, Windows, Linux LOAD "filename" and SAVE "filename" just load and save programs. Programs are stored as ASCII file. Without a parameter the default file name is "file.bas". On ESP8266 SPIFFS is used as filesystem in the internal flash allowing true single board standalone computers.
+SAVE "!" on an Arduino writes a program to the EEPROM, LOAD "!" reloads it. An EEPROM autorun feature is added as well.  See the page on [SD Card DOS](https://github.com/slviajero/tinybasic/wiki/SD-Cards,-SPIFFS,-File-commands,-EEPROM,-and-I-O-channels.) for more details. On a platform with a filesystem like Arduino with an SD as well as Mac, Windows, Linux LOAD "filename" and SAVE "filename" just load and save programs. Programs are stored as ASCII file. Without a parameter the default file name is "file.bas". On ESP8266 SPIFFS is used as filesystem in the internal flash allowing true single board standalone computers. If the computer has a filesystem "autoexec.bas" is auto executed at start. 
  
 DWRITE, DREAD, AWRITE, AREAD, PINM, DELAY and MILLIS are the Arduino I/O functions.
 
@@ -111,11 +109,13 @@ READ, DATA, RESTORE and ON GOTO/GOSUB is available following the Dartmouth stand
 
 More arcane features like a MALLOC, FIND and EVAL command are added now if the interpreter is compiled with the DARKARTS flag.
 
+There are some network and IoT commands in preparation. NETSTAT shows the network status on an ESP8266, ESP32 and Arduino Ethernet or MKR systems. 
+
 ## Interpreter architecture
 
-The interpreter is build with the goal of minimal RAM footprint. Static global variables are used for most interpreter functions. The C stack is avoided. A set of global variables controls the interpreter. 
+The interpreter is build with the goal of minimal RAM footprint. Static global variables are used for most interpreter functions. The C stack is avoided. A set of global variables controls the interpreter. The most important ones are:
 
-mem: the basic memory array of 8 bit characters.
+mem: the basic memory array of 8 bit characters. Either static or dynamically allocated.
 
 stack: the arithemtic stack and the integer stack pointer sp.
 
