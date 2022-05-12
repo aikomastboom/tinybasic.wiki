@@ -389,7 +389,7 @@ A command with two numerical arguments would be connected like this:
 
 `case TMYCOMMAND: parsefunction(xmycommand, 2); break;`
 
-It would then have to do something like this with the stack for a function that calculates <second argument>*2+<first argument>.
+It would then have to do something like this with the stack for a function that calculates f(x,y)=2*y+x.
 
 `void xmycommand(){ x=pop()*2+pop(); push(x); }`
 
