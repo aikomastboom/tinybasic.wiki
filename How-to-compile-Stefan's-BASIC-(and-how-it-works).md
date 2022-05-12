@@ -236,7 +236,7 @@ If you have a LCDSHIELD you could even try to set the LCDSHIELD code keeping DIS
 
 If you use BASIC on an UNO you could activate the HASAPPLE1. You get strings and arrays, two character variables and dynamic memory allocation for it. 1000 bytes of BASIC memory are safely possible on an UNO. 
 
-Defining HASSTEFANSEXT adds the SQR, FRE and USR functions for the price of 1 k program memory. HASTONE and HASPULSE switch on more Arduino IO functions. HASFILEIO is a minimal DOS like command set. All these features activated add up to 20 kb flash on an UNO.
+Defining HASSTEFANSEXT adds the several features like POW, SQR. HASTONE and HASPULSE switch on more Arduino IO functions. HASFILEIO is a minimal DOS like command set. All these features activated add up to 20 kb flash on an UNO.
 
 The really memory hungry extensions are ARDUINOTFT with 18 k of flash memory for the UTFT library and ARDUINOSD with 11 kb of flash. These extensions are best used on the larger boards like the Arduino Mega 2560 which I used as a standalone computer.
 
@@ -313,13 +313,15 @@ In essence, there are 3 relevant timescales in the code
 
 ## How to add your own commands.
 
-### Step 1: Create a token
+Let's assume you would like to add a new command or function MYCOMMAND to the interpreter.
 
-To add your own command you would first need to create a token. Review the definition section of `basic.h`. Tokens are numbered from -127 for NUMBER on upward up to -24 for SLEEP. This may change in the future as I will add a few more commands later on. To add another command MYCOMMAND after SLEEP, first add a token definition line 
+### Step 1: Create the tokens
+
+To add your own command you would first need to create a token. Review the definition section of `basic.h`. Tokens are numbered from -127 for NUMBER on upward up to -24 for SLEEP. This may change in the future as I will add a few more commands later on. To add another command MYCOMMAND after SLEEP, first add a token definition line.
 
 `#define TMYCOMMAND -23`
 
-Token values have to be consecutive. It has to be -23. I used the convention that keyword tokens begin with a T.
+Token values have to be consecutive. It has to be -23 in our example. I used the convention that keyword tokens begin with a T.
 
 ### Step 2: Create a keyword string 
 
@@ -351,7 +353,9 @@ The lexer has a little peculiarity. It matches strings and once it has found a m
 
 ### Step 5a: Create a command worker function and connect it.
 
-For a new command, create a worker function and then add the worker function to the statement loop. Worker functions are defined in `basic.c` and prototyped in `basic.h`. Your worker function would look like this: 
+For a new command, create a worker function and then add the worker function to the statement loop. Worker functions are defined in `basic.c` and prototyped in `basic.h`. 
+
+Your worker function would look like this: 
 
 `void xmycommand() { .... some code ....; nexttoken(); }`
 
@@ -373,7 +377,9 @@ This would look like this
 
 `case TMYCOMMAND: parsefunction(xmycommand, 1); break;`
 
-Unlike commands in statement, functions do not call `nexttoken()` before returning, as they are part of the recursive decent parser and follow their own rules. Hence you function might look like this example:
+Unlike commands in statement, functions do not call `nexttoken()` before returning, as they are part of the recursive decent parser and follow their own rules. 
+
+A function that would return two times the argument would look like:
 
 `void xmycommand(){ x=pop()*2; push(x); }`
 
@@ -383,7 +389,7 @@ A command with two numerical arguments would be connected like this:
 
 `case TMYCOMMAND: parsefunction(xmycommand, 2); break;`
 
-It would then have to do something like this with the stack
+It would then have to do something like this with the stack for a function that calculates <second argument>*2+<first argument>.
 
 `void xmycommand(){ x=pop()*2+pop(); push(x); }`
 
