@@ -111,41 +111,11 @@ More arcane features like a MALLOC, FIND and EVAL command are added now if the i
 
 There are some network and IoT commands in preparation. NETSTAT shows the network status on an ESP8266, ESP32 and Arduino Ethernet or MKR systems. 
 
-## Interpreter architecture
-
-The interpreter is build with the goal of minimal RAM footprint. Static global variables are used for most interpreter functions. The C stack is avoided. A set of global variables controls the interpreter. The most important ones are:
-
-mem: the basic memory array of 8 bit characters. Either static or dynamically allocated.
-
-stack: the arithemtic stack and the integer stack pointer sp.
-
-ibuffer: a generic string input buffer and its pointer bi.
-
-x, y: accumulators.
-
-xc, yc: 8 bit accumulators.
-
-z: a union type as a combined number and 8 bit accumulator. Mostly used for data type conversion.
-
-here, top, himem: program memory pointers implemented as integers.
-
-ir: a general character pointer for the internal string operations.
-
-FOR and GOSUB have own shallow stacks controlled by constants.
-
-Addresses and numbers are 16 bit on an Arduino by default but both can be changed by redefining the number_t and address_t declaration. It is assumed that number_t is always at least as big as address_t. On 64 bit platforms like Mac, Windows and Linux the number type is a 32 bit signed integer and the address type is a 16 unsigned integer by default.
-
-The interpreter is written in 3 layers
-
-Layer 0: variable handling, errors, stack, mathematics and input/output. Layer 0 functions do not change the interpreter state. Also the Arduino I/O functions are layer 0.
-
-Layer 1: lexical analysis, storing and retrieving programs, expression evaluation. Layer 1 changes global variables and the intepreter state. 
-
-Layer 2: Statements, control commands and the statement loop.
-
-## Strings
+## Strings and Arrays
 
 Strings are implemented Apple Integer BASIC style. See the manual in this Wiki for more details. In expressions strings can be mixed with numbers (sometimes). This is unusual. `a$=a` assigns the character value of `a` to the first element of the string. `a=a$(1)` also works. Strings can be used as character arrays. The implicit character type is signed which is not surprising as the basic type in C is `signed character`. 
+
+Strings and arrays auto dimension when not initialized with the DIM command. This is a feature of ECMA Basic. 
 
 ## Arduino I/O: DWRITE, DREAD, AWRITE, AREAD, PINM, DELAY, and MILLIS
 
@@ -175,14 +145,24 @@ The program was originally written with a 16 bit arithmetic 8 bit machine in min
 
 `number_t` can be set to a float but this should only be done through the HASFLOAT definition. Although the code is mostly number type independent, input and output functions differ for floats and numbers as basic types.
 
+## Supported systems 
+
+All major microcontroller platforms are supported and a wide variety of peripherals can be used with BASIC. Standalone systems buildable with BASIC range from an Arduino UNO with a LCD display to a ESP32 with SD card and VGA output. Filesystems in flash, CD card or EEPROMs is supported. Standard OLED, LCD and TFT displays can be connected. Three different network libraries are integrated.
+
 ## Weaknesses, know bugs and differences to other BASICs.
 
-Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. There are many small inconsistencies. Picoserial doesn't work on a Mega. The program storage is not a chained list as in many BASIC interpreters but just a list of tokens. In long programs finding a line can take a lot of time. In practice this doesn't matter. Programs on Arduinos are small and the larger systems are so fast that one can afford this overhead. 
+Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. There are many small inconsistencies. Picoserial doesn't work on a Mega. 
+
+Program storage is not a chained list as in many BASIC interpreters but just a list of tokens. In long programs finding a line can take a lot of time. In practice this doesn't matter. Programs on Arduinos are small and the larger systems are so fast that one can afford this overhead. 
 
 A main difference to other BASICs is the implementation of FOR loops. Leaving out the beginning, end and step value is allowed and causes defaults 1 for the beginning, the maximum positive value for the end and 1 for the step to be used. Typical code could look like this: `FOR I : PRINT I : IF I>10 THEN BREAK : NEXT`.
 
 Some things other BASICs to as commands have been implemented as special variables. @R is the random number seed. Setting it to any values initialises the random number generator. @R=MILLIS(1) sets it to the milliseconds since start of the program. 
 
 There is no exponentiation operator `^` this is replaced by the POW() function. Arrays can only be one dimensional. There are no string arrays. This is done on purpose to keep the memory management extremely simple. 
+
+## Real time properties
+
+No garbage collector or any other time consuming background tasks are implemented in BASIC. This makes it very stable. Timing is near real time capable on AVR as well as on ESP. 
 
 
