@@ -138,10 +138,23 @@ Nokia 5110 and small ILI9488 can be used. They are really low cost and offer gra
 
 ### Real Time Clocks
 
-Arduino Real Time clocks with a DC3231 or DC1307 are supported. If the clocks have an EEPROM they can be integrated as a small file system. 
+Arduino I2C Real Time clocks with a DC3231 or DC1307 are supported. If the clocks have an EEPROM they can be integrated as a small file system using the EFS library.
 
+### Input devices
 
+PS2 keyboards and the keypad of the LCD shield are supported.
 
+### Networking and Radio
+
+ESP Wifi, WifiNINA and Arduino Ethernet are supported as network protocols with MQTT messages. No other protocol than MQTT is currently implemented.
+
+RF2401 Radio modules are implemented, they can be used are slaves and masters.
+
+### Sensors
+
+A generic WIRE access library exists for all kind of I2C devices. Only master mode is implemented. Slave mode wire, interrupts etc. are postponed for release 1.4 of BASIC.
+
+A small number of sensors are integrated, this is active work.
 
 ## Unix 
 
