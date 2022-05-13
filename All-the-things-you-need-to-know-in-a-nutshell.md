@@ -5,7 +5,7 @@ My attempt to create a BASIC interpreter from scratch using and minimal memory a
 
 The program is written in C. The C stack is not used for arithmetic or runtime purposes to keep it minimal. The interpreter uses a set of global variables, an own stack and a static memory array to emulate the low memory environment of the early microcomputers. 
 
-Arithmetic is 16 bit by default but can be changed to any other value (32 bit and 64 bit integer and 32 bit float has been tested). The full set of logical expresssions with NOT, AND, OR is implemented C style. Conditions are part of the arithemtic and not separate like in many BASIC dialects. This makes the call stack of the recursive descent deeper but simplifies other code. To reduce the memory footprint an own multi purpose stack is added. 
+Arithmetic is 16 bit integer by default on AVR, 32 bit on ESP and RP2040. It can be changed to any other value. Float is fully supported on all platforms with 32 bit accuracy. The full set of logical expresssions with NOT, AND, OR is implemented C style. Conditions are part of the arithemtic and not separate like in many BASIC dialects. This makes the call stack of the recursive descent deeper but simplifies other code. To reduce the memory footprint, an own multi purpose stack is added. 
 
 Memory access is 8bit. For memory, stack and variable access, array logic is used and not C pointers. This allows all pointers to be integers which can be stored on the arithmetic stack if needed. An exception is string handling. 
 
@@ -21,15 +21,15 @@ See also:
 
 ## Language features in a nutshell
 
-The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC offered as an add on to the Apple 1. Floating point and Dartmouth BASIC language features can be switched on. At the beginning of `basic.c` there is a section so switch on features and language sets.
+The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC. Floating point and Dartmouth BASIC language features can be switched on. At the beginning of `basic.c` there is a section so switch on features and language sets. 
 
 16bit, 32 bit and 64 bit arithmetic possible with the respective number ranges. 32 bit and 64 bit float is also possible. The internal typedef number_t and the compiler flag HASFLOAT controls this.
 
-26 integer variable A-Z stored in a static array. In addition to this a heap of dynamic variables is added like in Apple Integer BASIC. Variable names can be A-Z[0-9] for variables, strings and arrays. Arrays need to be created with DIM. Array indices start with 1. They can be as big as the memory permits.
+26 integer variable A-Z stored in a static array. In addition to this a heap of dynamic variables is added like in Apple 1 BASIC. Variable names can be A-Z[0-9] for variables, strings and arrays. Array indices start with 1. Arrays can be as big as the memory permits.
 
-An array @() gives access to the entire fre memory. (See Dr. Wang BASIC in my Wiki). On an Arduino @E() has a similar purpose. It gives access to the EEPROM. These arrays do not have to be created with DIM.
+An array @() gives access to the entire fre memory. (See Dr. Wang BASIC in my Wiki). On an Arduino @E() has a similar purpose. It gives access to the EEPROM.
 
-Strings and general arrays have to be dimensioned with the DIM statement and are placed on a heap. If a string is used without dimenioning it with DIM before it is created with a default length of STRSIZEDEF which is 32. Arrays are created with a default size of ARRAYSIZEDEF which is 10. Auto dimensioning of arrays was taken from ECMA BASIC.
+Strings and general arrays are placed on a heap. If a string is used without dimenioning it with DIM before it is created with a default length of STRSIZEDEF which is 32. Arrays are created with a default size of ARRAYSIZEDEF which is 10. Auto dimensioning of arrays was taken from ECMA BASIC. DIM can be used to create any size of string or arrays as long as there is enough memory.
 
 @$ is a predefined string. It is stored in the same memory location as the input buffer and overwritten on user input.
 
@@ -39,13 +39,13 @@ Expressions include basic arithmetic, conditions and logical operators AND, OR, 
 
 Conditions work C style as part of the expression evaluation with 0 as FALSE and all other values as TRUE.
 
-Functions ABS, SGN, SQR, POW, RND, FRE, PEEK are implemented. 
+Functions ABS, SGN, SQR, POW, RND, FRE, PEEK are implemented in the standard language set. If you compile for float SIN, COS, TAN, ATAN, LOG, EXP and INT are added.
 
-SQR is an approximate square root. It is exact for perfect squares with integer number types. For floats the standard C library is used.
+In the integer BASIC version SQR is an approximate square root. It is exact for perfect squares with integer number types. For floats the standard C library is used.
 
 POW is exponentiation and requires two arguments. It replaces `^`. If floats are used it is just the standard C pow. For integers it is implemented standalone.
 
-RND is a 16 bit constant seed random number generator which always delivers the same sequence.
+RND is a 16 bit constant seed random number generator which always delivers the same sequence. The special variable @R is the random number seed. It can be assigned to change the random number sequence.
 
 PEEK access to memory works in a standard way. On an Arduino, negative values of the argument access the EEPROM.
 
@@ -57,19 +57,19 @@ LET is standard and can be ommited for assignments.
 
 INPUT is standard. Entering # as first character of input end the program (Arduino and Unix).
 
-IF THEN is standard, THEN allows a line number or a statement as an argument. THEN can also be omitted. ELSE is added if HASDARTMOUTH is set at compile time.  
+IF THEN is standard, THEN allows a line number or a statement as an argument. THEN can also be omitted. ELSE is added if HASSTEFANSEXT is set at compile time.
 
 GOTO expects an expression, evaluates it and then jumps to the line number. This is similar to the old small basic variants.
 
 FOR TO STEP NEXT is implemented with a maximum nesting size of 4 on small controllers and 8 on bigger ones. STEP 0 is legal and generates an infinite loop. Leaving away TO and STEP is allowed and also creates an infinite loop. FOR I : NEXT can be used as a while type loop. Array elements cannot be used as control variables in FOR. 
 
-BREAK is "apocryphal" and not generally found in BASIC. It can be used to abort a FOR loop, clearing the FOR stack.
+BREAK can be used to abort a FOR loop, clearing the FOR stack. This again resembles the C break command. BREAK was not included in the old time BASIC interpreters.
 
 GOSUB, RETURN work in a standard way but GOSUB accepts expressions like GOTO (it is the same function). GOSUB stack depth is 4 by default on small controllers.
 
 Program control statements include RUN, CLR, NEW, LIST, DUMP, SAVE, LOAD. 
 
-RUN starts the program. It has maximum one argument. Running programs on an Arduino can be interrupted using #. This is not implemented on Unix. 
+RUN starts the program. It can have the line number as an argument. Running programs on an Arduino can be interrupted using #. This is not implemented on Unix. 
 
 CLR sets all variable to zero.
 
@@ -77,11 +77,11 @@ NEW sets all variables to zero and deletes the entire program.
 
 LIST allows maximum 2 arguments separated by commas (beginning line, end line).
 
-DUMP prints the memory as a decimal dump. It allows a maximum  two arguments to specify the memory range.
+DUMP prints the memory as a decimal dump. It allows a maximum two arguments to specify the memory range.
 
-END ends a program and preserves the interpreter state completely. It is more like STOP in standard basic. SCR is a synonym of END.
+END ends a program and preserves the interpreter state completely. It is more like STOP in standard basic. SCR is a synonym of END. END also flushed the EEPROM dummy.
 
-CONT restarts the program where it ended, using only the here variable - (buggy, has to be rewritten).
+CONT restarts the program where it ended, using only the here variable.
 
 REM is a comment but behaves different than in other BASICs. The tokenizer tries to interpret the REM string which may change its format. I recommend to use string constants in REM.
 
@@ -89,7 +89,7 @@ SAVE "!" on an Arduino writes a program to the EEPROM, LOAD "!" reloads it. An E
  
 DWRITE, DREAD, AWRITE, AREAD, PINM, DELAY and MILLIS are the Arduino I/O functions.
 
-Optionally PULSEIN and TONE are supported.
+Optionally PULSEIN and PLAY are supported - PLAY is the Arduino tone() function.
 
 POKE is added to access the basic memory. Like for peek, negative values access the EEPROM.
 
@@ -102,8 +102,6 @@ SET is a general command changing internal interpreter settings: implemented so 
 USR is a function calling low level functions from BASIC. 
 
 OPEN, CLOSE, DELETE, CATALOG are very basic file I/O functions.
-
-If you compile for float SIN, COS, TAN, ATAN, LOG, EXP and INT are added and do what they are supposed to do.
 
 READ, DATA, RESTORE and ON GOTO/GOSUB is available following the Dartmouth standards. If the Dartmouth option is set at compile time there is also ELSE. This was never part of Dartmouth. I put it into this language set because it was easier to do.
 
