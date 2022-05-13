@@ -355,9 +355,9 @@ The lexer has a little peculiarity. It matches strings and once it has found a m
 
 For a new command, create a worker function and then add the worker function to the statement loop. Worker functions are defined in `basic.c` and prototyped in `basic.h`. 
 
-Your worker function would look like this: 
+Your worker function that takes no argument and simply prints "Hello World" would look like this: 
 
-`void xmycommand() { .... some code ....; nexttoken(); }`
+`void xmycommand() { outs("Hello World\n"); nexttoken(); }`
 
 It would appear in the statement() function like this:
 
@@ -365,9 +365,31 @@ It would appear in the statement() function like this:
 
 Worker functions are always void and get no argument. They take all their information from the interpreter state variables. Look at `xset()` or `xget()` to see how this works.
 
-Please keep in mind that worker functions always need to call `nexttoken()` before returning to keep the interpreter going. A fresh token needs to be stored in token for the statement loop not to get trapped in an infinite loop. There is a deeper reason why this is done in the worker functions. It is not clumsiness. 
+Worker functions always need to call `nexttoken()` before returning to keep the interpreter going. A fresh token needs to be stored in token for the statement loop not to get trapped in an infinite loop. 
 
-There is one pitfall. The function `expression()` and functions using it like `parsearguments()` already have `nexttoken()` called at the end. If you use `expression()` in a worker function you should not call `nexttoken()` at the end of the worker function. Again, there is a deeper reason for this.
+There is one pitfall. The function `expression()` and functions using it like `parsearguments()` already have `nexttoken()` called at the end. If you use `expression()` in a worker function you should not call `nexttoken()` at the end of the worker function. 
+
+A command that takes would print the value of a variable would look like this:
+
+> void xmycommand() {
+
+> nexttoken();
+
+> if (token != VARIABLE) {
+
+> error(EUNKNOWN); 
+
+> return;
+
+> }
+
+> outnumber(x);
+
+> nexttoken();
+
+> }
+
+The first nexttoken() loads the next token after the command from the token stream. If it is not a variable, a SYNTAX ERROR is reported. If it is a variable, the value of the accumulator x contains the value which can be printed using the level 2 output function outnumber(). 
 
 ### Step 5b: Create a function worker function and connect it.
 
