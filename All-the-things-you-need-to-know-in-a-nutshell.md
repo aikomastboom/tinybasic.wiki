@@ -139,6 +139,12 @@ Syntax of the Arduino functions:
 
 The pin value is never checked for validity on the BASIC level. For all analog functions the numeric pin values need to be known. The constant AZERO is the lowest analog input pin. In general it isthe next pin after the last digital pin. On an UNO it is 14 and on a Mega it is 54. See https://www.arduino.cc/reference/de/language/functions/analog-io/analogwrite/ for more information. Other analog pins can be addressed by adding to AZERO.
 
+## Advanced Arduino features and IoT
+
+RF2401 drivers for remote controls, Wire access and MQTT is integrated in the BASIC interpreter. All these devices can be addressed as data streams similar to file access using the OPEN, CLOSE, PRINT, INPUT, OUT and GET commands.
+
+The concept of output streams was taken from Enterprise BASIC, one of the more advanced BASIC dialects of the 80s.
+
 ## Arithmetic and types
 
 The program was originally written with a 16 bit arithmetic 8 bit machine in mind. This can be changed by defining the types `number_t`, `address_t`, and changing the constant `strindexsize`. `number_t` is the arithmetic type, including the stack and variables. `address_t` controls the addressing of memory. 32 and 64 bit arithmetics have been tested on all platforms. `number_t` always as to be at least as big as `address_t`. `strindexsize` is the length of strings. Setting it to 1 creates 1 byte string code allowing a maximum string length of 255. Setting it to two changes the maximum string length to 65535. 
