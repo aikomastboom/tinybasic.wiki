@@ -371,33 +371,33 @@ There is one pitfall. The function `expression()` and functions using it like `p
 
 A command that takes would print the value of a variable would look like this:
 
->void xmycommand() {
+`void xmycommand() {`
 
->   nexttoken();
+   `nexttoken();`
 
->   if (token != VARIABLE) {
+   `if (token != VARIABLE) {`
 
->     error(EUNKNOWN); 
+     `error(EUNKNOWN); `
 
->     return;
+     `return;`
 
->   }
+   `}`
 
->   outnumber(x);
+   `outnumber(x);`
 
->   nexttoken();
+   `nexttoken();`
 
->   if (!termsymbol()) {
+   `if (!termsymbol()) {`
 
->     error(EUNKNOWN);
+     `error(EUNKNOWN);`
 
->     return;
+     `return;`
 
->  }
+ `}`
 
->  nexttoken();
+ nexttoken();
 
-> }
+}
 
 The first nexttoken() loads the next token after the command from the token stream. If it is not a variable, a SYNTAX ERROR is reported. If it is a variable, the value of the accumulator x contains the value which can be printed using the level 2 output function outnumber(). After that the next token is loaded and it is checked whether it is a terminal symbol ending a line or statement. If not an error is thrown. The last nexttoken() loads a new token and then returns to the statement loop for execution.
 
