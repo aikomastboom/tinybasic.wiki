@@ -101,7 +101,7 @@ SET is a general command changing internal interpreter settings: implemented so 
 
 USR is a function calling low level functions from BASIC. 
 
-OPEN, CLOSE, DELETE, CATALOG are very basic file I/O functions.
+OPEN, CLOSE, DELETE, CATALOG are very basic file I/O functions if a filesystem driver is loaded. FDISK formats the internal ESPIFFS, LittleFS or EEPROMFS filesystems of some architectures. 
 
 READ, DATA, RESTORE and ON GOTO/GOSUB is available following the Dartmouth standards. If the Dartmouth option is set at compile time there is also ELSE. This was never part of Dartmouth. I put it into this language set because it was easier to do.
 
