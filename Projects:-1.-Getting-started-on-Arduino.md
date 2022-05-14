@@ -10,7 +10,7 @@
 
 ### Download and compile the BASIC interpreter
 
-Download the code in `TinybasicArduino` and import it into your Arduino IDE. Open the code and review the settings section a the very beginning of `TinybasicArduino.ino` and `hardware.h`.
+Download the code in `TinybasicArduino` and import it into your Arduino IDE. Open the code and review the settings section a the very beginning of `TinybasicArduino.ino` and `hardware-arduino.h`.
 
 For standard 8bit AVR systems like the ones mentioned above the initial sections needs to look like this
 
@@ -50,9 +50,7 @@ The hardware definition section in `hardware.h` all should be on `#undef` except
 
 `#define ARDUINOEEPROM`
 
-Compile the code with these settings and review the memory consumption. For an UNO this should be a 19 kB executable and there should be 1.4 kB of free RAM reported after compilation. Upload the code. 
-
-Alternatively, there is a single file version for this configuration in https://github.com/slviajero/tinybasic/tree/main/TinybasicUNOPLAIN with all the definitions already set.
+Compile the code with these settings and review the memory consumption. For an UNO this should be a 20 kB executable and there should be 1.4 kB of free RAM reported after compilation. Upload the code. 
 
 ## Try it out! 
 
