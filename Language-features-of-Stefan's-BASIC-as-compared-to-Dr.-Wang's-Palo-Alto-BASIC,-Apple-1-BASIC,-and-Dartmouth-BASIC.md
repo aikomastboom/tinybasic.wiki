@@ -12,7 +12,7 @@ NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, HIMEM, TAB, THEN, POKE, dynamic variable
 
 ## Stefan's add ons
 
-SQR, MAP, DUMP, SAVE, LOAD, GET, PUT, SET, POW, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, PUSLEIN, @E() EEPROM array, @$ string, INT, special variables @D(), @X, @Y for display access, @C as GET synonym for the default character stream, @S as error status. 
+ELSE, SQR, MAP, DUMP, SAVE, LOAD, GET, PUT, SET, POW, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, PUSLEIN, @E() EEPROM array, @$ string, INT, special variables @D(), @X, @Y for display access, @C as GET synonym for the default character stream, @S as error status.
 
 ## Floating point add ons
 
@@ -39,7 +39,7 @@ ITER (not yet implemented), Network functions under construction, Wifi and Ether
 
 ## File system commands
 
-OPEN, CLOSE, DELETE, CATALOG
+OPEN, CLOSE, DELETE, CATALOG, FDISK
 
 ## Main differences to Palo Alto BASIC  
 * \# is replaced by <>. 
