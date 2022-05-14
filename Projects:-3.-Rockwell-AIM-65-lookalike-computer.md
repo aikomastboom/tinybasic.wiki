@@ -77,7 +77,7 @@ Load the BASIC interpreter `TinybasicArduino.ino` into the ARDUINO IDE and set t
 
 Only HASGRAPH is undefined, all other features are included. The MEGA has more than enough flash for the full BASIC language set.
 
-The `hardware.h` settings should be 
+The `hardware-arduino.h` settings should be 
 
 `#undef USESPICOSERIAL `
 
@@ -194,10 +194,6 @@ A little clock program using the array would look like this
 `50 DELAY 1000`
 
 `60 GOTO 10`
-
-## More stuff to come 
-
-I integrated RF2401 radio and I am working on Ethernet for this system to make it a small base station for IoT. 
 
 ## Libraries used 
 
