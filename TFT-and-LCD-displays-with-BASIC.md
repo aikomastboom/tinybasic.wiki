@@ -43,6 +43,11 @@ The small and really cheap ILI9488 are now also supported with full graphics.
 
 ![ILI9488](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4663.png)
 
+## VGA output
+
+VGA output is currently supported with the FabGL library with ESP32 hardware. Read here for more: [VGA BASIC Computer](https://github.com/slviajero/tinybasic/wiki/Projects:-5.-A-VGA-computer-based-on-ESP32-and-FabGL) 
+
+
 ## The generic display driver code
 
 All display modules use a generic display driver code. It handles scrolling and buffering. It needs some functions and variables defined for the specific hardware. As an example the code for a TFT is used. There is a hardware depended part of the code between `#ifdef ARDUINOTFT` and 
@@ -111,7 +116,9 @@ The two special variables are @X, @Y. They address the cursor position. Like @D(
 
 Some part of the UTFT library are implemented as BASIC commands and tested for the SSD1963. Supported commands are
 
-`COLOR R, G, B`
+`COLOR R, G, B` 
+
+`COLOR V`
 
 `PLOT X, Y`
 
@@ -125,9 +132,5 @@ Some part of the UTFT library are implemented as BASIC commands and tested for t
 
 `FCIRCLE X0, Y0, R`
 
-The commands hand through the parameters directly to the respective UTFT functions. FRECT and FCIRCLE are filled shapes while RECT and CIRCLE are empty shapes. The UTFT library addresses RGB 24 bit color values with the display I use (SD1963). Color values R, G, B are between 0-255. X and Y values are in the range of 0 to 799 and 0 to 479.
-
-VGA displays are in preparation. They will use a COLOR setting based on VGA colors. 
-
-
+The commands hand through the parameters directly to the respective low level graphics functions. FRECT and FCIRCLE are filled shapes while RECT and CIRCLE are empty shapes. The UTFT library addresses RGB 24 bit color values with the display I use (SD1963). Color values R, G, B are between 0-255. Color with one arguments tries to set VGA colors. X and Y values are in the range of 0 to 799 and 0 to 479.
   
