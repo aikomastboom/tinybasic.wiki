@@ -102,6 +102,7 @@ Compiling the BASIC interpreter with the option `#define STANDALONE` makes the d
 If the interpreter is compiled with `#DISPLAYCANSCROLL` a display buffer is generated. This display buffer can be accessed through the special array @D(). This array starts at 1 in the top left corner of the display and addressed the character buffer line by line. Typical code could be 
 
 `IF @D(1)=65 then print "character is A"`
+
 `@D(1)="B"`
 
 The two special variables are @X, @Y. They address the cursor position. Like @D() these variable are read/write and can be used to get or set the position of the cursor on the screen. 
