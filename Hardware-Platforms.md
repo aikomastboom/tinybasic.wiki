@@ -146,7 +146,7 @@ PS2 keyboards and the keypad of the LCD shield are supported.
 
 ### Networking and Radio
 
-ESP Wifi, WifiNINA and Arduino Ethernet are supported as network protocols with MQTT messages. No other protocol than MQTT is currently implemented.
+ESP Wifi, WifiNINA and Arduino Ethernet are supported as network protocols with MQTT messages. 
 
 RF2401 Radio modules are implemented, they can be used are slaves and masters.
 
