@@ -9,11 +9,39 @@ Libraries used here are the standard Arduino LiquidCrystal.h for directly attach
 
 ![Display prototype](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_3846.png?raw=true)
 
+## OLEDS and NOKIA 5110 like displays
+
+These displays are also connected via I2C and fully supported including graphics. 
+
+![Nokia 5110](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4669.png)
+
+Unlike the other display they have a dspupdate() method implemented. Redraw of the display character by character can be slow as the low level driver keeps the entire OLED content in memory to be written to the OLED with the relatively slow I2C protocol. 
+
+A simple update function can be activated by setting the display either to line or block mode. Use the command 
+
+`SET 9, 1 `
+
+to switch to line mode or 
+
+`SET 9, 2`
+
+to switch to block mode.
+
+Once this is done characters will show on the display only if ASCII 10 = LF (line mode) or ASCII 3 = ETX (block mode) is sent. Graphics output is also stopped until the update character is sent.
+
+`SET 9, 0`
+
+switches the display back to character mode.
+
 ## Connecting a TFT module 
 
 TFT code is included and tested for a 7 inch SSD1963 display with a TFT shield on an Arduino Mega and DUE. The UTFT library is used for this.
 
 ![TFT Display](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4020.png?raw=true)
+
+The small and really cheap ILI9488 are now also supported with full graphics.
+
+![ILI9488](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4663.png)
 
 ## The generic display driver code
 
@@ -30,7 +58,9 @@ All display modules use a generic display driver code. It handles scrolling and 
 
 `void dspclear() { ... }`
 
-dsp_rows and dsp_columns set the size of the display. The display driver generates a buffer of rows*columns bytes to track all activities. dspbegin() is a low level start function to initialise the display. dspprintchar(...) prints one character cat the cursor position col and row. dspclear() hardware clears the display. All the function in the display driver are based on these 3 functions only. Scrolling is implemented as a full redraw of the display from the buffer. No hardware scrolling support is added. This is slow on a TFT. Please note the function dspsetscrollmode(,) in dspbegin(). This function tell the scroll code how scrolling should be done. Please look into the code for more info.
+`void dspupdate() { ... }`
+
+dsp_rows and dsp_columns set the size of the display. The display driver generates a buffer of rows*columns bytes to track all activities. dspbegin() is a low level start function to initialise the display. dspprintchar(...) prints one character cat the cursor position col and row. dspclear() hardware clears the display. All the function in the display driver are based on these 3 functions only. Scrolling is implemented as a full redraw of the display from the buffer. No hardware scrolling support is added. This is slow on a TFT. Please note the function dspsetscrollmode(,) in dspbegin(). This function tell the scroll code how scrolling should be done. Please look into the code for more info. dspupdate() needs to be defined as well. For display with a low level update function like OLEDs it can be used to initiate redraw.
 
 The definition DISPLAYCANSCROLL activates the compilation of the full display driver. If this is undefined, a minimal driver is compiled for low memory systems.
 
