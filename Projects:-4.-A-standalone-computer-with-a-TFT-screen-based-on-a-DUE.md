@@ -104,7 +104,7 @@ Load the BASIC interpreter in the Arduino IDE and set all language features.
 
 `#define HASIOT`
 
-In `hardware.h` set 
+In `hardware-arduino.h` set 
 
 `#undef USESPICOSERIAL `
 
