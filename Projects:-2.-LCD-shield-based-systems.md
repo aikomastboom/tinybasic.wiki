@@ -14,7 +14,7 @@ Load the interpreter like in [Project 1](https://github.com/slviajero/tinybasic/
 
 `#define HASVT52`
 
-Change the definitions in `hardware.h` section to
+Change the definitions in `hardware-arduino.h` section to
 
 `#define LCDSHIELD`
 
