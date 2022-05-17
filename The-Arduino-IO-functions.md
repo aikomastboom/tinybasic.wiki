@@ -14,7 +14,7 @@ DELAY M: delay the program for M milliseconds.
 
 MILLIS(DIV): return the milliseconds from program start on divided by DIV
 
-ATONE PIN, FREQUENCY, DURATION: play a tone on a pin (not available on DUE and ESP32)
+PLAY PIN, FREQUENCY, DURATION: play a tone on a pin (not available on DUE and ESP32)
 
 PUSLEIN(PIN, SIGNAL, TIMEOUT): reads a pulse from PIN and returns the duration.  
 
