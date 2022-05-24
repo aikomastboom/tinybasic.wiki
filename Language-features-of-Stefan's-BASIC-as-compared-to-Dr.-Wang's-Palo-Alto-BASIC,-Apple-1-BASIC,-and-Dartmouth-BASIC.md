@@ -12,7 +12,7 @@ NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, HIMEM, TAB, THEN, POKE, dynamic variable
 
 ## Stefan's add ons
 
-ELSE, SQR, MAP, DUMP, SAVE, LOAD, GET, PUT, SET, POW, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, PUSLEIN, @E() EEPROM array, @$ string, INT, special variables @D(), @X, @Y for display access, @C as GET synonym for the default character stream, @S as error status.
+ELSE, SQR, MAP, DUMP, SAVE, LOAD, GET, PUT, SET, POW, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, PUSLEIN, PLAY, @E() EEPROM array, @$ string, INT, special variables @D(), @X, @Y for display access, @C as GET synonym for the default character stream, @S as error status. CONT to continue loops, BREAK to end them.
 
 ## Floating point add ons
 
@@ -69,6 +69,7 @@ OPEN, CLOSE, DELETE, CATALOG, FDISK
 * @$ is a string variable containing the input buffer. 
 * @E() is an array accessing the EEPROM of an Arduino as one single array just like @() does on Palo Alto BASIC.
 * @E is the size of the EEPROM, just like SIZE for regular memory
+* BREAK to end loops, CONT to continue them.
 
 ## Features changing Dartmouth language behaviour
 * When READ has read the last DATA item the next READ always returns 0 and @S is set to 1. No error is thrown.
