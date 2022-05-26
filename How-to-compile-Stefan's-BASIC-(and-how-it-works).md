@@ -296,7 +296,7 @@ The BASIC interpreter reads token from the program storage and ignores line numb
 
 On single core ESP based systems the main code has to yield the CPU periodically to allow the system to do necessary background task. An interpreter language like IoT BASIC spends almost all the CPU time in loops. Either it waits for input and output or it processes tokens from the program storage. Not yielding in these loops will crash an ESP8266 fast. 
 
-Yielding and background task handling is encapsulated in the `byield()` function. It is called in the statement loop after every statement and in all input and output loops. The statement loop is runs approximately at timescale between 10 and 100 microseconds depending on the commands and the micro controller. Yielding the CPU in these intervals is more than sufficient. 
+Yielding and background task handling is encapsulated in the `byield()` function. It is called in the statement loop after every statement and in all input and output loops. The statement loop is runs at a timescale of 40 microseconds depending on the commands and the platform. This is the fastest timescale the interpreter can process. Yielding the CPU in these intervals is more than sufficient. 
 
 Byield also triggers the network helper functions. Currently this is only the MQTT and Ethernet client function. More is to come here. The `byield()` function remembers the last time it has called the helper function in `lastyield`. Calling the network helpers too often will crash the system as the function causes background tasks which need to be completed before it can be called again safely. For this reason the network helper is called every 32 milliseconds followed by a 2 ms delay / yield cycle to give the system time to sort things out in the background. The parameters `YIELDINTERVAL` and `YIELDTIME` control this behaviour.
 
@@ -307,9 +307,11 @@ A second parameters controls the long term activities. `LONGYIELDINTERVAL` is se
 Yielding is particularly critical during I/O operations. Input loops yield after every attempt to read a character. At output the outs() function yields after every line. No yielding is done on a character output level, as the GET and PUT statement will do the yielding anyway. Theoretically, if very long strings (>1kB) are written as one single PRINT statement to a Serial buffer there is still a risk to crash an ESP8266 with the current yield strategy.
 
 In essence, there are 3 relevant timescales in the code
-* 10 microsconds: the timescale of the statement loop and the ESP8266  yielding -> call to byield()
+* 40 microsconds: the timescale of the statement loop and the ESP8266 yielding -> call to byield()
 * 30 milliseconds: the timescale of low level networking (this is compatible with the 100ms beacon interval of Wifi) -> call to yieldfunction()
 * 1 second: slow housekeeping tasks -> call to longyieldfunction()
+
+The 40 microsecond timescale is fairly the same on many architectures. The interpreter can process approximately 25000 BASIC commands per second. The bottleneck is not the CPU speed but the memory bandwidth. For this reason a 80 MHz ESP8266 is not much faster executing the statement loop than a 16 MHz AVR. The ESP beats the AVR by far as soon as 32 bit arithmetic is involved. 
 
 ## How to add your own commands.
 
