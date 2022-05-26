@@ -247,7 +247,7 @@ My Mac runs the program with Stefan's BASIC in 2 ms. This cannot be explained wi
 
 ### The timetester and other benchmarks
 
-Please have a look at the example section of the repo. In [https://github.com/slviajero/tinybasic/tree/main/examples/11stefans](chapter 11) there is a number of classical BASIC benchmark and the respective results. 
+Please have a look at the example section of the repo. In [chapter 11](https://github.com/slviajero/tinybasic/tree/main/examples/11stefans) there is a number of classical BASIC benchmark and the respective results. 
 
 ## Libraries 
 
