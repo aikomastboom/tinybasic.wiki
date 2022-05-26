@@ -245,28 +245,9 @@ Run times quotes in the old Dr. Dobbs were between 2.5 minutes and 10 seconds fo
 
 My Mac runs the program with Stefan's BASIC in 2 ms. This cannot be explained with clock frequency. The bottleneck of the Arduino's is memory access and flash read performance of the interpreter code. My Raspberry Pi 2 needs 35 ms. Both, the Raspberry and the Mac load the interpreter completely into memory or even cache and run it there while the microcontrollers have slow program memories. 
 
-### The timetester
+### The timetester and other benchmarks
 
-I use the timetester program ([timetest.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/timetest.bas)) to check the runtime speed of the interpreter. It does 1 million loops with array assignments, divisions, empty iterations.
-
-Typical numbers in seconds are 
-
-System / Divisions / Array / Empty / Comment
-
-ESP32 (Float) / 24.5 / 26.6 / 10.1 / 240 MHz 
-
-DUE (Float) / 48.4 / 54.2 / 19.7 / 84 Mhz
-
-ESP (Float) / 50.2 / 55.0 / 19.1 / 80 Mhz
-
-MEGA (Int16) / 145 / 160 / 45 / 16 Mhz
-
-Mac / 0.252 / 0.328 / 0.075 / Macbook Air i3
-
-MINGW / 0.163 / 0.22 / 0.05 / Windows, i5 1.9 GHz
-
-Dosbox / 413 / 506 / 167 / 3000 cycles = 286@12 Mhz 
-
+Please have a look at the example section of the repo. In [https://github.com/slviajero/tinybasic/tree/main/examples/11stefans](chapter 11) there is a number of classical BASIC benchmark and the respective results. 
 
 ## Libraries 
 
