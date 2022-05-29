@@ -162,7 +162,7 @@ An example for a standalone program is the stopwatch.
 
 `610 RETURN`
 
-Download the program [stopw.bas](https://github.com/slviajero/tinybasic/blob/main/examples/12systems/dispbuf.bas) and load it into the Arduino with CoolTerm.
+Download the program [stopw.bas](https://github.com/slviajero/tinybasic/blob/main/examples/12systems/stopw.bas) and load it into the Arduino with CoolTerm.
 
 Then type `SAVE : SET 1,1` to activate autorun from the EEPROM. Powering up the Arduino from an external power source like a little power bar makes it a standalone stopwatch.
 
