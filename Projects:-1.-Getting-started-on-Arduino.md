@@ -224,6 +224,3 @@ With the current settings of CoolTerm there is no flow control. Timing problems 
 Alternatively one can activating XON/XOFF flow control in BASIC and in the terminal.
 
 A program can be downloaded from the Arduino using the Capture Text/ Binary File function. After starting the capture type `LIST` and then stop the capture. Edit the file on your computer to remove the last and first line.
-
-Alternatively, you can use the very elementary [python serial monitor](https://github.com/slviajero/tinybasic/blob/main/monitor.py) to connect to the Arduino. The serial port has to be edited in the first lines of the program. Control L and Control S are used for upload and download. 
-
