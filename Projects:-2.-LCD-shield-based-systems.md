@@ -136,11 +136,11 @@ An example for a standalone program is the stopwatch.
 
 `320 GET &2,A`
 
-`330 IF A=115AND C=0 THEN C=A:GOTO 400`
+`330 IF A=10 AND C=0 THEN C=A:GOTO 400`
 
-`340 IF C=115AND A=0 THEN C=0`
+`340 IF C=10 AND A=0 THEN C=0`
 
-`350 IF A=108 THEN 500`
+`350 IF A=49 THEN 500`
 
 `360 DELAY 10`
 
@@ -162,7 +162,7 @@ An example for a standalone program is the stopwatch.
 
 `610 RETURN`
 
-Download the program [stopw.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/stopw.bas) and load it into the Arduino with CoolTerm.
+Download the program [stopw.bas](https://github.com/slviajero/tinybasic/blob/main/examples/12systems/dispbuf.bas) and load it into the Arduino with CoolTerm.
 
 Then type `SAVE : SET 1,1` to activate autorun from the EEPROM. Powering up the Arduino from an external power source like a little power bar makes it a standalone stopwatch.
 
