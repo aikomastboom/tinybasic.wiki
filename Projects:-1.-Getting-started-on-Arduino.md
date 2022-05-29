@@ -141,7 +141,7 @@ You need any analog sensor and a cable for this project. One nice example would 
 
 ![Photosensor on an UNO](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4249.png)
 
-Connect the analog output pin of the sensor to the analog port A0 and the digital output to the digital port D2 of the Arduino. Then type in the BASIC program
+Connect the analog output pin of the sensor to the analog port A0. Then type in the BASIC program
 
 `10 PINM AZERO ,0`
 
