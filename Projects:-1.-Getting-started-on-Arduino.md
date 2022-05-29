@@ -105,11 +105,11 @@ The equivalent to "Hello World" on Arduinos is the blink program. In BASIC it lo
 
 `60 GOTO 20 `
 
-Type it in and start it with `RUN` command. The little LED on your Arduino should blink now in 1 second intervals. Sending the character '#' will interrupt the program and make the interpreter return to the command prompt. You can download the blink program here [blink.bas.](https://github.com/slviajero/tinybasic/blob/main/examples/12systems/blink.bas). 
-
+Type it in and start it with `RUN` command. The little LED on your Arduino should blink now in 1 second intervals. Sending the character '#' will interrupt the program and make the interpreter return to the command prompt. You can download the blink program here [blink.bas.](https://github.com/slviajero/tinybasic/blob/main/examples/12systems/blink.bas)
+ 
 The Arduino LED will start to blink. Sending the character '#' will interrupt the program. All other input is ignored. Typing any other character than '#' will flood the serial buffer and the interrupt character will no longer be recognised. 
 
-The Arduino functions work pretty much as in C++. See here for the [ported commands.](https://github.com/slviajero/tinybasic/wiki/The-Arduino-IO-functions) You can try them in interactive mode. This is one of the advantages of running BASIC on an Arduino. 
+The Arduino functions work pretty much as in C++. See here for the [ported commands.](https://github.com/slviajero/tinybasic/wiki/The-Arduino-IO-functions) You can try them in interactive mode. This is one of the advantages of running BASIC on an Arduino. The (almost) the entire Arduino sample library has been ported and is available in the [examples section](https://github.com/slviajero/tinybasic/tree/main/examples) of the repo.
 
 Again, you can save your work to the EEPROM by typing `SAVE` and reload the program at a later time using `LOAD`.
 
@@ -167,11 +167,11 @@ and save it to the EEPROM with `SAVE`.
 
 Running the program will record the value of the sensor read every second for 10 times and calculate the minimum and maximum values.
 
-`AZERO` is a constant containing the lowest analog pin A0. A1 would be `AZERO+1`. The program can be downloaded here [minmax.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/minmax.bas).
+`AZERO` is a constant containing the lowest analog pin A0. A1 would be `AZERO+1`. The program can be downloaded here [minmax.bas](https://github.com/slviajero/tinybasic/blob/main/examples/12systems/minmax.bas).
 
 ## Storing data
 
-The EEPROM of the Arduino can be used to store measurement data. The sketch [eeprom.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/eeprom.bas) measures the average light intensity for one minute and stores the result in the EEPROM:
+The EEPROM of the Arduino can be used to store measurement data. The sketch [eeprom.bas](https://github.com/slviajero/tinybasic/blob/main/examples/12systems/eeprom.bas) measures the average light intensity for one minute and stores the result in the EEPROM:
 
 `10 PRINT "Previous measurement ",@E(1)`
 
