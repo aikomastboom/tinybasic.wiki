@@ -72,7 +72,7 @@ This code uses the special variables `@X` and `@Y` to position the cursor. They 
 
 ### Display buffer array
 
-Type in the following code or download it from this link [dispbuf.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/dispbuf.bas) then type `RUN`. 
+Type in the following code or download it from this link [dispbuf.bas](https://github.com/slviajero/tinybasic/blob/main/examples/12systems/dispbuf.bas) then type `RUN`. 
 
 `10 PUT &2, 12`
 
@@ -88,15 +88,15 @@ Type in the following code or download it from this link [dispbuf.bas](https://g
 
 `70 @D(P)=" "`
 
-`80 IF A$="u" AND Y>0 THEN Y=Y-1`
+`80 IF A$="4" AND Y>0 THEN Y=Y-1`
 
-`90 IF A$="d" AND Y<1 THEN Y=Y+1`
+`90 IF A$="3" AND Y<1 THEN Y=Y+1`
 
-`100 IF A$="l" AND X>0 THEN X=X-1`
+`100 IF A$="1" AND X>0 THEN X=X-1`
 
-`110 IF A$="r" AND X<15 THEN X=X+1`
+`110 IF A$="2" AND X<15 THEN X=X+1`
 
-`120 IF A$="s" GOSUB 200`
+`120 IF A=10 GOSUB 200`
 
 `130 DELAY 300`
 
