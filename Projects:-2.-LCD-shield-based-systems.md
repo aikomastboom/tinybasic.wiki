@@ -52,7 +52,7 @@ Type in the code
 
 `30 PRINT &2,"Key code: ";`
 
-`40 @X=8:@Y=1`
+`40 @X=10:@Y=1`
 
 `50 GET &2,A`
 
@@ -62,7 +62,7 @@ Type in the code
 
 `80 GOTO 30`
 
-or upload it to the Arduino with CoolTerm using [shield.bas](https://github.com/slviajero/tinybasic/blob/main/arduinotests/shield.bas). Type `RUN` to start the program then press one of the shield keys. The key code is displayed in the second line. 
+or upload it to the Arduino with CoolTerm using [shield.bas](https://github.com/slviajero/tinybasic/blob/main/examples/12systems/shield.bas). Type `RUN` to start the program then press one of the shield keys. The key code is displayed in the second line. 
 
 ![Shield test output](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4271.png)
 
