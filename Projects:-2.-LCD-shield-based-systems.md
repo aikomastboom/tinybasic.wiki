@@ -126,7 +126,7 @@ An example for a standalone program is the stopwatch.
 
 `200 REM "The setup()"`
 
-`210 D=0:T=0:U=0:S=0:C=0`
+`210 D=0: T=0: U=0: S=0: C=0`
 
 `220 PUT &2,12 : PRINT &2;"Time = ";`
 
@@ -136,7 +136,7 @@ An example for a standalone program is the stopwatch.
 
 `320 GET &2,A`
 
-`330 IF A=10 AND C=0 THEN C=A:GOTO 400`
+`330 IF A=10 AND C=0 THEN C=A: GOTO 400`
 
 `340 IF C=10 AND A=0 THEN C=0`
 
@@ -144,9 +144,9 @@ An example for a standalone program is the stopwatch.
 
 `360 DELAY 10`
 
-`370 IF S=1 THEN T=MILLIS (10)-D`
+`370 IF S=1 THEN T=MILLIS(10)-D`
 
-`380 IF T<>U THEN U=T:GOSUB 600`
+`380 IF T<>U THEN U=T: GOSUB 600`
 
 `390 GOTO 300`
 
