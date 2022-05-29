@@ -105,7 +105,7 @@ The equivalent to "Hello World" on Arduinos is the blink program. In BASIC it lo
 
 `60 GOTO 20 `
 
-Type it in and start it with `RUN` command. The little LED on your Arduino should blink now in 1 second intervals. Sending the character '#' will interrupt the program and make the interpreter return to the command prompt. You can download the blink program here [blink.bas.](https://github.com/slviajero/tinybasic/blob/main/arduinotests/blink.bas)
+Type it in and start it with `RUN` command. The little LED on your Arduino should blink now in 1 second intervals. Sending the character '#' will interrupt the program and make the interpreter return to the command prompt. You can download the blink program here [blink.bas.](https://github.com/slviajero/tinybasic/blob/main/examples/12systems/blink.bas). 
 
 The Arduino LED will start to blink. Sending the character '#' will interrupt the program. All other input is ignored. Typing any other character than '#' will flood the serial buffer and the interrupt character will no longer be recognised. 
 
