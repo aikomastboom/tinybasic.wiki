@@ -115,6 +115,8 @@ Strings are implemented Apple Integer BASIC style. See the manual in this Wiki f
 
 Strings and arrays auto dimension when not initialized with the DIM command. This is a feature of ECMA Basic. 
 
+Arrays can be at most two dimensional. For this the option HASMULTIDIM needs to be activated at compile time. This is test code.
+
 ## Arduino I/O: DWRITE, DREAD, AWRITE, AREAD, PINM, DELAY, and MILLIS
 
 Syntax of the Arduino functions: 
