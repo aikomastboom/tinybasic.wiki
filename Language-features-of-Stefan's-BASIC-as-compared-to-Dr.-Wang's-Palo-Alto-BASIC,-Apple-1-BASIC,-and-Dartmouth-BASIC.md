@@ -46,7 +46,7 @@ OPEN, CLOSE, DELETE, CATALOG, FDISK
 * (Almost) all commands can be executed interactively.
 * LOAD and SAVE are present even in the minimal language set for EEPROM storage
 
-## Main differences to Apple 1 BASIC
+## Main differences to Apple Integer BASIC
 * \# is replaced by <>.
 * The AUTO and DEL editor commands are not implemented (yet).
 * HIMEM is constants but cannot be assigned, LOMEM is removed.
@@ -54,6 +54,7 @@ OPEN, CLOSE, DELETE, CATALOG, FDISK
 * Apple integer BASIC had an odd feature. Using an array or string variable without subscripts would evaluate to the first element of the object. This has been removed. 
 * Strings autocreate to size 32 if not dimensioned conforming with ECMA standard
 * Arrays autocreate to size 10 if not dimensioned conforming with ECMA standard
+* Number arrays can be 2d. 
 
 ## Concepts taken over from one of the two which are unusual for a modern BASIC interpreter
 * The @() array from Palo Alto has been ported. This array allows access to the free memory as one big array. 
@@ -80,7 +81,7 @@ OPEN, CLOSE, DELETE, CATALOG, FDISK
 Among the forgotten things around BASIC is the ECMA standard of a minimal BASIC from 1978  
 [[ECMA55]](https://github.com/slviajero/tinybasic/blob/main/misc/ECMA-55_1st_edition_january_1978.pdf). It was am effort to generate a standard BASIC when Microsoft had already set the de facto standard. I still find the document interesting. My BASIC implements the ECMA 55 standard with the following exceptions.
 
-- Arrays can only be one dimensional and have to be DIMed. 
+- Arrays can only be one or two dimensional and have to be DIMed. 
 - Arrays always start at 1. No OPTION BASE mechanism. 
 - String variable initialize to a fixed length of 32 and not 18.
 - Error handling is much more tolerant than the ECMA standard recommends.
