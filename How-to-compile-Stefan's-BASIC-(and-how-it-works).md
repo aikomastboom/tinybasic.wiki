@@ -124,7 +124,7 @@ The BASIC interpreter code has quite a few device drivers and heuristics for typ
 * ARDUINOSD: SD card filesystem support for Arduino MEGA 265, DUE, ESP8266 and ESP32. Low memory boards like the UNO and NANO are not supported.
 * ESPSPIFFS: SPIFFS filesystem support for the build in filesystem of an ESP8266 or ESP32. Cannot be used together with ARDUINOSD. You can have one or the other.
 * ARDUINORTC: connect a DS3231 clock via I2C. Clock EEPROM access is supported. The EEPROM of the clock added to the internal EEPROM. 
-* ARDUINOWIRE: use I2C directly via the BASIC I/O logic (OPEN, CLOSE, ....) - only master code implemented
+* ARDUINOWIRE: use I2C directly via the BASIC I/O logic (OPEN, CLOSE, ....) 
 * ARDUINORF24: activate RF2401 wireless support - send and receive messages implemented
 * ARDUINOMQTT: MQTT support and Wifi - under development.
 * STANDALONE: if a keyboard and a display is available STANDALONE makes these devices standard I/O channels
