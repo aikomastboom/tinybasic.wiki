@@ -46,6 +46,8 @@ The language feature section of the code in `basic.c` or `TinybasicArduino/Tinyb
 
 `#define HASIOT`
 
+`#define HASMULTIDIM`
+
 The core language set is Palo Alto Tinybasic (although I never used any code from this BASIC, only the language defintion was used). All other features of the language have to be activated by the macros in this part of the code.
 
 * HASAPPLE1: strings, arrays, all commands related with it, logical expressions, peek and poke
@@ -61,6 +63,7 @@ The core language set is Palo Alto Tinybasic (although I never used any code fro
 * HASDARTMOUTH: ON GOTO/GOSUB, DEF FN, DATA/READ/RESTORE commands present in the early BASIC standards
 * HASDARKARTS: low level interpreter functions accessible to the user with many side effects, MALLOC and FIND to allocate memory on the heap, EVAL to convert strings to command lines at runtime and execute them
 * HASIOT: under development, more to come here.
+* HASMULTIDIM: 2d arrays, currently under development.
 
 The language features are fairly independent and can be activated in any combinations. There may be combinations which are more useful than others. 
 
