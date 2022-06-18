@@ -151,6 +151,8 @@ The program was originally written with a 16 bit arithmetic 8 bit machine in min
 
 `number_t` can be set to a float but this should only be done through the HASFLOAT definition. Although the code is mostly number type independent, input and output functions differ for floats and numbers as basic types.
 
+Floating point numbers currently have to be of the format number[[.]number][Enumber]. There always needs to be a leading digit. 0.2 would be a valid number but .2 is not. 
+
 ## Supported systems 
 
 All major microcontroller platforms are supported and a wide variety of peripherals can be used with BASIC. Standalone systems buildable with BASIC range from an Arduino UNO with a LCD display to a ESP32 with SD card and VGA output. Filesystems in flash, CD card or EEPROMs is supported. Standard OLED, LCD and TFT displays can be connected. Three different network libraries are integrated.
