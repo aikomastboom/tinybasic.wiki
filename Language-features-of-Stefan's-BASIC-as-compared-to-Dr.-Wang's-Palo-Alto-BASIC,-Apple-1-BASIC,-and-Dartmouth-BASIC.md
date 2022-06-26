@@ -8,7 +8,7 @@ PRINT, LET, INPUT, GOTO, GOSUB, RETURN, IF, FOR, TO, NEXT, STOP, LIST, NEW, RUN,
 
 ## Apple Integer BASIC add ons:
 
-NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, HIMEM, TAB, THEN, POKE, dynamic variables A-Z[0-9], strings A-Z[0-9], arrays A-Z[0-9]
+NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, HIMEM, TAB, THEN, POKE, dynamic variables A-Z[0-9,A-Z], strings A-Z[0-9,A-Z], arrays A-Z[0-9,A-Z]
 
 ## Stefan's add ons
 
@@ -35,7 +35,7 @@ EVAL, MALLOC, FIND
 ## IoT addons 
 
 OPEN and CLOSE open Wire, RF2401, and MQTT connections. AVAIL to check the streams (more to come here).
-ITER (not yet implemented), Network functions under construction, Wifi and Ethernet implemented, simple unencrypted MQTT. SLEEP for ESP8266 and ESP32. 
+Network functions under construction, Wifi and Ethernet implemented, simple unencrypted MQTT. SLEEP for ESP8266 and ESP32. 
 
 ## File system commands
 
@@ -55,11 +55,12 @@ OPEN, CLOSE, DELETE, CATALOG, FDISK
 * Strings autocreate to size 32 if not dimensioned conforming with ECMA standard
 * Arrays autocreate to size 10 if not dimensioned conforming with ECMA standard
 * Number arrays can be 2d. 
+* Variable names can be two letters (was not there in Apple 1 but later yes)
 
 ## Concepts taken over from one of the two which are unusual for a modern BASIC interpreter
 * The @() array from Palo Alto has been ported. This array allows access to the free memory as one big array. 
 * Steve Wozniak's string and substring syntax has been implemented (see the Apple 1 manual for details). It is an elegant way of dealing with strings at the price of making string arrays impossible.
-* The TAB statement has been implemented from Apple Integer BASIC to print tables. 
+* The TAB statement has been implemented from Apple Integer BASIC to print tables. It is a command and not a part of PRINT like in other dialects.
 * GOTO LINENUMBER switches on RUN mode.
 
 ## Addons which are neither in Palo Alto nor in Apple 1 BASIC are
@@ -70,6 +71,7 @@ OPEN, CLOSE, DELETE, CATALOG, FDISK
 * @$ is a string variable containing the input buffer. 
 * @E() is an array accessing the EEPROM of an Arduino as one single array just like @() does on Palo Alto BASIC.
 * @E is the size of the EEPROM, just like SIZE for regular memory
+* many special variables like @T() for the clock, @C and @A for the input stream, @D as a display buffer access method
 * BREAK to end loops, CONT to continue them.
 
 ## Features changing Dartmouth language behaviour
