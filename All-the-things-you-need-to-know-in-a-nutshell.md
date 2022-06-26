@@ -25,7 +25,7 @@ The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC.
 
 16bit, 32 bit and 64 bit arithmetic possible with the respective number ranges. 32 bit and 64 bit float is also possible. The internal typedef number_t and the compiler flag HASFLOAT controls this.
 
-26 integer variable A-Z stored in a static array. In addition to this a heap of dynamic variables is added like in Apple 1 BASIC. Variable names can be A-Z[0-9] for variables, strings and arrays. Array indices start with 1. Arrays can be as big as the memory permits.
+26 integer variable A-Z stored in a static array. In addition to this a heap of dynamic variables is added like in Apple 1 BASIC. Variable names can be A-Z[0-9,A-Z] for variables, strings and arrays. Array indices start with 1. Arrays can be as big as the memory permits.
 
 An array @() gives access to the entire fre memory. (See Dr. Wang BASIC in my Wiki). On an Arduino @E() has a similar purpose. It gives access to the EEPROM.
 
@@ -53,17 +53,19 @@ Basic statements taken from Palo Alto BASIC are PRINT, LET, INPUT, IF - THEN, GO
 
 PRINT is standard. Palo Alto BASIC's # notation for formatting is added.
 
+TAB is a command and sends n spaces much like Apple Integer BASIC. It is not the PRINT TAB(8) command from other dialects!
+
 LET is standard and can be ommited for assignments. 
 
 INPUT is standard. Entering # as first character of input end the program (Arduino and Unix).
 
-IF THEN is standard, THEN allows a line number or a statement as an argument. THEN can also be omitted. ELSE is added if HASSTEFANSEXT is set at compile time.
+IF THEN is standard, THEN allows a line number or a statement as an argument. THEN can also be omitted. ELSE is added if HASSTEFANSEXT is set at compile time. ELSE can be at the next line of an IF.
 
 GOTO expects an expression, evaluates it and then jumps to the line number. This is similar to the old small basic variants.
 
 FOR TO STEP NEXT is implemented with a maximum nesting size of 4 on small controllers and 8 on bigger ones. STEP 0 is legal and generates an infinite loop. Leaving away TO and STEP is allowed and also creates an infinite loop. FOR I : NEXT can be used as a while type loop. Array elements cannot be used as control variables in FOR. 
 
-BREAK can be used to abort a FOR loop, clearing the FOR stack. This again resembles the C break command. BREAK was not included in the old time BASIC interpreters.
+BREAK can be used to abort a FOR loop, clearing the FOR stack. This again resembles the C break command. BREAK was not included in the old time BASIC interpreters. CONT can be used much like C continue to advance a loop.
 
 GOSUB, RETURN work in a standard way but GOSUB accepts expressions like GOTO (it is the same function). GOSUB stack depth is 4 by default on small controllers.
 
