@@ -235,11 +235,11 @@ ESP8266: 374 ms / 1129 ms
 
 Arduino MKR1010 Wifi: 545 ms / 3395 ms
 
-Arduino UNO/MEGA/Diecimila/Nano: 998 ms / 7207 ms
+Arduino UNO/MEGA/Diecimila/Nano: 1268 ms / 7316 ms
 
 DOSBox (3000 cycles = 286@12MHz): 2.7 s / 18 s
 
-All this is timed with millis() and therefore inaccurate. 
+All this is timed with millis() and therefore inaccurate. Timing also depends on the language features added and other factors.
 
 Run times quotes in the old Dr. Dobbs were between 2.5 minutes and 10 seconds for old 8080 based BASIC interpreters under CP/M with floating point arithmetic. My Apple I clone with a 1 MHz 6502 and Applesoft (floating point) BASIC needs 26 seconds. It doesn't matter if it runs as a program or interactively. 
 
