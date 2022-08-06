@@ -4,13 +4,21 @@ Originally the program came in one source file basic.c. There were no headers an
 
 The 1.3 beta I am currently preparing and that is now in the repo comes as `basic.c`, `basic.h` and `hardware-arduino.h` or `hardware-posix.h`. These files can be compiled with gcc or the Arduino IDE. No makefile is supplied.
 
+On a Raspberry you want to set #define RASPPI and compile with gcc basic.c -lm -lwiringPi.
+
+On other Linuxes gcc basic.c -lm will do.
+
+I prepared a binary for Rasp and Mac in the 1.3 release.
+
 ## Windows 
 
 The monolithic 1.2 `basic.c` can be compiled with MINGW gcc just like on Mac/Linux. (https://sourceforge.net/projects/mingw/). Define the MINGW macro in the code (see next section). 1.3b not yet tested.
 
 ## MSDOS
 
-Slightly exotic port. Use the dosify script on a Mac on `basic.c` to generate a dos `basic.c` source code. This script add CR and removes oneline comment. This file can be compiled with Turbo C version 2.01. It cannot be loaded in the editor because it is too big. The command line compiler tcc works well. Again, only 1.2.1 tested, 1.3b not tested or supported.
+Slightly exotic port. Use the dosify script on a Mac on `basic.c` to generate a dos `basic.c` source code. This script add CR and removes oneline comment. This file can be compiled with Turbo C version 2.01. It cannot be loaded in the editor because it is too big. The command line compiler tcc works well. 
+
+Version 1.3 runs on DOS and a binary will be supplied in the release.
 
 ## Arduino, ESP and the likes
 
