@@ -69,7 +69,7 @@ You need for this step
 
 Read the tutorial [https://create.arduino.cc/projecthub/sl001/homecomputer-from-scratch-a04fb9](https://create.arduino.cc/projecthub/sl001/homecomputer-from-scratch-a04fb9) to understand how to build this computer.
 
-## Build an ESP8266 based IoT computer (for less then 10 Euros)
+## Step 5: Build an ESP8266 based IoT computer (for less then 10 Euros)
 
 This project is about building a small IoT computer running with BASIC with low cost components. There is a lot of powerful hardware on the market that can be used for it. Integrating them properly can get a lot of compute power for almost no money. 
 
