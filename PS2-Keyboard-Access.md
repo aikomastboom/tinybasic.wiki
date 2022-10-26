@@ -12,15 +12,12 @@ Also, from version 1.3 on, IoT BASIC needs my fork of the PS2 keyboard library h
 
 The source has to be compiled with the ARDUINOPS2 flag enabled. Please add the right keymap in the function ioinit(). The PS2 keyboard code consumes a hefty 1.9 kB of PROGMEM and 128 bytes of RAM (keymaps and buffers!). Once the program is uploaded it first uses the serial line as an input device. set 4, 1 switched input to the keyboard. set 4, 0 goes back to serial. If the code is compiled with the additional flag STANDALONE, keyboard input is default. This only works with the LCD or TFT option (https://github.com/slviajero/tinybasic/wiki/Using-LCD-displays-with-BASIC).
 
-Look at these project pages for standalone systems with keyboard support
-* https://github.com/slviajero/tinybasic/wiki/Projects:-3.-Rockwell-AIM-65-lookalike-computer
-* https://github.com/slviajero/tinybasic/wiki/Projects:-4.-A-standalone-computer-with-a-TFT-screen-based-on-a-DUE
-* https://github.com/slviajero/tinybasic/wiki/Projects:-6.-A-Wemos-D1-based-datalogger-and-standalone-computer
+Look at these project pages for standalone systems with keyboard support: [https://github.com/slviajero/tinybasic/wiki/Projects:-How-to-use-BASIC-on-Arduinos](https://github.com/slviajero/tinybasic/wiki/Projects:-How-to-use-BASIC-on-Arduinos)
 
 ## On keyboard libraries
 
 The basis for this work is Paul Stoffregen's PS2 keyboard library. It doesn't support the ESP8266 platform as the underlying Free RTOS interrupt handling was not implemented in it. I have created a fork from it supporting ESP8266 and a few features I need in BASIC. Version 1.3 needs the patched library.
 
-* My fork of it with ESP8266 support: https://github.com/slviajero/PS2Keyboard
+* My fork of it with ESP8266 support and keyboard peek(): https://github.com/slviajero/PS2Keyboard
 * Original library: https://github.com/PaulStoffregen/PS2Keyboard
 
