@@ -94,7 +94,7 @@ Optionally an I2C LCD display.
 
 Read the tutorial [https://create.arduino.cc/projecthub/sl001/the-10-euro-iot-computer-with-esp-8266-e93681](https://create.arduino.cc/projecthub/sl001/the-10-euro-iot-computer-with-esp-8266-e93681) for this project.
 
-## Build a VGA capable computer on ESP32 
+## Step 6: Build a VGA capable computer on ESP32 
 
 One of the most interesting little hardware devices currently on the market is the TTGO ESP32 VGA board. It has two PS2 connectors for a mouse and a keyboard, a VGA connector and a haedphone jack. Two GPIO pins are still usable and the SPI interface is available to connect further peripherals. 
 
