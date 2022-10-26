@@ -32,7 +32,7 @@ https://docs.arduino.cc/hardware/nano-every
 
 ![Arduino Mega256](https://raw.githubusercontent.com/slviajero/tinybasic/main/docs/img/IMG_4210.png)
 
-The MEGA256 is ideal for standalone systems with a small display. It has enough program memory for the PS2 keyboard library (https://github.com/slviajero/PS2Keyboard) and the I2C Liquidcrystal libraries (https://github.com/slviajero/LiquidCrystal_I2C). Look at this project https://github.com/slviajero/tinybasic/wiki/Projects:-3.-Rockwell-AIM-65-lookalike-computer for more.
+The MEGA256 is ideal for standalone systems with a small display. It has enough program memory for the PS2 keyboard library (https://github.com/slviajero/PS2Keyboard) and the I2C Liquidcrystal libraries (https://github.com/slviajero/LiquidCrystal_I2C). Look at the project page https://github.com/slviajero/tinybasic/wiki/Projects:-How-to-use-BASIC-on-Arduinos for more.
 
 **MKR 1010 Wifi** 28 kB BASIC memory, Wifi and MQTT supported
 
@@ -66,7 +66,7 @@ https://wiki.seeedstudio.com/Seeeduino-XIAO/
 
 ![Arduino DUE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4226.png?raw=true)
 
-The 32 bit workhorse of the Arduinos. Ideal for TFT based standalone systems. See https://github.com/slviajero/tinybasic/wiki/Projects:-4.-A-standalone-computer-with-a-TFT-screen for an example. This board requires the Arduino SAM board extension from board manager.
+The 32 bit workhorse of the Arduinos. Ideal for TFT based standalone systems. See https://github.com/slviajero/tinybasic/wiki/Projects:-How-to-use-BASIC-on-Arduinos for an example of a TFT screen. This board requires the Arduino SAM board extension from board manager.
 
 **Arduino RP2040 aka Raspberry PI Pico**, generic Arduino model with 60 kb BASIC memory.
 
@@ -182,7 +182,7 @@ A LCD shield / UNO based standalone computer.
 
 ![Shielded UNO](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4223.png?raw=true)
 
-[Project link](https://github.com/slviajero/tinybasic/wiki/Projects:-2.-LCD-shield-based-systems)
+[Project link](https://github.com/slviajero/tinybasic/wiki/Projects:-How-to-use-BASIC-on-Arduinos)
 
 ### AIM65 lookalike 
 
@@ -190,7 +190,7 @@ A standalone computer with a 4x20 display and a thermo printer based on a MEGA 2
 
 ![Rockwell AIM65](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4331.png)
 
-[Project link](https://github.com/slviajero/tinybasic/wiki/Projects:-3.-Rockwell-AIM-65-lookalike-computer)
+[Project link](https://github.com/slviajero/tinybasic/wiki/Projects:-How-to-use-BASIC-on-Arduinos)
 
 ### The TFT/DUE machine
 
@@ -198,7 +198,7 @@ A standalone computer with a TFT screen based on an Arduino DUE.
 
 ![TFT Based system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4228.png?raw=true)
 
-[Project link](https://github.com/slviajero/tinybasic/wiki/Projects:-4.-A-standalone-computer-with-a-TFT-screen)
+[Project link](https://github.com/slviajero/tinybasic/wiki/Projects:-How-to-use-BASIC-on-Arduinos)
 
 ### VGA based computer
 
@@ -213,7 +213,6 @@ A system build on the old Wemos D1 UNO lookalike boards integrated with a low co
 https://github.com/slviajero/tinybasic/wiki/Projects:-6.-The-10-Euro-IoT-Computer
 
 https://www.instructables.com/The-10-Euro-IoT-Computer-With-ESP-8266/
-
 
 ## Speed and performance
 
