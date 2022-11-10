@@ -20,7 +20,19 @@ The EEPROM dummy is written to flash or disk after and END, STOP, SLEEP or CALL 
 
 Storing data on the internal EEPROM works for small systems but the size of the EEPROM is limited and the storage cannot be replaced like for SD cards. For smaller microcontrollers with limited EEPROM space like the Nano Every a different solution is needed. SD card file systems use a lot of memory as internal buffers are needed to store the 512 byte block sizes of the SD card.
 
-BASIC supports my EEPROM filesystem [EEPROM Filesystem](https://github.com/slviajero/EepromFS). This is still experimental code. Compile the code with `#define ARDUINOEEPROM` in the hardware section and `#define HASFILEIO` in the language definitions. Make sure that you set the I2C address and the EEPROM size in the respective definitions. The EEPROM FS partitions an external EEPROM in chunks of equal size called slots. Programs and files can be stored in these slots. 
+BASIC supports my EEPROM filesystem [EEPROM Filesystem](https://github.com/slviajero/EepromFS). Compile the code with `#define ARDUINOEFS` in the hardware section. Make sure that you set the I2C address and the EEPROM size in the respective definitions. The EEPROM FS partitions an external EEPROM in chunks of equal size called slots. Programs and files can be stored in these slots. 
+
+## External EEPROMS as a simple file storage
+
+For systems with little flash and memory and use case where no file systems are needed, an external EEPROM can be used as replacement of the internal EEPROM. #define ARDUINOI2CEEPROM in the hardware section and set the I2CEEPROMSIZE and EEPROMI2CADDR to the right parameters. 
+
+After start of the BASIC interpreter the EEPROM size should be visible in the startup prompt. A 24C256 standard EEPROM shows as 32767 bytes free. This EEPROM can be used as a normal EEPROM like the internal ones described above. SAVE saves programs to it. SET 1,1 sets the autorun flags. After the next reboot the Arduino runs the program in the EEPROM. 
+
+Autorunable EEPROM modules can be used to extend the program storage of small Arduinos. You can prepare an EEPROM module on an Arduino with enough memory like a MEGA256 with 8 kB of memory. You can save it on this system, set it to autorun with SET 1,1 and then remove the module. If you plug in into a smaller Arduino, like a UNO, the program will run there. The entire RAM is available for variables.
+
+EEPROM modules are interchangeable between different platforms as long as number_t and address_t have the same size. The EEPROM stores all numbers in tokenised form and the representation of them depends on these types. 
+
+I wrote a tutorial on EEPROM use in general at [Arduino.cc](https://create.arduino.cc/projecthub/sl001/use-i2c-eeproms-as-a-file-system-on-an-arduino-c8f2a2) with the focus on EFS. Some info on schematics is also there.
 
 ## SD cards
 
