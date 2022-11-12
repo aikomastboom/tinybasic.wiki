@@ -1,5 +1,7 @@
 ## Arduino
 
+Most genuine Arduino board and their clones are supported. I admire the solid work the Arduino engineers have done to build and integrate these boards with the software.
+
 **Diecimila 168 (EEPROM)**: 512 byte of BASIC memory. Runs a real tiny BASIC. 
 
 ![Diecimila 168 - real small](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4236.png?raw=true)
@@ -20,11 +22,9 @@ All the UNO and Nano based board work really well and are fun to use with BASIC.
 
 **Nano Every** 4 kB of BASIC memory.
 
-The Every has received little love in the community but for running BASIC it is a great system. With its 6 kB of memory and 48 kB of flash, a lot of features can be added to the BASIC interpreter and you still have a computer with 4kB RAM. It is the ideal system for small wearables and applications.
+The Every (https://docs.arduino.cc/hardware/nano-every) has received little love in the community but for running BASIC it is a great system. With its 6 kB of memory and 48 kB of flash, a lot of features can be added to the BASIC interpreter and you still have a computer with 4kB RAM. It is the ideal system for small wearables and applications.
 
 ![Nano Every](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4498.png)
-
-https://docs.arduino.cc/hardware/nano-every
 
 **Mega 2560 (EEPROM):** 6 kB BASIC memory, ideal for a standalone 8bit system. 
 
@@ -36,10 +36,28 @@ The MEGA256 is ideal for standalone systems with a small display. It has enough 
 
 ![Arduino MKR1010](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4216.png?raw=true)
 
-This board required the Arduino SAMD board extension in the board manager menu. 
+This board required the Arduino SAMD board extension in the board manager menu. Wifi and MQTT is fully supported just as well as sleep modes. This board is the basis of an IoT display board I build. 
+
+**Arduino DUE**, 64 kb BASIC memory
+
+![Arduino DUE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4226.png?raw=true)
+
+The 32 bit workhorse of the Arduinos. Ideal for TFT based standalone systems. See https://github.com/slviajero/tinybasic/wiki/Projects:-How-to-use-BASIC-on-Arduinos for an example of a TFT screen. This board requires the Arduino SAM board extension from board manager.
+
+**Arduino RP2040 aka Raspberry PI Pico**, generic Arduino model with 64 kb BASIC memory.
+
+![Arduino rp2040](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4215.png?raw=true)
+
+This board is ideal for a small standalone computer. 
+
+Supports LittleFS now for an internal filesystem with BASIC. Wifi and MQTT supported.
+
+## ESP8266 and ESP32
+
+The Chinese competition to the Arduino boards. Fast, low cost. Sometimes tricky to use but with a lot of possibilities. Endless hardware variants avaiable
 
 **ESP8266 and ESP 32 boards**
-SPIFFS fully supported, simple Wifi support included.
+SPIFFS fully supported, Wifi support included.
 
 ![ESP8266 Module](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4214.png?raw=true)
 
@@ -47,32 +65,7 @@ SPIFFS fully supported, simple Wifi support included.
 
 ![ESP01 ](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4499.png)
 
-ESP8266 boards extensions is needed - https://dl.espressif.com/dl/package_esp32_index.json for ESP32 and 
-http://arduino.esp8266.com/stable/package_esp8266com_index.json for ESP8266 load the board infos when added in preferences.
-
-Depending on the memory of the board and the features activated up to 64 kB of memory is possible. I tested on ESP01, NodeMCU ESP8266 board, Wemos boards and the newer ESP32 modules.
-
-**Seeeduino Xiao** 24 kB of BASIC memory
-
-![Seeeduino](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4232.png)
-
-A super cheap, super small but powerful board. Fully supported with BASIC. Projects in preparation.
-
-https://wiki.seeedstudio.com/Seeeduino-XIAO/
-
-**Arduino DUE**, 60 kb BASIC memory, no tone function.
-
-![Arduino DUE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4226.png?raw=true)
-
-The 32 bit workhorse of the Arduinos. Ideal for TFT based standalone systems. See https://github.com/slviajero/tinybasic/wiki/Projects:-How-to-use-BASIC-on-Arduinos for an example of a TFT screen. This board requires the Arduino SAM board extension from board manager.
-
-**Arduino RP2040 aka Raspberry PI Pico**, generic Arduino model with 60 kb BASIC memory.
-
-![Arduino rp2040](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4215.png?raw=true)
-
-I tried it out but didn't explore all its possibilities. This is a Raspberry Pi Pico branded as Arduino. Board manager has the Arduino Mbed OS extension for this board. Uploading software is a bit tricky. Look here for more https://docs.arduino.cc/hardware/nano-rp2040-connect. 
-
-Supports LittleFS now for an internal filesystem with BASIC. Wifi and MQTT supported.
+Depending on the memory of the board and the features activated up to 64 kB of memory is possible. I tested on ESP01, NodeMCU ESP8266 board, Wemos boards and the newer ESP32 modules. 
 
 **TTGO ESP32 with VGA and PS/2**
 
@@ -87,6 +80,24 @@ Needs ESP32 compiler core 1.0.x - the new 2.0.2 has changed a lot and the curren
 With Wifi the system cannot be stably powered any more from a standard USB port. It will crash periodically through the brownout detection mechanism. Use a sufficiently powerful external power source instead.
 
 ![VGA ESP32 system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4403.png)
+
+## Seeed Studio hardware 
+
+**Seeeduino Xiao** 24 kB of BASIC memory
+
+![Seeeduino](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4232.png)
+
+A super cheap, super small but powerful board. Fully supported with BASIC. Projects in preparation.
+
+https://wiki.seeedstudio.com/Seeeduino-XIAO/
+
+## Raspberry PI Pico
+
+The genuine Raspberry PI Pico is a great and powerful board for standalone computers.
+
+
+
+
 
 ## Not yet supported but in preparation
 
