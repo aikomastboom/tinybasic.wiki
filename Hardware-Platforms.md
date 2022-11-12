@@ -1,14 +1,10 @@
-## Arduino / ESP / Raspberry Pi Pico
+## Arduino
 
-All these boards are programmed using the Arduino IDE.
-
-**Diecimila 168 (EEPROM)**: 512 byte of BASIC memory. Deactivate HASAPPLE1 and all the rest after it, and activate USEPICOSERIAL. 
+**Diecimila 168 (EEPROM)**: 512 byte of BASIC memory. Runs a real tiny BASIC. 
 
 ![Diecimila 168 - real small](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4236.png?raw=true)
 
 The first Arduino board I owned. It has only 1kB of RAM and 512 bytes of EEPROM. It is my test board for real frugal code.  For this board the Picoserial library should be downloaded and activated. This saves buffer space and memory. Picoserial can be found here: https://github.com/slviajero/PicoSerial
-
-With the version 1.3 code cleanup even an LCDSHIELD and EEPROM can be again used with this board. It is a real small computer.
 
 **Uno with 328P (EEPROM and LCD Shield)**, Nano and Nano Wifi with 328 (EEPROM, no Wifi): 1024 bytes BASIC memory.
 
@@ -18,7 +14,9 @@ With the version 1.3 code cleanup even an LCDSHIELD and EEPROM can be again used
 
 For the LCD shield the standard Arduino Liquidcrystal library is used.  (https://www.arduino.cc/en/Reference/LiquidCrystal). See the projects page (https://github.com/slviajero/tinybasic/wiki/Projects:-2.-LCD-shield-based-systems) for more. The Pretzel board libraries for networking are not supported and never will be. There is much better stuff on the market for networking now. 
 
-Larduino with a LTG8F328P Chip aka WEMOS XI aka other names: These boards have no real EEPROM. They use a flash EEPROM emulation. Supported now as well, PICOSERIAL does not work on them.
+Larduino with a LTG8F328P Chip aka WEMOS XI aka other names: These boards have no real EEPROM. They use a flash EEPROM emulation. Supported now as well, PICOSERIAL does not work on them. 
+
+All the UNO and Nano based board work really well and are fun to use with BASIC.
 
 **Nano Every** 4 kB of BASIC memory.
 
