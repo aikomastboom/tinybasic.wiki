@@ -37,7 +37,12 @@ Conditions work C style as part of the expression evaluation with 0 as FALSE and
 
 All standard BASIC commands are implemented. Please consult the manual for a complete list: [BASIC Manual](https://github.com/slviajero/tinybasic/blob/main/MANUAL.md).
 
+A tutorial guides through the language with many examples [https://github.com/slviajero/tinybasic/tree/main/examples/00tutorial](https://github.com/slviajero/tinybasic/tree/main/examples/00tutorial).
+
 The things which are special and which you will not find in the old days BASIC interpreters is are advanced loop control with BREAK and CONT just like in C. Commands like MALLOC, FIND and EVAL command are added to access low level features of the interpreter. An I/O system capable of addressing I2C devices, files, radio connections, displays and MQTT networking with the same set of commands was added. The interpreter accesses low level hardware features like EEPROM and clocks through special variables. Numbers and strings are more C like than BASIC like. This doesn't show in simple programs but helps a lot if IoT things need to be done.
+
+To check the language, all of Ahl's 101 BASIC games have been ported [https://github.com/slviajero/tinybasic/tree/main/examples/14games](https://github.com/slviajero/tinybasic/tree/main/examples/14games).
+
 
 ## Strings and Arrays
 
