@@ -252,6 +252,8 @@ Further infos on this project: https://create.arduino.cc/projecthub/sl001/a-vga-
 
 A system build on the old Wemos D1 UNO lookalike boards integrated with a low cost SD and clock shield.
 
+![Wemos Based computer](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4428.png)
+
 Further infos on this project: https://create.arduino.cc/projecthub/sl001/the-10-euro-iot-computer-with-esp-8266-e93681
 
 ## Speed and performance
