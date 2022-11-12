@@ -2,7 +2,7 @@
 
 1976 was the year of BASIC interpreters. The legendary Dr. Dobb's magazine published many articles on designs and implementations of Tinybasic interpreters [[Dobbs1976]](https://github.com/slviajero/tinybasic/blob/main/docs/dr_dobbs_journal_vol_01.zip). The articles are really fun reading. 
 
-In the rainy summer weekends of 2021 I decided to write a BASIC interpreter from scratch. Palo Alto and Apple 1 BASIC were the starting points. After that the project has grown quite a bit. It is now an (almost) Dartmouth standard type BASIC with (optional) floating points numbers, strings, arrays and IoT capabilities for various micro controllers. It has display drivers, hardware access and a few other unusual features for BASIC.
+In the rainy summer weekends of 2021 I decided to write a BASIC interpreter from scratch. Palo Alto and Apple 1 BASIC were the starting points. After that the project has grown quite a bit. It is now a Dartmouth standard type BASIC with (optional) floating points numbers, strings, arrays and IoT capabilities for various micro controllers. It has display drivers, hardware access and a few other unusual features for BASIC.
 
 The core BASIC language was based the specifications of the Dr. Wang Palo Alto BASIC using the December article published by Roger Rauskolb [[Palo Alto BASIC]](https://github.com/slviajero/tinybasic/wiki/Unforgotten:-Palo-Alto-BASIC). No code from any source was used, just the language specification.
 
@@ -14,7 +14,7 @@ The language is described in [Altair BASIC. ](http://www.virtualaltair.com/virtu
 
 The implementation here grew beyond the Apple Integer BASIC language set and now offers floating point, printing, terminal support, Arduino I/O and file I/O as optional language set. Networking and some IoT features are also added. Storing in and running programs from EEPROM is possible on the AVR platforms. SPI RAM can be used to build a 32kB computer based on an Arduino UNO. Building standalone computers is possible. [See the project page for more info on what one can do with this piece of software.](https://github.com/slviajero/tinybasic/wiki/Projects:-1.-Getting-started-on-Arduino)
 
-The interpreter runs on Arduino AVR 8bit and 32 bit platform.Systems like ESP8266 and ESP32 are supported as well as the SAMD and MbedOS microcontrollers. Raspbian is also supported including some basic I/O through the wiringPI library.
+The interpreter runs on Arduino AVR 8bit and 32 bit platform. Systems like ESP8266 and ESP32 are supported as well as the SAMD and MbedOS microcontrollers. Raspbian is also supported including some basic I/O through the wiringPI library.
 
 The current released version is 1.3. It comes with binaries for DOS, Mac, Windows, and Raspbian. 
 
