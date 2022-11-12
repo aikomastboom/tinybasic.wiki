@@ -8,13 +8,21 @@ On a Raspberry you want to set #define RASPPI and compile with
 
 `gcc basic.c -lm -lwiringPi`
 
-On other Linuxes gcc basic.c -lm will do.
+On other Linuxes 
 
-I prepared a binary for Rasp and Mac in the 1.3 release.
+`gcc basic.c -lm`
+
+will do.
+
+There is a binary for Rasp and Mac in the 1.3 release.
 
 ## Windows 
 
-The monolithic 1.2 `basic.c` can be compiled with MINGW gcc just like on Mac/Linux. (https://sourceforge.net/projects/mingw/). Define the MINGW macro in the code (see next section). 1.3b not yet tested.
+The monolithic 1.2 `basic.c` can be compiled with MINGW gcc just like on Mac/Linux. (https://sourceforge.net/projects/mingw/). Define the MINGW macro in the code (see next section). 
+
+1.3 and above can be compiles just like Linux with
+
+`gcc basic.c -lm`
 
 ## MSDOS
 
@@ -24,11 +32,11 @@ Version 1.3 runs on DOS and a binary will be supplied in the release.
 
 ## Arduino, ESP and the likes
 
-You use the file `TinybasicArduino/TinybasicArduino.ino` and import it to the Arduino IDE. The file is strictly identical to basic.c. In addition to this there are three more files. `basic.h` is the standard header file. It is identical to the `basic.h` of the POSIX OSes. All Arduino hardware and device specific code has been moved to `hardware.h`. In addition to it, there is `wifisettings.h`. This is under development. 
+You use the file `IoTBasic/IotBasic.ino` and import it to the Arduino IDE. The file is strictly identical to basic.c. In addition to this there are three more files. `basic.h` is the standard header file. It is identical to the `basic.h` of the POSIX OSes. All Arduino hardware and device specific code has been moved to `hardware-arduino.h`. In addition to it, there is `wifisettings.h`. This is under development. 
 
 ## Language features
 
-The language feature section of the code in `basic.c` or `TinybasicArduino/TinybasicArduino.ino` looks like this
+The language feature section of the code in `basic.c` or `IoTBasic/IoTBasic.ino` looks like this
 
 `#define HASAPPLE1`
 
@@ -235,7 +243,7 @@ Please ignore the warning of the IDE on low memory for local variables. As most 
 
 ### Maximum BASIC memory
 
-Theoretical maximum memory is 64 kB if address_t is defined as a 16 bit quantity. Defining address type as a 32 bit quantity increases this into the MB range. This has never been tested.
+Theoretical maximum memory is 64 kB if address_t is defined as a 16 bit quantity. Defining address type as a 32 bit quantity increases this into the MB range. 
 
 ## Program memory
 
