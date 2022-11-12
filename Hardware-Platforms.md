@@ -110,15 +110,19 @@ https://wiki.seeedstudio.com/Seeeduino-XIAO/
 
 The genuine Raspberry PI Pico is a great and powerful board for standalone computers.
 
+![Raspberry Pi Pico](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5704.png)
 
-
+It has a lot of memory, is fast and many I/O pins. Fully supported with BASIC:
 
 ## Non Arduino AVR systems
 
-A few of the 
+A few of the very useful AVR controllers never made it into Arduino board. One has to build ones own board for them. A 644 is a great chip as it has 64kB flash and 4kB of RAM. Ideal for BASIC. 
+
+Low energy board can be build with it:
 
 ![AVR do it yourself board](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5701.png)
 
+BASIC supports AVR644 and AVR1284 with these boards.
 
 
 ## Not yet supported but in preparation
