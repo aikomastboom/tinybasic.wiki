@@ -4,7 +4,9 @@ Originally the program came in one source file basic.c. There were no headers an
 
 The 1.3 beta I am currently preparing and that is now in the repo comes as `basic.c`, `basic.h` and `hardware-arduino.h` or `hardware-posix.h`. These files can be compiled with gcc or the Arduino IDE. No makefile is supplied.
 
-On a Raspberry you want to set #define RASPPI and compile with gcc basic.c -lm -lwiringPi.
+On a Raspberry you want to set #define RASPPI and compile with 
+
+`gcc basic.c -lm -lwiringPi`
 
 On other Linuxes gcc basic.c -lm will do.
 
