@@ -54,18 +54,33 @@ Supports LittleFS now for an internal filesystem with BASIC. Wifi and MQTT suppo
 
 ## ESP8266 and ESP32
 
-The Chinese competition to the Arduino boards. Fast, low cost. Sometimes tricky to use but with a lot of possibilities. Endless hardware variants avaiable
+The Chinese competition to the Arduino boards. Fast, low cost. Sometimes tricky to use but with a lot of possibilities. Endless hardware variants available. On all ESP boards SPIFFs and Wifi are fully supported. SLEEP works as well. They are ideal to build sensor devices or small standalone computers.
 
-**ESP8266 and ESP 32 boards**
-SPIFFS fully supported, Wifi support included.
+**ESP8266 NodeMCU**
 
 ![ESP8266 Module](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4214.png?raw=true)
 
+These boards are very popular and only cost a few Euros. They can be mounted on breadboards or other prototype boards.
+
+**Wemos D1 R1**
+
+These boards with a UNO form factor are also really cheap and very useful. They are not really compatible with UNOs and can't be used with many shields.
+
+![Wemos D1 board](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4212.png)
+
+Read this tutorial to see what can be done with BASIC and one of these boards: https://create.arduino.cc/projecthub/sl001/the-10-euro-iot-computer-with-esp-8266-e93681
+
+**ESP32 Wroom and C3**
+
 ![ESP32 Dev Board](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4501.png)
+
+both variants of ESP32 modules are supported. In addition to this, the interpreter also runs on Espduino modules which are similar to UNOs again.
+
+**ESP01**
 
 ![ESP01 ](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4499.png)
 
-Depending on the memory of the board and the features activated up to 64 kB of memory is possible. I tested on ESP01, NodeMCU ESP8266 board, Wemos boards and the newer ESP32 modules. 
+Depending on the memory of the board and the features activated up to 64 kB of memory is possible. I tested on ESP01 in the 8266 and ESP32 variant as sensor boards.
 
 **TTGO ESP32 with VGA and PS/2**
 
@@ -75,13 +90,13 @@ Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=10
 
 Needs ESP32 compiler core 1.0.x - the new 2.0.2 has changed a lot and the current fabgl is no longer compiling with it.
 
-60kB of BASIC memory without Wifi, with Wifi, MQTT and SD 48 kB of BASIC memory.
+64kB of BASIC memory without Wifi.
 
-With Wifi the system cannot be stably powered any more from a standard USB port. It will crash periodically through the brownout detection mechanism. Use a sufficiently powerful external power source instead.
+With Wifi the system cannot be stably powered any more from a standard USB port. It will crash periodically through the brownout detection mechanism. Use a sufficiently powerful external power source instead. Memory management is broken. Only small BASIC memories of 8kB are currently supported with the full VGA resolution.
 
 ![VGA ESP32 system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4403.png)
 
-## Seeed Studio hardware 
+##Seeed Studio hardware 
 
 **Seeeduino Xiao** 24 kB of BASIC memory
 
