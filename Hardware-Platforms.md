@@ -18,6 +18,8 @@ For the LCD shield the standard Arduino Liquidcrystal library is used.  (https:/
 
 Larduino with a LTG8F328P Chip aka WEMOS XI aka other names: These boards have no real EEPROM. They use a flash EEPROM emulation. Supported now as well, PICOSERIAL does not work on them. 
 
+![Nano Clone](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5705.png)
+
 All the UNO and Nano based board work really well and are fun to use with BASIC.
 
 **Nano Every** 4 kB of BASIC memory.
