@@ -96,7 +96,7 @@ With Wifi the system cannot be stably powered any more from a standard USB port.
 
 ![VGA ESP32 system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4403.png)
 
-##Seeed Studio hardware 
+## Seeed Studio hardware 
 
 **Seeeduino Xiao** 24 kB of BASIC memory
 
@@ -111,6 +111,13 @@ https://wiki.seeedstudio.com/Seeeduino-XIAO/
 The genuine Raspberry PI Pico is a great and powerful board for standalone computers.
 
 
+
+
+## Non Arduino AVR systems
+
+A few of the 
+
+![AVR do it yourself board](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5701.png)
 
 
 
