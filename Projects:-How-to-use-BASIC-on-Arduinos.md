@@ -1,12 +1,12 @@
+## Projects and Tutorials 
+
+I wrote a number of tutorials on how to use BASIC on an Arduino. They build on one another and feature certain aspects of the BASIC interpreter and the devices it can be used on. All of them are published on arduino.cc and instructables. 
+
 ## Step 1: Getting Started with BASIC
 
-You will need
+For this tutorial you need any simple Arduino device, a USB cable and the Arduino IDE.
 
-* any Arduino you still have in your box - an Uno or a Mega.
-* a USB Cable to connect it to your computer
-* the working Arduino IDE on your computer
-
-![Getting started - any Arduino and a cable](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4089.png?raw=true)
+![Mega](https://raw.githubusercontent.com/slviajero/tinybasic/6ef44566d239164623c7a466bda206f7b86b75a6/docs/img/IMG_4210.png)
 
 In the tutorial [https://create.arduino.cc/projecthub/sl001/basic-on-arduinos-5b4e24](https://create.arduino.cc/projecthub/sl001/basic-on-arduinos-5b4e24) you will learn how to install BASIC on Arduinos and how to use it.
 
