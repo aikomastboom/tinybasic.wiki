@@ -16,7 +16,7 @@ The tutorial also shows how to connect and use a display with BASIC. A standard 
 
 ## Step 3: Build a standalone computer resembling the Rockwell AIM 65
 
-### The story
+BASIC can be used to build standalone computers just like the home computers of the 70s and 80s.
 
 The Rockwell AIM 65 was one of the early 6502 based computers of the 70s. It had a 20 character display, a little thermo printer and a fairly big keyboard. Standard memory was 1k or 4k. More details can be found [on the "old computers" page.](http://oldcomputers.net/AIM-65.html) A lot of software was available on ROM. I never had an AIM 65 but I always liked the barebone look of it:
 
