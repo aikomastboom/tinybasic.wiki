@@ -130,6 +130,8 @@ Bare bone board with AVR128 are ideal for BASIC. Many pins and enough memory.
 
 ![AVR bare bone board](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5638.png)
 
+Use the Mighty core (https://github.com/MCUdude/MightyCore) and Mega core (https://github.com/MCUdude/MegaCore) with these systems
+
 ## Not yet supported but in preparation
 
 **STM32F4VE**
