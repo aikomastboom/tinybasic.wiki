@@ -10,6 +10,8 @@ For this tutorial you need any simple Arduino device, a USB cable and the Arduin
 
 In the tutorial [https://create.arduino.cc/projecthub/sl001/basic-on-arduinos-5b4e24](https://create.arduino.cc/projecthub/sl001/basic-on-arduinos-5b4e24) you will learn how to install BASIC on Arduinos and how to use it. 
 
+A plain Arduino will be able to do most of the things you can do with C++. Many of the Arduino standard examples have been ported to BASIC
+
 The tutorial also shows how to connect and use a display with BASIC. A standard LCD 16*2 shield with buttons will be used for that.
 
 ![The UNO and the shield](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4211.png?raw=true)
@@ -107,4 +109,12 @@ The end result will be able to do this
 
 Please go to [https://www.instructables.com/A-VGA-Computer-Based-on-ESP32-and-FabGL-With-Sound/](https://www.instructables.com/A-VGA-Computer-Based-on-ESP32-and-FabGL-With-Sound/) to learn how to build this computer.
 
+## Build a computer with a small display 
 
+This project is based on an Arduino RP2040 connect. It can go to the internet, drive a small display and has an SD card as mass storage.
+
+![The small box](https://hackster.imgix.net/uploads/attachments/1504575/_4I1OaUEBg4.blob?auto=compress%2Cformat&w=900&h=675&fit=min)
+
+This computer is an ideal lab system. I use it to test and debug circuits. 
+
+Read the tutorial in arduino.cc if you want to build this computer: https://create.arduino.cc/projecthub/sl001/arduino-rp2040-standalone-iot-computer-running-basic-433144.
