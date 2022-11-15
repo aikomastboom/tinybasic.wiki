@@ -14,6 +14,8 @@ The tutorial also shows how to connect and use a display with BASIC. A standard 
 
 ![The UNO and the shield](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4211.png?raw=true)
 
+![Hello World](https://raw.githubusercontent.com/slviajero/tinybasic/c708a712dd2c7ad8d4eee6a76d548a5cb9ee307d/docs/img/IMG_5003.png)
+
 ## Build a standalone computer resembling the Rockwell AIM 65
 
 BASIC can be used to build standalone computers just like the home computers of the 70s and 80s.
@@ -39,8 +41,6 @@ Prototypes look like this.
 ![Playing with displays and keyboards](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_3846.png?raw=true)
 
 Read the tutorial [https://create.arduino.cc/projecthub/sl001/aim65-lookalike-computer-from-scratch-8d94d6](https://create.arduino.cc/projecthub/sl001/aim65-lookalike-computer-from-scratch-8d94d6) for this step.
-
-![Hello World](https://raw.githubusercontent.com/slviajero/tinybasic/c708a712dd2c7ad8d4eee6a76d548a5cb9ee307d/docs/img/IMG_5003.png)
 
 ## Build a Arduino DUE based standalone 80s style home computer
 
