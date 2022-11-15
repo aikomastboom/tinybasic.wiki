@@ -8,22 +8,11 @@ For this tutorial you need any simple Arduino device, a USB cable and the Arduin
 
 ![Mega](https://raw.githubusercontent.com/slviajero/tinybasic/6ef44566d239164623c7a466bda206f7b86b75a6/docs/img/IMG_4210.png)
 
-In the tutorial [https://create.arduino.cc/projecthub/sl001/basic-on-arduinos-5b4e24](https://create.arduino.cc/projecthub/sl001/basic-on-arduinos-5b4e24) you will learn how to install BASIC on Arduinos and how to use it.
+In the tutorial [https://create.arduino.cc/projecthub/sl001/basic-on-arduinos-5b4e24](https://create.arduino.cc/projecthub/sl001/basic-on-arduinos-5b4e24) you will learn how to install BASIC on Arduinos and how to use it. 
 
-## Step 2: How to use a display on a BASIC Arduino
-
-You will need for this step
-
-* an Arduino UNO or MEGA
-* a standard LCD 16*2 shield with buttons, mine is from [SainSmart](https://www.sainsmart.com/products/1602-lcd-module-v3-display-with-keypad) 
-* a USB Cable to connect it to your computer
-* the working Arduino IDE on your computer
-* the Arduino LiquidCrystal library https://www.arduino.cc/en/Reference/LiquidCrystal
+The tutorial also shows how to connect and use a display with BASIC. A standard LCD 16*2 shield with buttons will be used for that.
 
 ![The UNO and the shield](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4211.png?raw=true)
-
-The tutorial [https://create.arduino.cc/projecthub/sl001/basic-on-arduinos-5b4e24](https://create.arduino.cc/projecthub/sl001/basic-on-arduinos-5b4e24) explains how use a display on a BASIC computer. 
-
 
 ## Step 3: Build a standalone computer resembling the Rockwell AIM 65
 
