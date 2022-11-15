@@ -2,7 +2,7 @@
 
 I wrote a number of tutorials on how to use BASIC on an Arduino. They build on one another and feature certain aspects of the BASIC interpreter and the devices it can be used on. All of them are published on arduino.cc and instructables. 
 
-## Step 1: Getting Started with BASIC
+## Getting Started with BASIC
 
 For this tutorial you need any simple Arduino device, a USB cable and the Arduino IDE.
 
@@ -14,7 +14,7 @@ The tutorial also shows how to connect and use a display with BASIC. A standard 
 
 ![The UNO and the shield](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4211.png?raw=true)
 
-## Step 3: Build a standalone computer resembling the Rockwell AIM 65
+## Build a standalone computer resembling the Rockwell AIM 65
 
 BASIC can be used to build standalone computers just like the home computers of the 70s and 80s.
 
@@ -40,7 +40,7 @@ Prototypes look like this.
 
 Read the tutorial [https://create.arduino.cc/projecthub/sl001/aim65-lookalike-computer-from-scratch-8d94d6](https://create.arduino.cc/projecthub/sl001/aim65-lookalike-computer-from-scratch-8d94d6) for this step.
 
-## Step 4: Build a Arduino DUE based standalone 80s style home computer
+## Build a Arduino DUE based standalone 80s style home computer
 
 ![DUE Standalone system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4228.png?raw=true)
 
@@ -58,7 +58,7 @@ You need for this step
 
 Read the tutorial [https://create.arduino.cc/projecthub/sl001/homecomputer-from-scratch-a04fb9](https://create.arduino.cc/projecthub/sl001/homecomputer-from-scratch-a04fb9) to understand how to build this computer.
 
-## Step 5: Build an ESP8266 based IoT computer (for less then 10 Euros)
+## Build an ESP8266 based IoT computer (for less then 10 Euros)
 
 This project is about building a small IoT computer running with BASIC with low cost components. There is a lot of powerful hardware on the market that can be used for it. Integrating them properly can get a lot of compute power for almost no money. 
 
@@ -83,7 +83,7 @@ Optionally an I2C LCD display.
 
 Read the tutorial [https://create.arduino.cc/projecthub/sl001/the-10-euro-iot-computer-with-esp-8266-e93681](https://create.arduino.cc/projecthub/sl001/the-10-euro-iot-computer-with-esp-8266-e93681) for this project.
 
-## Step 6: Build a VGA capable computer on ESP32 
+## Build a VGA capable computer on ESP32 
 
 One of the most interesting little hardware devices currently on the market is the TTGO ESP32 VGA board. It has two PS2 connectors for a mouse and a keyboard, a VGA connector and a haedphone jack. Two GPIO pins are still usable and the SPI interface is available to connect further peripherals. 
 
