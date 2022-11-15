@@ -1,4 +1,5 @@
 ## The idea
+
 This is my attempt to create a BASIC interpreter from scratch using minimal memory and hardware resources. The project was inspired by Steve Wozniak's statement that the Apple 1 basic interpreter was the biggest challenge in his professional life. Bill Gates also had started his career and created his fortune by writing a BASIC interpreter for the Altair microcomputer. 
 
 The program is written in C. C stack use is kept minimal in the core code. The interpreter uses a set of global variables, an own stack and a static memory array to emulate the low memory environment of the early microcomputers.
@@ -7,13 +8,7 @@ Arithmetic is 16 bit integer by default on AVR, 32 bit on ESP and RP2040. It can
 
 The interpreted can be compiled with standard gcc on almost any architecture or in the Arduino IDE.
 
-See also:
-- https://en.wikipedia.org/wiki/Recursive_descent_parser
-- https://rosettacode.org/wiki/BNF_Grammar
-- https://en.wikipedia.org/wiki/Tiny_BASIC
-- https://github.com/slviajero/tinybasic/wiki/Unforgotten:-Palo-Alto-BASIC
-- https://github.com/slviajero/tinybasic/wiki/The-original-Apple-1-BASIC-manual
-- https://github.com/slviajero/tinybasic/blob/main/misc/ECMA-55_1st_edition_january_1978.pdf
+Read the manual for further infos https://github.com/slviajero/tinybasic/blob/main/MANUAL.md
 
 ## Language features in a nutshell
 
@@ -90,4 +85,13 @@ There is no exponentiation operator `^` this is replaced by the POW() function. 
 
 No garbage collector or any other time consuming background tasks are implemented in BASIC. This makes it very stable. Timing is near real time capable on AVR as well as on ESP. 
 
+## For further reading 
+
+See also:
+- https://en.wikipedia.org/wiki/Recursive_descent_parser
+- https://rosettacode.org/wiki/BNF_Grammar
+- https://en.wikipedia.org/wiki/Tiny_BASIC
+- https://github.com/slviajero/tinybasic/wiki/Unforgotten:-Palo-Alto-BASIC
+- https://github.com/slviajero/tinybasic/wiki/The-original-Apple-1-BASIC-manual
+- https://github.com/slviajero/tinybasic/blob/main/misc/ECMA-55_1st_edition_january_1978.pdf
 
