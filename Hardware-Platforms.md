@@ -114,7 +114,7 @@ The genuine Raspberry PI Pico is a great and powerful board for standalone compu
 
 ![Raspberry Pi Pico](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5704.png)
 
-It has a lot of memory, is fast and many I/O pins. Fully supported with BASIC:
+It has a lot of memory, is fast and many I/O pins. Fully supported with BASIC with the genuine Raspberry PI Pico core. 
 
 ## Non Arduino AVR systems
 
