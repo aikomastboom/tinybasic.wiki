@@ -101,6 +101,10 @@ You need for this
 * a small SD card
 * the FabGL library from https://github.com/fdivitto/FabGL
 
+The end result will be able to do this
+
+![VGA Screen](https://hackster.imgix.net/uploads/attachments/1515131/_PJHTrYaxTK.blob?auto=compress%2Cformat&w=900&h=675&fit=min)
+
 Please go to [https://www.instructables.com/A-VGA-Computer-Based-on-ESP32-and-FabGL-With-Sound/](https://www.instructables.com/A-VGA-Computer-Based-on-ESP32-and-FabGL-With-Sound/) to learn how to build this computer.
 
 
