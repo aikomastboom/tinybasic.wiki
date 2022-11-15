@@ -40,6 +40,8 @@ Prototypes look like this.
 
 Read the tutorial [https://create.arduino.cc/projecthub/sl001/aim65-lookalike-computer-from-scratch-8d94d6](https://create.arduino.cc/projecthub/sl001/aim65-lookalike-computer-from-scratch-8d94d6) for this step.
 
+![Hello World](https://raw.githubusercontent.com/slviajero/tinybasic/c708a712dd2c7ad8d4eee6a76d548a5cb9ee307d/docs/img/IMG_5003.png)
+
 ## Build a Arduino DUE based standalone 80s style home computer
 
 ![DUE Standalone system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4228.png?raw=true)
