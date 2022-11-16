@@ -36,8 +36,13 @@ Delay is using the Arduino delay functions directly handing through the BASIC va
 
 PULSEIN is a wrapper of the [pulseIn()](https://www.arduino.cc/reference/en/language/functions/advanced-io/pulsein/) function of the Arduino libraries. The time parameter for the timeout is specified in milliseconds (unlike the Arduino function which uses microseconds). The duration is returned in units of 10 microseconds, limiting the resolution of ultrasonic pulses to 0,3cm. The maximum pulse length that can be measured with PULSEIN is 3 seconds. Longer pulses need to be implemented using MILLIS.
 
+## MAP
 
+The MAP function is mainly useful on Integer BASIC variants. 
 
+U=MAP(V, A, B, C, D)
+
+converts the value V in the range between A and B linearly to a value U in the range C and D. Long arithmetic is used for this to overcome the restriction of 16 bit integers. Also on floating point systems all numbers are cast to long.
 
 
 
