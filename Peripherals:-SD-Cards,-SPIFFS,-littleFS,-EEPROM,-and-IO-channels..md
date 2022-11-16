@@ -1,8 +1,12 @@
 ## Mac, Linux, Windows, and MSDOS
 
-On a Mac, Linux, Windows and MSDOS the commands LOAD and SAVE work on the filesystem. They store a file and load it. All files are always stored as ASCII files. Loading is done by calling the `storeline()` command used for adding new lines. It is essentially like typing in lines by hand. If you have an existing program in memory the loaded one is merged line by line. You need to clear the memory using "NEW" if a new program is to be loaded. If LOAD is called in a program, it clears the old program, loads the new one and then continues execution at the first line of the new program.
+On a Mac, Linux, Windows and MSDOS the commands LOAD and SAVE work on the filesystem. They store a file and load it. All files are always stored as ASCII files. Loadingis essentially like typing in lines by hand. If you have an existing program in memory the loaded one is merged line by line. You need to clear the memory using "NEW" if a new program is to be loaded. If LOAD is called in a program, it clears the old program, loads the new one and then continues execution at the first line of the new program.
 
-## Internal EEPROM file storage
+All the file I/O commands like OPEN, CLOSE, and DELETE work on the filesystem. 
+
+There is no support for directories or directory changing. BASIC always stays in the directory it has been started in.
+
+## Internal EEPROM file storage 
 
 If you compile with ARDUINOEEPROM the EEPROM can be used as a file storage. SAVE "!" deposits your program in the EEPROM if there is enough space. LOAD "!" reloads it. With the command SET 1,1 you can activate EEPROM autorun. A program stored in the EEPROM is started automatically after starting the Arduino. SET 1,0 switches off autorun. SET 1, 255 removes the program flag. The EEPROM cannot be loaded any more. The information needed for this logic is stored in the header bytes of the EEPROM. Currently the header size is 3. Don't change these bytes with PEEK and POKE unless you understand what you are doing. 
 
@@ -12,15 +16,11 @@ On Arduinos without mass storage, load and save can be used without a parameter.
 
 ## EEPROM dummy 
 
-POSIX like OSes like Mac, Linux, and MINGW have an EEPROM dummy. It simulates a 1024 bytes EEPROM like on an Arduino UNO. This is controlled by the parameter EEPROMSIZE in basic.h. EPS8266 and ESP32 also have an EEPROM dummy. Maximum size would be 4096 bytes but it is set to 1024 bytes like the POSIX EEPROM dummy. 
+POSIX like OSes like Mac, Linux, and Windows/MINGW have an EEPROM dummy. It simulates a 1024 bytes EEPROM like on an Arduino UNO. This is controlled by the parameter EEPROMSIZE in basic.h. EPS8266 and ESP32 also have an EEPROM dummy. Maximum size would be 4096 bytes but it is set to 1024 bytes like the POSIX EEPROM dummy. 
+
+ESP8266 and ESP32 controllers also offer an EEPROM support although they have no build in EEPROM. The standard ESP EEPROM emulation is used for it.
 
 The EEPROM dummy is written to flash or disk after and END, STOP, SLEEP or CALL 0 statement. 
-
-## External EEPROM Filesystem
-
-Storing data on the internal EEPROM works for small systems but the size of the EEPROM is limited and the storage cannot be replaced like for SD cards. For smaller microcontrollers with limited EEPROM space like the Nano Every a different solution is needed. SD card file systems use a lot of memory as internal buffers are needed to store the 512 byte block sizes of the SD card.
-
-BASIC supports my EEPROM filesystem [EEPROM Filesystem](https://github.com/slviajero/EepromFS). Compile the code with `#define ARDUINOEFS` in the hardware section. Make sure that you set the I2C address and the EEPROM size in the respective definitions. The EEPROM FS partitions an external EEPROM in chunks of equal size called slots. Programs and files can be stored in these slots. 
 
 ## External EEPROMS as a simple file storage
 
@@ -32,6 +32,12 @@ Autorunable EEPROM modules can be used to extend the program storage of small Ar
 
 EEPROM modules are interchangeable between different platforms as long as number_t and address_t have the same size. The EEPROM stores all numbers in tokenised form and the representation of them depends on these types. 
 
+## External EEPROMS as a file system.
+
+Storing data on the internal EEPROM works for small systems but the size of the EEPROM is limited and the storage cannot be replaced like for SD cards. For smaller microcontrollers with limited EEPROM space like the Nano Every a different solution is needed. SD card file systems use a lot of memory as internal buffers are needed to store the 512 byte block sizes of the SD card.
+
+BASIC supports my EEPROM filesystem [EEPROM Filesystem](https://github.com/slviajero/EepromFS). Compile the code with `#define ARDUINOEFS` in the hardware section. Make sure that you set the I2C address and the EEPROM size in the respective definitions. The EEPROM FS partitions an external EEPROM in chunks of equal size called slots. Programs and files can be stored in these slots. 
+
 I wrote a tutorial on EEPROM use in general at [Arduino.cc](https://create.arduino.cc/projecthub/sl001/use-i2c-eeproms-as-a-file-system-on-an-arduino-c8f2a2) with the focus on EFS. Some info on schematics is also there.
 
 ## SD cards
@@ -40,7 +46,11 @@ If you compile with ARDUINOSD the SD library is loaded. This costs 12 kB of PROG
 
 ## ESPSPIFFS 
 
-On ESP SPIFFS is supported for the internal filesystem. The microcontroller has to be prepared and preformated. AZ Delivery has written a nice blog post on this ([AZ-Delivery, SPIFFS](https://www.az-delivery.de/en/blogs/azdelivery-blog-fur-arduino-und-raspberry-pi/esp8266-spiffs-dateisystem)). All filesystem commands work on the internal flash after compiling the interpreter with the flags `#define ESPSPIFFS`. 
+On ESP SPIFFS is supported for the internal filesystem. All filesystem commands work on the internal flash after compiling the interpreter with the flags `#define ESPSPIFFS`. 
+
+The FDISK command has to be used on a new microcontroller to format the flash. FDISK erases the flash and creates a new filesystem.
+
+The use of ESPSPIFFS has to be configured at upload of BASIC in the Arduino IDE. 
 
 ## RP2040LITTLEFS
 
@@ -48,13 +58,15 @@ Support for LittleFS on RP2040 is added using the LittleFS POSIX API. All BASIC 
 
 ## Autoexec on Arduino and ESP
 
-Any system with a file storage has autorun now. The file `autoexec.bas` is automatically executed after start of the system. 
+Any system with a file storage has autorun now. The file `autoexec.bas` is automatically executed after start of the system. An autoexec program can be interrupted with '#'.
 
 ## File I/O 
 
 Basic file I/O is implemented. `OPEN "filename", 0` opens a file for reading, OPEN `"filename", 1` opens for writing and OPEN `"filename", 2` for append. `CLOSE 0`, `CLOSE 1` and CLOSE `2` closes the respective file. To write to a file the modifier `&16` has to be set in a print command. `PRINT &16, "hello world"` writes to a file. `INPUT &16, A$` reads from a file. There can be only one file open for read and one file for write/append at the same time. Opening an new file flushes the file and closes it. 
 
 File I/O status can be checked by reading the special variable @S. If @S is 0 the operation was successful, any other value indicates an exception. @S has to be reset by the program. It stays different from 0 after an exception until @S=0 is set. Typical conditions are EOF which leads to @S=1. 
+
+Only one file can be open for read and for write/append at the same time. 
 
 ## I/O channels 
 
@@ -77,4 +89,6 @@ BASIC has output stream numbers to steer the input and output of characters. Cur
 &16: File I/O
 
 The I/O channels are the BASIC version of the stream class. For all channels the function AVAIL() in BASIC corresponds to the available() function in C++. 
+
+Please consult the manual for details in I/O channels in BASIC: https://github.com/slviajero/tinybasic/blob/main/MANUAL.md
 
