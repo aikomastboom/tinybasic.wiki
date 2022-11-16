@@ -78,6 +78,8 @@ Standalone computers with graphics capabilities can be build with it
 
 VGA output is currently supported with the FabGL library with ESP32 hardware. Read here for more: [VGA BASIC Computer](https://github.com/slviajero/tinybasic/wiki/Projects:-5.-A-VGA-computer-based-on-ESP32-and-FabGL) 
 
+![Mandelbrot2](https://hackster.imgix.net/uploads/attachments/1515131/_PJHTrYaxTK.blob?auto=compress%2Cformat&w=900&h=675&fit=min)
+
 ## The generic display driver code
 
 All display modules use a generic display driver code. It handles scrolling and buffering. It needs some functions and variables defined for the specific hardware. As an example the code for a TFT is used. There is a hardware depended part of the code between `#ifdef ARDUINOTFT` and 
