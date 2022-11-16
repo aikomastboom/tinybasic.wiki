@@ -16,11 +16,11 @@ Look at these project pages for standalone systems with keyboard support: [https
 
 ## ZX81 Keyboard
 
-Alternatively a ZX81 keyboard can be used. 
+Alternatively a ZX81 keyboard can be used. It uses 13 pins for the rows and columns. 
 
+![ZX81 Keyboard](https://hackster.imgix.net/uploads/attachments/1512911/_Kau98wFHg9.blob?auto=compress%2Cformat&w=900&h=675&fit=min)
 
-
-
+My ZX81 keyboard library (https://github.com/slviajero/ZX81Keyboard) is needed for it and the macro ARDUINOZX81KBD has to be defined at compile time.
 
 ## On keyboard libraries
 
@@ -28,4 +28,6 @@ The basis for this work is Paul Stoffregen's PS2 keyboard library. It doesn't su
 
 * My fork of it with ESP8266 support and keyboard peek(): https://github.com/slviajero/PS2Keyboard
 * Original library: https://github.com/PaulStoffregen/PS2Keyboard
+* The ZX81 keyboard library: https://github.com/slviajero/ZX81Keyboard
+
 
