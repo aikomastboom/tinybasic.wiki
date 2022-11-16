@@ -28,10 +28,17 @@ The old time BASIC interpreters where standalone OSes for the hime computer. The
 
 IoT BASIC has a number of device drivers to build standalone systems.
 
-Storage can be SD cards, ESPSPIFFS, Litt
+Storage can be SD cards, ESPSPIFFS, Littlefs are supported as mass storage devices. 
 
+A number of displays from small to big can be connected. VGA output is available on ESP32.
 
+Keyboards and keypads are supported directly. 
 
+Ethernet and Wifi are supported as network protocols to send MQTT messages.
+
+One main difference to other BASIC interpreters on the Arduino platform is this device support. IoT BASIC is not only a BASIC interpreter. It has many build in capabilities that make development of little applications easy and fast. 
+
+The interpreter and device layer can be extended as they are modular.
 
 Introduction articles in this Wiki
 - [Language features explained briefly](https://github.com/slviajero/tinybasic/wiki/All-the-things-you-need-to-know-in-a-nutshell) 
