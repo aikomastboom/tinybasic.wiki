@@ -22,6 +22,17 @@ An Arduino based standalone computer using this BASIC interpreter:
 
 ![DUE based standalone system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4228.png?raw=true)
 
+# OS like features
+
+The old time BASIC interpreters where standalone OSes for the hime computer. They handled the hardware and made the computer usable for beginners. 
+
+IoT BASIC has a number of device drivers to build standalone systems.
+
+Storage can be SD cards, ESPSPIFFS, Litt
+
+
+
+
 Introduction articles in this Wiki
 - [Language features explained briefly](https://github.com/slviajero/tinybasic/wiki/All-the-things-you-need-to-know-in-a-nutshell) 
 - [Hardware platforms for BASIC](https://github.com/slviajero/tinybasic/wiki/Hardware-Platforms) 
