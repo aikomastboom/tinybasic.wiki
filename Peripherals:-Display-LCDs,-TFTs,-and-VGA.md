@@ -1,3 +1,20 @@
+## A word on displays
+
+There is a large number of displays for Arduino on the market. The most complex part of the BASIC interpreters hardware layer deals with accessing displays. A unified display driver handles display access. It has an optional display buffer to enable software scrolling and a VT52 terminal emulation.
+
+Graphics displays can be used with a set of graphics calls. Color support includes VGA and RGB colors. This is work in progress. 
+
+On ESP32 a VGA option using FabGL is available.
+
+The following display types are currently supported by BASIC
+- Text LCD based LCD shields
+- Text LCDs from 2x16 and 4x20 with parallel and I2C interfaces
+- ILI9486 480x320 parallel TFTs with the MCUFRIEND graph library
+- ILI9488 480x320 SPI based displays with the ug2 library
+- SD1963 TFTs with up to 800x600 pixels. This display uses utft.
+- Nokia 5110 displays with SPI.
+- OLEDS like 1306.
+
 ## Connecting an LCD module
 
 LCD modules come in various shapes. The 16 character, 2 lines shield is found frequently ([16x2 LCD shield ](https://create.arduino.cc/projecthub/electropeak/using-1602-lcd-keypad-shield-w-arduino-w-examples-e02d95)). The definition LCDSHIELD activates the code for shields. The buttons of the standard LCD shields are accessed reading analog input 14. This corresponds to A0 in the Arduino IDE. This shield works nicely with BASIC as an device for displaying data and for code that is autorun from the EEPROM.
