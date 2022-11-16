@@ -28,7 +28,7 @@ Arduino SAMD supports native USB. An experimental ESB keyboard feature was added
 
 ![USB Keyboard](https://hackster.imgix.net/uploads/attachments/1514222/img_5633_d6IGMbKS97.jpeg?auto=compress%2Cformat&w=1280&h=960&fit=max)
 
-
+To use the USB keyboard, compile with the macro ARDUINOUSBKBD activated. 
 
 ## On keyboard libraries
 
