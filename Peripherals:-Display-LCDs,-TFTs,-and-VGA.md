@@ -19,8 +19,12 @@ The following display types are currently supported by BASIC
 
 LCD modules come in various shapes. The 16 character, 2 lines shield is found frequently ([16x2 LCD shield ](https://create.arduino.cc/projecthub/electropeak/using-1602-lcd-keypad-shield-w-arduino-w-examples-e02d95)). The definition LCDSHIELD activates the code for shields. The buttons of the standard LCD shields are accessed reading analog input 14. This corresponds to A0 in the Arduino IDE. This shield works nicely with BASIC as an device for displaying data and for code that is autorun from the EEPROM.
 
+![Shield test](https://raw.githubusercontent.com/slviajero/tinybasic/f1891966d5b1857c24a1e7b68c40f72e26478ab0/docs/img/IMG_4271.png)
+
 Well suited for the use with BASIC as a standalone computer are the 20x4 modules [(LCD tutorial)](https://www.instructables.com/Interfacing-20x4-LCD-with-Arduino/). I used one of these modules to build a AIM 65 clone computer (http://www.obsoletecomputermuseum.org/aim65/). 
 Both serial I2C display and a directly connected model are supported. The definition ARDUINOLCDI2C activates the I2C code. 
+
+![Hello on 20x4](https://raw.githubusercontent.com/slviajero/tinybasic/794b13ea541aef8afd6c34efe13972762d03b3d6/docs/img/IMG_4494.png)
 
 Libraries used here are the standard Arduino LiquidCrystal.h for directly attached displays like the shield and Wire.h with LiquidCrystal_I2C.h for the I2C modules. 
 
