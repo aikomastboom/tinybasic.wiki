@@ -1,6 +1,8 @@
 Stefan's BASIC implements the full language definitions of the legendary  [Palo Alto BASIC](https://github.com/slviajero/tinybasic/wiki/Unforgotten---Dr.-Wang's-Palo-Alto-BASIC) from 1976 Dr. Dobbs Magazine and the full [Apple Integer BASIC ](https://github.com/slviajero/tinybasic/wiki/The-original-Apple-1-BASIC-manual). Features of [Microsoft BASIC ](https://github.com/slviajero/tinybasic/blob/main/docs/AltairBasic_1275.pdf) were added where it made sense. Most of the Dartmouth language set plus some additional add ons have been implemented. Some [ECMA Basic](https://github.com/slviajero/tinybasic/blob/main/docs/ECMA-55_1st_edition_january_1978.pdf) features made it into the code. 
 
-The interpreter now is structured in language sets that can be compiled in step by step. 
+The interpreter now is structured in language sets that can be compiled in individually on top of the Palo Alto core.
+
+Please consult the [full manual](https://github.com/slviajero/tinybasic/blob/main/MANUAL.md) for the documentation of the language.
 
 ## Palo Alto BASIC Language set:
 
