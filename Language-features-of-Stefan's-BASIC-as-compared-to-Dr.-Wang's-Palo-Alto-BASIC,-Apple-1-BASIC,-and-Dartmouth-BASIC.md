@@ -1,6 +1,6 @@
-Stefan's BASIC implements the full language definitions of the legendary  [Palo Alto BASIC](https://github.com/slviajero/tinybasic/wiki/Unforgotten---Dr.-Wang's-Palo-Alto-BASIC) from 1976 Dr. Dobbs Magazine and the full [Apple Integer BASIC ](https://github.com/slviajero/tinybasic/wiki/The-original-Apple-1-BASIC-manual). 
+Stefan's BASIC implements the full language definitions of the legendary  [Palo Alto BASIC](https://github.com/slviajero/tinybasic/wiki/Unforgotten---Dr.-Wang's-Palo-Alto-BASIC) from 1976 Dr. Dobbs Magazine and the full [Apple Integer BASIC ](https://github.com/slviajero/tinybasic/wiki/The-original-Apple-1-BASIC-manual). Features of [Microsoft BASIC ](https://github.com/slviajero/tinybasic/blob/main/docs/AltairBasic_1275.pdf) were added where it made sense. Most of the Dartmouth language set plus some additional add ons have been implemented. Some [ECMA Basic](https://github.com/slviajero/tinybasic/blob/main/docs/ECMA-55_1st_edition_january_1978.pdf) features made it into the code. 
 
-The interpreter was originally intended just to have Palo Alto and Apple 1 BASIC features. It has grown since then. Most of the Dartmouth language set plus some additional add ons have been implemented. 
+The interpreter now is structured in language sets that can be compiled in step by step. 
 
 ## Palo Alto BASIC Language set:
 
@@ -12,7 +12,7 @@ NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, HIMEM, TAB, THEN, POKE, dynamic variable
 
 ## Stefan's add ons
 
-ELSE, SQR, MAP, DUMP, SAVE, LOAD, GET, PUT, SET, POW, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, PUSLEIN, PLAY, @E() EEPROM array, @$ string, INT, special variables @D(), @X, @Y for display access, @C as GET synonym for the default character stream, @S as error status. CONT to continue loops, BREAK to end them.
+ELSE, SQR, MAP, DUMP, SAVE, LOAD, GET, PUT, SET, POW, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, PUSLEIN, PLAY, MAP, @E() EEPROM array, @$ string, INT, special variables @D(), @X, @Y for display access, @C as GET synonym for the default character stream, @S as error status. @T$ and @T() for real time clock access. CONT to continue loops, BREAK to end them. 
 
 ## Floating point add ons
 
@@ -30,7 +30,7 @@ COLOR, PLOT, LINE, RECT, FRECT, CIRCLE, FCIRCLE
 
 ## DARKARTS add ons - things that don't really belong into a BASIC
 
-EVAL, MALLOC, FIND
+EVAL, MALLOC, FIND, CLR variable
 
 ## IoT addons 
 
