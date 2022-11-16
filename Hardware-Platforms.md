@@ -154,7 +154,7 @@ The hardware abstraction file `hardware-arduino.h` has become as big as the BASI
 
 ### Displays 
 
-Small LCD displays with and without I2C interface can be connected. 
+Small text based LCD displays with and without I2C interface can be connected. 
 
 The LCD shield is supported including the keypad. The standard Arduino parallel LCD library is used for this.
 
@@ -172,11 +172,19 @@ Larger TFT displays based on the SSD1963 are supported with full graphics.
 
 ![TFT](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4020.png)
 
-Nokia 5110 and small ILI9488 can be used. They are really low cost and offer graphics.
+SPI based displays like the Nokia 5110 and small ILI9488 can be used. They are really low cost and offer graphics.
+
+![Nokia5110](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4669.png)
+
+For the Nokia display there is a page mode in the graphics code. It allows drawing and printing into a page buffer and then transfer the data to the display. 
 
 ![ILI9488](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4663.png)
 
-![Nokia5110](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4669.png)
+The SPI based ILI948x displays are very common. A project with a display like this was published in [arduino.cc](https://create.arduino.cc/projecthub/sl001/arduino-rp2040-standalone-iot-computer-running-basic-433144).
+
+Parallel ILI9886 displays are also supported in the meantime. They are ideal with Arduino Mega256 controllers are they need a lot of pins. 
+
+![ILI9486](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5613.png?raw=true)
 
 ### Real Time Clocks
 
