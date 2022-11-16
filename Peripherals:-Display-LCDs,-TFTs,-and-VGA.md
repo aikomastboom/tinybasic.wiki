@@ -70,6 +70,10 @@ TFT code is included and tested for a 7 inch SSD1963 display with a TFT shield o
 
 ![TFT Display](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4020.png?raw=true)
 
+Standalone computers with graphics capabilities can be build with it
+
+![Mandelbrot](https://content.instructables.com/FAB/28FE/L87CNIAL/FAB28FEL87CNIAL.jpg?auto=webp&frame=1&width=600&height=1024&fit=bounds&md=ec1aadc3a2bc940aa81659dace4dad49)
+
 ## VGA output
 
 VGA output is currently supported with the FabGL library with ESP32 hardware. Read here for more: [VGA BASIC Computer](https://github.com/slviajero/tinybasic/wiki/Projects:-5.-A-VGA-computer-based-on-ESP32-and-FabGL) 
