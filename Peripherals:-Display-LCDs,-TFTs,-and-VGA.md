@@ -30,6 +30,21 @@ Libraries used here are the standard Arduino LiquidCrystal.h for directly attach
 
 ![Display prototype](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_3846.png?raw=true)
 
+## Small TFTs
+
+The two most common TFTs on the market are ILI9486 or ILI9488 based. They have either a parallel port or an SPI serial port. Many come with an SD card interface, some can process touch input. Unlike the small LCDs they support graphics and color. 
+
+
+
+
+
+A full features computer with an ILI9486 parallel port and ZX81 keyboard.
+
+![ILI standalone](https://raw.githubusercontent.com/slviajero/tinybasic/9899b46f389a670feb9653f0cdb1db30171655fd/docs/img/IMG_5613.png)
+
+
+
+
 ## OLEDS and NOKIA 5110 like displays
 
 These displays are also connected via I2C and fully supported including graphics. 
@@ -67,7 +82,6 @@ The small and really cheap ILI9488 are now also supported with full graphics.
 ## VGA output
 
 VGA output is currently supported with the FabGL library with ESP32 hardware. Read here for more: [VGA BASIC Computer](https://github.com/slviajero/tinybasic/wiki/Projects:-5.-A-VGA-computer-based-on-ESP32-and-FabGL) 
-
 
 ## The generic display driver code
 
