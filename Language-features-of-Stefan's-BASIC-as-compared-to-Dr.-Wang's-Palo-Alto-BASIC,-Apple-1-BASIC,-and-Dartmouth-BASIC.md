@@ -12,7 +12,11 @@ NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, HIMEM, TAB, THEN, POKE, dynamic variable
 
 ## Stefan's add ons
 
-ELSE, SQR, MAP, DUMP, SAVE, LOAD, GET, PUT, SET, POW, string names A-Z[0-9], Arduino I/O AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, PUSLEIN, PLAY, MAP, @E() EEPROM array, @$ string, INT, special variables @D(), @X, @Y for display access, @C as GET synonym for the default character stream, @S as error status. @T$ and @T() for real time clock access. CONT to continue loops, BREAK to end them. 
+ELSE, SQR, MAP, DUMP, SAVE, LOAD, GET, PUT, SET, POW, string names A-Z[0-9,A-Z], @E() EEPROM array, @$ string, INT, special variables @D(), @X, @Y for display access, @C as GET synonym for the default character stream, @S as error status. @T$ and @T() for real time clock access. CONT to continue loops, BREAK to end them. 
+
+## Arduino I/O add on
+
+AWRITE, AREAD, DWRITE, DREAD, PINM, DELAY, MILLIS, PUSLEIN, PLAY, MAP
 
 ## Floating point add ons
 
