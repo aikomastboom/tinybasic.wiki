@@ -22,6 +22,14 @@ Alternatively a ZX81 keyboard can be used. It uses 13 pins for the rows and colu
 
 My ZX81 keyboard library (https://github.com/slviajero/ZX81Keyboard) is needed for it and the macro ARDUINOZX81KBD has to be defined at compile time.
 
+## USB Keyboards
+
+Arduino SAMD supports native USB. An experimental ESB keyboard feature was added to BASIC in version 1.4a including a German keymap feature. All this is done quick and dirty and experimental.
+
+![USB Keyboard](https://hackster.imgix.net/uploads/attachments/1514222/img_5633_d6IGMbKS97.jpeg?auto=compress%2Cformat&w=1280&h=960&fit=max)
+
+
+
 ## On keyboard libraries
 
 The basis for this work is Paul Stoffregen's PS2 keyboard library. It doesn't support the ESP8266 platform as the underlying Free RTOS interrupt handling was not implemented in it. I have created a fork from it supporting ESP8266 and a few features I need in BASIC. Version 1.3 needs the patched library.
