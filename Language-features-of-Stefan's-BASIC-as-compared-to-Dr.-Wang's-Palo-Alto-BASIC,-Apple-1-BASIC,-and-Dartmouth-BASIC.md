@@ -24,7 +24,7 @@ SIN, COS, TAN, ATAN, EXP, LOG
 
 ## DARTMOUTH BASIC add ons
 
-DATA, READ, RESTORE, ON .. GOTO/GOSUB, DEF FN A-Z[0-9]
+DATA, READ, RESTORE, ON .. GOTO/GOSUB, DEF FN A-Z[0-9, A-Z]
 
 ## Graphics for TFT displays
 
