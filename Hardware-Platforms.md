@@ -1,3 +1,29 @@
+## A word on hardware platforms
+
+The BASIC code is in basic.c with basic.h being the header file for most of the interpreter variables. It was intended from the start to be multi platform. Hardware dependent functions are mostly (but not completely) in hardware-arduino.h. As the different target platforms have different cores and different libraries, precautions are needed. An SD file system library on Arduino 8bit and ESP8266 is different in some aspects. The hardware layer of the interpreter deals with these differences. This part of the code is complex with a lot of heuristics in it. Currently 16 different cores are supported. 
+
+Main platforms are
+- Mac
+- Arduino AVR 
+- Arduino 32 bit SAMB and Mbed
+- ESP8266
+- ESP32
+
+Platforms I occasionally use and test against are
+- Mighty core AVR 
+- Mega core AVR
+- ESP32 VGA Fablib systems
+
+Platforms that work but that I test only in major release 
+- Linux
+- Windows
+- DOS
+- Seeed Studio Mbed
+- Raspberry PI Pico
+
+Platforms that have been never tested but could work
+- STM32 (I don't use them right now)
+
 ## Arduino
 
 Most genuine Arduino board and their clones are supported. I admire the solid work the Arduino engineers have done to build and integrate these boards with the software.
