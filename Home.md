@@ -32,7 +32,7 @@ Storage can be SD cards, ESPSPIFFS, Littlefs are supported as mass storage devic
 
 A number of displays from small to big can be connected. VGA output is available on ESP32 ([supported devices)](https://github.com/slviajero/tinybasic/wiki/Peripherals:-Display-LCDs,-TFTs,-and-VGA).
 
-Keyboards and keypads are supported directly. 
+Keyboards and keypads are supported directly ([supported devices)](https://github.com/slviajero/tinybasic/wiki/Peripherals:-Keyboards-PS2,-ZK81,-USB). 
 
 Ethernet and Wifi are supported as network protocols to send MQTT messages.
 
