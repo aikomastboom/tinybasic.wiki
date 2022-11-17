@@ -26,11 +26,11 @@ An Arduino based standalone computer using this BASIC interpreter:
 
 The old time BASIC interpreters where standalone OSes for the hime computer. They handled the hardware and made the computer usable for beginners. 
 
-IoT BASIC has a number of device drivers to build standalone systems ([supported devices)](https://github.com/slviajero/tinybasic/wiki/Peripherals:-Display-LCDs,-TFTs,-and-VGA).
+IoT BASIC has a number of device drivers to build standalone systems.
 
 Storage can be SD cards, ESPSPIFFS, Littlefs are supported as mass storage devices ([supported devices and filesystems)](https://github.com/slviajero/tinybasic/wiki/Peripherals:-SD-Cards,-SPIFFS,-littleFS,-EEPROM,-and-IO-channels.). 
 
-A number of displays from small to big can be connected. VGA output is available on ESP32.
+A number of displays from small to big can be connected. VGA output is available on ESP32 ([supported devices)](https://github.com/slviajero/tinybasic/wiki/Peripherals:-Display-LCDs,-TFTs,-and-VGA).
 
 Keyboards and keypads are supported directly. 
 
