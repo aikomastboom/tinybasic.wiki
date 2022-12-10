@@ -328,13 +328,11 @@ Please have a look at the example section of the repo. In [chapter 11](https://g
 
 ## Libraries 
 
-* Picoserial to save memory on Diecimila and UNO boards (https://github.com/slviajero/PicoSerial).
 * LCD shield uses LiquidCrystal.h (https://www.arduino.cc/en/Reference/LiquidCrystal).
 * PS2 Keyboards on Arduino (https://github.com/slviajero/PS2Keyboard and https://www.pjrc.com/teensy/td_libs_PS2Keyboard.html)
 * Wire.h and Lyquidcrystal_IC2.h for the connection of serial displays (https://github.com/slviajero/LiquidCrystal_I2C)
 * UTFT for the TFT (http://rinkydinkelectronics.com/library.php?id=51)
 * FabGL for VGA (http://www.fabglib.org/)
-* uRTCLIB for the clock (https://github.com/Naguissa/uRTCLib)
 * EepromFS for file systems on I2C EEPROMS (https://github.com/slviajero/EepromFS)
 * RF2401 for radio (https://nrf24.github.io/RF24/)
 
