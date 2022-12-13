@@ -105,14 +105,14 @@ The definition DISPLAYCANSCROLL activates the compilation of the full display dr
 
 After upload and start of the program the Arduino communicates on the serial device. set 2, 1 activates display output, set 2, 0 switches back to serial.  When a program is going back to interactive mode, the display is disabled and serial is used again. If the flag STANDALONE is set, output goes directly to the display and input is taken from a keyboard. Alternative ways of addressing the display is to use &2 in PRINT, INPUT, PUT and GET. Example: `PRINT &2; "hello world"` writes to the display.  
 
-The display driver code in the BASIC code emulates a simple terminal. It handles scrolling down and cursor control. The following control characters are implemented
+The display driver code in the BASIC code emulates a simple terminal. It handles scrolling down and cursor control. The the most important control characters are: 
 
 * Control J = 10: line feed and carriage return. This is the standard new line character in the code. 
 * Control L = 12: form feed - clears the entire display, the buffer and positions the cursor top-left.
 * Control M = 13: positions the cursor at the beginning of the actual line. 
 * Delete = 127: deletes one character and sets the cursor one position back.
 
-This is the minimum of cursor control for a terminal. PRINT, INPUT and program editing work well with this minimal terminal. PUT can be used to send any on the commands and create clean display output. 
+PRINT, INPUT and program editing work well with this minimal terminal. PUT can be used to send any on the commands and create clean display output. 
 
 If the code is compiled with VT52 support by setting HASVT52, currently the following escape sequences can be uses
 
@@ -124,7 +124,7 @@ If the code is compiled with VT52 support by setting HASVT52, currently the foll
 * ESC H = 27 72: cursor home 
 * ESC Y x y = 27 80: set cursor to position x-31, y-31. The two values are encoded to be printable and the upper left is 1,1.
 
-These codes work for buffered and unbuffered displays. Other vt52 sequences are prepared but unimplemented (https://en.wikipedia.org/wiki/VT52).
+These codes work for buffered and unbuffered displays. Please look at https://github.com/slviajero/tinybasic/blob/main/TinyVT52/README.md for the full list of control characters and escape sequences.
 
 The display output vector is &2. Typical commands going to the display are 
 
