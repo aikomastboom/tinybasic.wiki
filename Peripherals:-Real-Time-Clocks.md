@@ -52,12 +52,6 @@ There is no NVRAM available on this clock.
 
 This clock is like the DS3231 but registers @T(19)-@T(255) are NVRAM bytes which just like on the DS1307.
 
+## EEPROMS
 
-
-
-
-
-
-
- 
-
+Many clock modules have on board I2C EEPROMS. Many have them a 0x50, some on 0x57. Typical sizes are 4k. They are very useful as BASIC program storage. 
