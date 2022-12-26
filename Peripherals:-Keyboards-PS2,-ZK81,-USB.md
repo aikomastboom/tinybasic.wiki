@@ -6,7 +6,7 @@ A standard PS2 keyboard can be connected using the PS2 library. This is a nice p
 
 PS2 keyboard use is tricky. Some newer keyboards PS2 keyboard do not recognise an Arduino as a PS2 host and try to switch to USB mode. Older PS2-only keyboard usually work well. Please make sure that the clock PIN of the keyboard is connected to an interrupt ready pin of the Arduino. See this page for details: https://www.arduino.cc/reference/de/language/functions/external-interrupts/attachinterrupt/
 
-Also, from version 1.3 on, IoT BASIC works best with my fork of the PS2 keyboard library https://github.com/slviajero/PS2Keyboard. I needed to add ESP8266 support and a keyboard peek function.
+Also, from version 1.3 on, IoT BASIC works best with my fork of the PS2 keyboard library https://github.com/slviajero/PS2Keyboard. I needed to add ESP8266, Mega AVR and RP2040 support and a keyboard peek function. All this is not there in the original.
 
 ## Using the keyboard with BASIC
 
@@ -29,6 +29,10 @@ Arduino SAMD supports native USB. An experimental ESB keyboard feature was added
 ![USB Keyboard](https://hackster.imgix.net/uploads/attachments/1514222/img_5633_d6IGMbKS97.jpeg?auto=compress%2Cformat&w=1280&h=960&fit=max)
 
 To use the USB keyboard, compile with the macro ARDUINOUSBKBD activated. 
+
+## LCD Shield keyboard
+
+The keys of the LCD shield are mapped to the characters 1-4 and LF and can be used as a keyboard just like the other keyboard options.
 
 ## On keyboard libraries
 
