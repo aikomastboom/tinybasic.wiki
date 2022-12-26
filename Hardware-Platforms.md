@@ -66,6 +66,8 @@ The MEGA256 is ideal for standalone systems with a small display. It has enough 
 
 This board required the Arduino SAMD board extension in the board manager menu. Wifi and MQTT is fully supported just as well as sleep modes. This board is the basis of an IoT display board I build. 
 
+For SAMD boards, the RTCZero library has to be installed from the Arduino library manager.
+
 **Arduino DUE**, 64 kb BASIC memory
 
 ![Arduino DUE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4226.png?raw=true)
@@ -157,6 +159,11 @@ Bare bone board with AVR128 are ideal for BASIC. Many pins and enough memory.
 ![AVR bare bone board](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5638.png)
 
 Use the Mighty core (https://github.com/MCUdude/MightyCore) and Mega core (https://github.com/MCUdude/MegaCore) with these systems
+
+
+## Infineon XMC system
+
+A rudimentary support for the XMC1100 has been added to the code. These microcontrollers are SAMD based, have 32kB or 64KB of flash. Special features of the system like the built-in EEPROM/flash emulation are not yet supported. 
 
 ## Not yet supported but in preparation
 
