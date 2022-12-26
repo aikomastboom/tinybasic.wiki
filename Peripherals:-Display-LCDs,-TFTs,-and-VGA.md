@@ -2,7 +2,7 @@
 
 There is a large number of displays for Arduino on the market. The most complex part of the BASIC interpreters hardware layer deals with accessing displays. A unified display driver handles display access. It has an optional display buffer to enable software scrolling and a VT52 terminal emulation.
 
-Graphics displays can be used with a set of graphics calls. Color support includes VGA and RGB colors. This is work in progress. 
+Graphics displays can be used with a set of graphics calls. Color support includes VGA and RGB colors.
 
 On ESP32 a VGA option using FabGL is available.
 
@@ -19,10 +19,12 @@ The following display types are currently supported by BASIC
 
 LCD modules come in various shapes. The 16 character, 2 lines shield is found frequently ([16x2 LCD shield ](https://create.arduino.cc/projecthub/electropeak/using-1602-lcd-keypad-shield-w-arduino-w-examples-e02d95)). The definition LCDSHIELD activates the code for shields. The buttons of the standard LCD shields are accessed reading analog input 14. This corresponds to A0 in the Arduino IDE. This shield works nicely with BASIC as an device for displaying data and for code that is autorun from the EEPROM.
 
+The shield code can also be used for 20x40 parallel port displays by modifying the dimension variables in the code.
+
 ![Shield test](https://raw.githubusercontent.com/slviajero/tinybasic/f1891966d5b1857c24a1e7b68c40f72e26478ab0/docs/img/IMG_4271.png)
 
 Well suited for the use with BASIC as a standalone computer are the 20x4 modules [(LCD tutorial)](https://www.instructables.com/Interfacing-20x4-LCD-with-Arduino/). I used one of these modules to build a AIM 65 clone computer (http://www.obsoletecomputermuseum.org/aim65/). 
-Both serial I2C display and a directly connected model are supported. The definition ARDUINOLCDI2C activates the I2C code. 
+Both serial I2C display and a directly connected model are supported. The definition ARDUINOLCDI2C activates the I2C code while LCDSHIELD can be used for the parallel version.. 
 
 ![Hello on 20x4](https://raw.githubusercontent.com/slviajero/tinybasic/794b13ea541aef8afd6c34efe13972762d03b3d6/docs/img/IMG_4494.png)
 
@@ -39,6 +41,8 @@ The two most common TFTs on the market are ILI9486 or ILI9488 based. They have e
 A full features computer with an ILI9486 parallel port and ZX81 keyboard.
 
 ![ILI standalone](https://raw.githubusercontent.com/slviajero/tinybasic/9899b46f389a670feb9653f0cdb1db30171655fd/docs/img/IMG_5613.png)
+
+For both display types, the Adafruit_GFX library is needed. In addition to it an ILI9488 library is needed for the SPI version. The parallel version works with MCUFRIEND. 
 
 ## OLEDS and NOKIA 5110 like displays
 
@@ -74,6 +78,8 @@ Standalone computers with graphics capabilities can be build with it
 
 ![Mandelbrot](https://content.instructables.com/FAB/28FE/L87CNIAL/FAB28FEL87CNIAL.jpg?auto=webp&frame=1&width=600&height=1024&fit=bounds&md=ec1aadc3a2bc940aa81659dace4dad49)
 
+These systems use the UTFT graphics library.
+
 ## VGA output
 
 VGA output is currently supported with the FabGL library with ESP32 hardware. Read here for more: [VGA BASIC Computer](https://github.com/slviajero/tinybasic/wiki/Projects:-5.-A-VGA-computer-based-on-ESP32-and-FabGL) 
@@ -83,21 +89,7 @@ VGA output is currently supported with the FabGL library with ESP32 hardware. Re
 ## The generic display driver code
 
 All display modules use a generic display driver code. It handles scrolling and buffering. It needs some functions and variables defined for the specific hardware. As an example the code for a TFT is used. There is a hardware depended part of the code between `#ifdef ARDUINOTFT` and 
-`#endif`. This part of the code has to define all low level objects, include the header and set the definition DISPLAYDRIVER. The display driver code is hardware independent and needs the following functions and variables:
-
-`const int dsp_rows=...;`
-
-`const int dsp_columns=...;`
-
-`void dspbegin() { ... }`
-
-`void dspprintchar(char c, short col, short row) { ... }`
-
-`void dspclear() { ... }`
-
-`void dspupdate() { ... }`
-
-dsp_rows and dsp_columns set the size of the display. The display driver generates a buffer of rows*columns bytes to track all activities. dspbegin() is a low level start function to initialise the display. dspprintchar(...) prints one character cat the cursor position col and row. dspclear() hardware clears the display. All the function in the display driver are based on these 3 functions only. Scrolling is implemented as a full redraw of the display from the buffer. No hardware scrolling support is added. This is slow on a TFT. Please note the function dspsetscrollmode(,) in dspbegin(). This function tell the scroll code how scrolling should be done. Please look into the code for more info. dspupdate() needs to be defined as well. For display with a low level update function like OLEDs it can be used to initiate redraw.
+`#endif`. This part of the code has to define all low level objects, include the header and set the definition DISPLAYDRIVER. The display driver code is hardware independent and needs a set of functions and variables. The display driver generates a buffer of rows*columns bytes to track all activities. Implementing a display with the display driver is easy but needs careful work. This will be explained an a tutorial.
 
 The definition DISPLAYCANSCROLL activates the compilation of the full display driver. If this is undefined, a minimal driver is compiled for low memory systems.
 
