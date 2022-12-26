@@ -160,7 +160,6 @@ Bare bone board with AVR128 are ideal for BASIC. Many pins and enough memory.
 
 Use the Mighty core (https://github.com/MCUdude/MightyCore) and Mega core (https://github.com/MCUdude/MegaCore) with these systems
 
-
 ## Infineon XMC system
 
 A rudimentary support for the XMC1100 has been added to the code. These microcontrollers are SAMD based, have 32kB or 64KB of flash. Special features of the system like the built-in EEPROM/flash emulation are not yet supported. 
@@ -221,11 +220,11 @@ Parallel ILI9886 displays are also supported in the meantime. They are ideal wit
 
 ### Real Time Clocks
 
-Arduino I2C Real Time clocks with a DC3231 or DC1307 are supported. If the clocks have an EEPROM they can be integrated as a small file system using the EFS library.
+Arduino I2C Real Time clocks with a DC3231, DC3232 or DC1307 are supported. If the clocks have an EEPROM they can be integrated as a small file system using the EFS library.
 
 ### Input devices
 
-PS2 keyboards and the keypad of the LCD shield are supported.
+PS2 keyboards and the keypad of the LCD shield are supported. ZX81 keyboards can be used with my ZX81Keyboard library. USB Keyboards are supported on a DUE with a German keymap. This is experimental.
 
 ### Networking and Radio
 
@@ -235,9 +234,13 @@ RF2401 Radio modules are implemented, they can be used are slaves and masters.
 
 ### Sensors
 
-A generic WIRE access library exists for all kind of I2C devices. Only master mode is implemented. Slave mode wire, interrupts etc. are postponed for release 1.4 of BASIC.
+A generic WIRE access library exists for all kind of I2C devices. Slave mode wire is implemented in BASIC 1.4.
 
-A small number of sensors are integrated, this is active work.
+A small number of sensors are integrated, this is active work. Currently DHT11, DHT22, AHT10, SHT3, BMP280, BME280 are supported. In addition to this the LSM6D sensor of the MKR and the MQ2 air quality sensor is integrated into the BASIC code.
+
+### Memory and EEPROM
+
+EEPROMS with 4k and 32k size are autodetected on I2C. EEPROMS can be used as direct program storage and programs can run from them. SPI RAM chips are also supported as primary program storage.
 
 ## Unix 
 
