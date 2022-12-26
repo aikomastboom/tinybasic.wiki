@@ -34,9 +34,31 @@ Version 1.3 runs on DOS and a binary will be supplied in the release.
 
 You use the file `IoTBasic/IotBasic.ino` and import it to the Arduino IDE. The file is strictly identical to basic.c. In addition to this there are three more files. `basic.h` is the standard header file. It is identical to the `basic.h` of the POSIX OSes. All Arduino hardware and device specific code has been moved to `hardware-arduino.h`. In addition to it, there is `wifisettings.h`. This is under development. 
 
+For Arduino SAMD boards, RTCZero has to be present as well. Download this with the library manager.
+
 ## Language features
 
-The language feature section of the code in `basic.c` or `IoTBasic/IoTBasic.ino` looks like this
+The language is build to be scalable from small to big. Which features are present is decided at compile time in the language feature section. This section in the code starts with
+
+`#undef	BASICFULL`
+
+`#undef  BASICINTEGER`
+
+`#define BASICSIMPLE`
+
+`#undef	BASICMINIMAL`
+
+`#undef	BASICTINYWITHFLOAT`
+
+These 5 language sets are predefined. You can set one of them and ignore the individual settings. 
+
+* BASICFULL: all language features are included and BASIC is floating point. This is essentially like the home computer BASICs of the past.
+* BASICINTEGER: like BASICFULL but with Integer arithmetic. The precision depends on the platform. 16 bit for AVR, most others 32bit. This can be changed on all platforms.
+* BASICSIMPLE: a simplified language set for small AVR systems. Integer BASIC with many of the features needed to work on Arduino. 
+* BASICMINIMAL: only the core language set. This is like the old days Tinybasic with a few Arduino functions.
+* TINYBASICWITHFLOAT: a very small floating point BASIC.
+
+If you want to add and remove language features individual, you need to #undef all of the macros above and configure your language in the next section:
 
 `#define HASAPPLE1`
 
@@ -46,7 +68,7 @@ The language feature section of the code in `basic.c` or `IoTBasic/IoTBasic.ino`
 
 `#define HASTONE`
 
-`#define HASPULS`
+`#define HASPULSE`
 
 `#define HASSTEFANSEXT`
 
@@ -54,7 +76,7 @@ The language feature section of the code in `basic.c` or `IoTBasic/IoTBasic.ino`
 
 `#define HASVT52`
 
-`#define  HASFLOAT`
+`#define HASFLOAT`
 
 `#undef  HASGRAPH`
 
@@ -66,42 +88,59 @@ The language feature section of the code in `basic.c` or `IoTBasic/IoTBasic.ino`
 
 `#define HASMULTIDIM`
 
-The core language set is Palo Alto Tinybasic (although I never used any code from this BASIC, only the language defintion was used). All other features of the language have to be activated by the macros in this part of the code.
+`#define HASSTRINGARRAYS`
 
-* HASAPPLE1: strings, arrays, all commands related with it, logical expressions, peek and poke
+If all of these macros are undef, the core language set is Palo Alto Tinybasic. Defining any of them adds functions: 
+
+* HASAPPLE1: strings, 1d arrays, all commands related with it, logical expressions, peek and poke
 * HASARDUINOIO: writing und reading from analog and digital pins, millisecond time and delay function
 * HASFILEIO: commands to open and close files, reading and writing to files. This only makes sense if the target system has a filesystem. Otherwise the commands are all no operation but exist.
-* HASTONE: the Arduino tone function
-* HASPULSE: the Arduino pulse function
-* HASSTEFANSEXT: extensions I added to the language set and that I found important, some functions like SQR and POW (exponentation), GET and PUT for single character output, memory dump, and extension to FOR NEXT, CALL and USR
-* HASERRORMSG: error messages 
-* HASV52: VT52 escape sequence handling for displays, only makes sense if the system has a display connected
-* HASFLOAT: floating point support including the functions SIN, COS, TAN, ATAN, LOG, and EXP, please read more about number types further down
-* HASGRAPH: graphics functions for TFT or VGA displays
+* HASTONE: the Arduino tone function is included as the PLAY command.
+* HASPULSE: the Arduino pulseIn function is included as the PULSEIN function.
+* HASSTEFANSEXT: extensions I added to the language set and that I found important, some functions like SQR and POW (exponentation), GET and PUT for single character output, memory dump, and extension to FOR NEXT, CALL and USR.
+* HASERRORMSG: error messages.
+* HASV52: VT52 escape sequence handling for displays, only makes sense if the system has a display connected. 
+* HASFLOAT: floating point support including the functions SIN, COS, TAN, ATAN, LOG, and EXP, please read more about number types further down.
+* HASGRAPH: graphics functions for TFT or VGA displays.
 * HASDARTMOUTH: ON GOTO/GOSUB, DEF FN, DATA/READ/RESTORE commands present in the early BASIC standards
-* HASDARKARTS: low level interpreter functions accessible to the user with many side effects, MALLOC and FIND to allocate memory on the heap, EVAL to convert strings to command lines at runtime and execute them
-* HASIOT: under development, more to come here.
-* HASMULTIDIM: 2d arrays, currently under development.
+* HASDARKARTS: low level interpreter functions accessible to the user with many side effects, MALLOC and FIND to allocate memory on the heap, EVAL to convert strings to command lines at runtime and execute them.
+* HASIOT: string functions VAL, INSTR, STR to parse input, NETSTAT for network control, SLEEP for deep sleep modes. More features planned here. 
+* HASMULTIDIM: 2d arrays. 
+* HASSTRINGARRAYS: 1d arrays of strings. This is an extension of HASMULTIDIM.
 
 The language features are fairly independent and can be activated in any combinations. There may be combinations which are more useful than others. 
 
 ## Memory size 
 
-After the language feature setting you will see a macro MEMSIZE. It is normally set to 0. A heuristic in the code will determine the right memory size at runtime using malloc() to allocate the BASIC memory. This will fail sometime and stability problems may arise. If this happens, the memory size can be hardwired here and the heuristic is deactivated.
+After the language feature setting you will see a macro MEMSIZE. It is normally set to 0. A heuristic in the code will determine the right memory size at runtime using malloc() to allocate the BASIC memory. This will fail sometime and stability problems may arise. If this happens, the memory size can be hardwired here and the heuristic is deactivated. By default this is only done for very small boards directly in the code. 
 
 ## Hardware definitions
 
-For setting the hardware features open `hardware.h`. 
+For setting the hardware features open `hardware-arduino.h`. 
 
 `#undef USESPICOSERIAL `
 
 `#undef ARDUINOPS2`
+
+`#undef ARDUINOUSBKBD`
+
+`#undef ARDUINOZX81KBD`
 
 `#undef ARDUINOPRT`
 
 `#define DISPLAYCANSCROLL`
 
 `#undef ARDUINOLCDI2C`
+
+`#undef ARDUINONOKIA51`
+
+`#undef ARDUINOILI9488`
+
+`#undef ARDUINOSSD1306`
+
+`#undef ARDUINOMCUFRIEND`
+
+`#undef ARDUINOGRAPHDUMMY`
 
 `#undef LCDSHIELD`
 
@@ -117,23 +156,42 @@ For setting the hardware features open `hardware.h`.
 
 `#undef ESPSPIFFS`
 
+`#undef RP2040LITTLEFS`
+
 `#undef ARDUINORTC`
 
 `#undef ARDUINOWIRE`
 
+`#undef ARDUINOWIRESLAVE`
+
 `#undef ARDUINORF24`
+
+`#undef ARDUINOETH`
 
 `#undef ARDUINOMQTT`
 
+`#undef ARDUINOSENSORS`
+
+`#undef ARDUINOSPIRAM`
+
 `#undef STANDALONE`
+
+`#undef STANDALONESECONDSERIAL`
 
 The BASIC interpreter code has quite a few device drivers and heuristics for typical hardware configurations build in. The macros in this section of the code steer these heuristics. In standard hardware configurations they should work without further chances of the code. 
 
-* USEPICOSERIAL: use the picoserial library for serial communications on Arduino 168 and 328 based platforms. Save memory and flash. Good for small systems. Doesn't work on MEGA and doesn't make sense on 32 bit platforms. 
-* ARDUINOPS2: use a PS2 keyboard, there are standard pins defined for this which can be changed in the code
-* ARDUINOPRT: activate a second serial port for printing or to connect other devices. Software Serial is used on Arduino UNO and Nano with some standard pins, DUE and MEGA use the existing second UART channel
-* DISPLAYCANSCROLL: this setting is relevant in combination with the display definitions. In essence, it creates a screen buffer and handles refresh of displays.
+* USEPICOSERIAL: use the picoserial library for serial communications on Arduino 168 and 328 based platforms. Save memory and flash. Good for small systems. Only works on the 8bit AVR platforms with simple UARTS like Uno or Mega2560. Not very portable.
+* ARDUINOPS2: use a PS2 keyboard, there are standard pins defined for this which can be changed in the code.
+* ARDUINOUSBKBD: USB keyboards on a DUE. Very raw. Not tested well. German keymap included.
+* ARDUINOZX81KBD: the keyboard of the Sinclair ZX81 on an Arduino. Needs the ZX81Keyboard library.
+* ARDUINOPRT: activate a second serial port for printing or to connect other devices. Software Serial is used on Arduino UNO and Nano with some standard pins, DUE and MEGA use the existing second UART channel.
+* DISPLAYCANSCROLL: this setting is relevant in combination with the display definitions. In essence, it creates a screen buffer and handles refresh of displays. 
 * ARDUINOLCDI2C: connect a display using the I2C port, supports 4x20 displays, can be adapted 2x16 or other dimensions.
+* ARDUINONOKIA51: Nokia LCDs connected with SPI
+* ARDUINOILI9488: ILI9488 SPI display with 480x320 resolution.
+* ARDUINOSSD1306: small OLEDs with I2C interface.
+* ARDUINOMCUFRIEND: the standard parallel TFTs.
+* ARDUINOGRAPHDUMMY: a graphics dummy. No operations for all graphics functions. Needed to test the code.
 * LCDSHIELD: support for the standard LCD shield, buttons and display functions are available in BASIC
 * ARDUINOTFT: support of a SD1963 TFT display and CTE TFT shield for Arduino DUE and MEGA 256 including optionally the SD cards in the shield or display
 * ARDUINOVGA: ESP32 VGA display with the TTGO VGA card version 1.4
@@ -141,18 +199,24 @@ The BASIC interpreter code has quite a few device drivers and heuristics for typ
 * ARDUINOEFS: activate external EEPROMS via I2C as a filesystem. Independent of ARDUINOEEPROM.
 * ARDUINOSD: SD card filesystem support for Arduino MEGA 265, DUE, ESP8266 and ESP32. Low memory boards like the UNO and NANO are not supported.
 * ESPSPIFFS: SPIFFS filesystem support for the build in filesystem of an ESP8266 or ESP32. Cannot be used together with ARDUINOSD. You can have one or the other.
+* RP2040LITTLEFS: Little FS on RP2040 systems (and only on them).
 * ARDUINORTC: connect a DS3231 clock via I2C. Clock EEPROM access is supported. The EEPROM of the clock added to the internal EEPROM. 
 * ARDUINOWIRE: use I2C directly via the BASIC I/O logic (OPEN, CLOSE, ....) 
+* ARDUINOWIRESLAVE: act as a slave on the I2C bus.
 * ARDUINORF24: activate RF2401 wireless support - send and receive messages implemented
+* ARDUINOETH: use an Ethernet adapter for networking.
 * ARDUINOMQTT: MQTT support and Wifi - under development.
+* ARDUINOSENSORS: access some sensors directly. Please look at the sensor section of the Wiki.
+* ARDUINOSPIRAM: use an SPI RAM modules as BASIC memory. 
 * STANDALONE: if a keyboard and a display is available STANDALONE makes these devices standard I/O channels
+* STANDALONESECONDSERIAL: use the second serial port as default port. Needed on some boards with USB serial features.
 
 ## Libraries needed by language feature
 
 * Picoserial for very small systems: https://github.com/slviajero/PicoSerial
 * PS2 Keyboards: https://github.com/slviajero/PS2Keyboard (patched PS2 keyboard library)
-* RTC clock: https://github.com/Naguissa/uRTCLib
 * EEPROM Filesystem: https://github.com/slviajero/EepromFS
+* RTCZero: for all SAMD boards.
 
 ## Internal number types
 
@@ -199,7 +263,7 @@ A third parameter that can be customized here (although I don't recommend it) is
 
 ## Memory footprint of some of the code features.
 
-All this is for 16  bit code. Using a different number_t changes the memory consumption of some of the structures.
+All this is for 16 bit number code. Using a different number_t changes the memory consumption of some of the structures.
 
 ### Table of memory use of the minimal language set
 
