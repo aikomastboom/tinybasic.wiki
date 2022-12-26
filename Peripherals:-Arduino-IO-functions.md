@@ -16,7 +16,9 @@ MILLIS(DIV): return the milliseconds from program start on divided by DIV
 
 PLAY PIN, FREQUENCY, DURATION: play a tone on a pin (not available on DUE and ESP32)
 
-PUSLEIN(PIN, SIGNAL, TIMEOUT): reads a pulse from PIN and returns the duration.  
+PUSLEIN(PIN, SIGNAL, TIMEOUT): reads a pulse from PIN and returns the duration in 10 microsecond units.
+
+MAP(VALUE, LOW1, HIGH2, LOW2, HIGH2): Arduino map, convert an integer VALUE from the rage LOW1-HIGH1 to the range LOW2-HIGH2 using 32 bit arithmetic. Useful for 16 bit integer systems.
 
 ## PINM, pins and constants
 
@@ -44,9 +46,8 @@ U=MAP(V, A, B, C, D)
 
 converts the value V in the range between A and B linearly to a value U in the range C and D. Long arithmetic is used for this to overcome the restriction of 16 bit integers. Also on floating point systems all numbers are cast to long.
 
+## PLAY 
 
+PLAY is the Arduino tone() and noTone() function. The first argument is the pin the tone is played from, the second the frequency and the third is optionally the duration. If the third argument is 0, the noTone() command is executed. 
 
-
-
-
-
+On ESP32 FabGL systems, PLAY triggers the build in sound generator.
