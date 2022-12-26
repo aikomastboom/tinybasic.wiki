@@ -46,9 +46,13 @@ BASIC handles the conversion from BCD to the internal BASIC data types automatic
 
 There is no NVRAM available on this clock.
 
+[DS3231 datasheet](https://github.com/slviajero/tinybasic/blob/main/docs/components/DS3231.pdf)
+
 ## DS3232 features
 
 This clock is like the DS3231 but registers @T(19)-@T(255) are NVRAM bytes which just like on the DS1307.
+
+
 
 
 
