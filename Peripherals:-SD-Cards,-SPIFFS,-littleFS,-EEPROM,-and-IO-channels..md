@@ -1,6 +1,6 @@
 ## Mac, Linux, Windows, and MSDOS
 
-On a Mac, Linux, Windows and MSDOS the commands LOAD and SAVE work on the filesystem. They store a file and load it. All files are always stored as ASCII files. Loadingis essentially like typing in lines by hand. If you have an existing program in memory the loaded one is merged line by line. You need to clear the memory using "NEW" if a new program is to be loaded. If LOAD is called in a program, it clears the old program, loads the new one and then continues execution at the first line of the new program.
+On a Mac, Linux, Windows and MSDOS the commands LOAD and SAVE work on the filesystem. They store a file and load it. All files are always stored as ASCII files. Loading is essentially like typing in lines by hand. If you have an existing program in memory the loaded one is merged line by line. You need to clear the memory using "NEW" if a new program is to be loaded. If LOAD is called in a program, it clears the old program, loads the new one and then continues execution at the first line of the new program.
 
 All the file I/O commands like OPEN, CLOSE, and DELETE work on the filesystem. 
 
@@ -8,9 +8,13 @@ There is no support for directories or directory changing. BASIC always stays in
 
 ## Internal EEPROM file storage 
 
-If you compile with ARDUINOEEPROM the EEPROM can be used as a file storage. SAVE "!" deposits your program in the EEPROM if there is enough space. LOAD "!" reloads it. With the command SET 1,1 you can activate EEPROM autorun. A program stored in the EEPROM is started automatically after starting the Arduino. SET 1,0 switches off autorun. SET 1, 255 removes the program flag. The EEPROM cannot be loaded any more. The information needed for this logic is stored in the header bytes of the EEPROM. Currently the header size is 3. Don't change these bytes with PEEK and POKE unless you understand what you are doing. 
+If you compile with ARDUINOEEPROM the EEPROM can be used as a file storage. SAVE "!" deposits your program in the EEPROM if there is enough space. LOAD "!" reloads it. 
 
-Programs stored in EEPROM can be autorun. After reset the Arduino starts the program without showing a command prompt. Autorun of an EEPROM program is done directly from the EEPROM. There is no LOAD to memory needed. An EEPROM autorun program has the entire RAM for variables. An arduino in EEPROM autorun mode still listens to the Serial port. A running program can be interrupted by typing in the break character # as _first character_ after connecting the Arduino to the computer. 
+With the command SET 1,1 you can activate EEPROM autorun. SET 1,0 switches off autorun. SET 1, 255 removes the program flag. The EEPROM cannot be loaded any more. The information needed for this logic is stored in the header bytes of the EEPROM. Currently the header size is 3. Don't change these bytes with PEEK and POKE unless you understand what you are doing. 
+
+If a program in the EEPROM is marked for autorun with SET 1,1 the Arduino starts the program without showing a command prompt after reset. Autorun of an EEPROM program is done directly from the EEPROM. There is no LOAD to memory needed. An EEPROM autorun program has the entire RAM for variables. An arduino in EEPROM autorun mode still listens to the serial port. A running program can be interrupted by typing in the break character # as _first character_ after connecting the Arduino to the computer. 
+
+If the interpreter is compiled with the flag ARDUINOPGMEEPROM set, EEPROM is directly used as program storage. All the RAM is free for variables. Editing programs can be slow with this setting.
 
 On Arduinos without mass storage, load and save can be used without a parameter. LOAD and SAVE are always available as commands even is the interpreter is compiled with a minimal configuration.
 
@@ -24,13 +28,15 @@ The EEPROM dummy is written to flash or disk after and END, STOP, SLEEP or CALL 
 
 ## External EEPROMS as a simple file storage
 
-For systems with little flash and memory and use case where no file systems are needed, an external EEPROM can be used as replacement of the internal EEPROM. #define ARDUINOI2CEEPROM in the hardware section and set the I2CEEPROMSIZE and EEPROMI2CADDR to the right parameters. 
+For systems with little flash and memory and use case where no file systems are needed, an external EEPROM can be used as replacement of the internal EEPROM. #define ARDUINOI2CEEPROM in the hardware section and set the I2CEEPROMSIZE and EEPROMI2CADDR to the right parameters. If the size is not set, an autodetect tries to find the size of the EEPROM. 4k and 32k are supported.. 
 
 After start of the BASIC interpreter the EEPROM size should be visible in the startup prompt. A 24C256 standard EEPROM shows as 32767 bytes free. This EEPROM can be used as a normal EEPROM like the internal ones described above. SAVE saves programs to it. SET 1,1 sets the autorun flags. After the next reboot the Arduino runs the program in the EEPROM. 
 
 Autorunable EEPROM modules can be used to extend the program storage of small Arduinos. You can prepare an EEPROM module on an Arduino with enough memory like a MEGA256 with 8 kB of memory. You can save it on this system, set it to autorun with SET 1,1 and then remove the module. If you plug in into a smaller Arduino, like a UNO, the program will run there. The entire RAM is available for variables.
 
 EEPROM modules are interchangeable between different platforms as long as number_t and address_t have the same size. The EEPROM stores all numbers in tokenised form and the representation of them depends on these types. 
+
+The compiler macro ARDUINOI2CEEPROM_BUFFERED controls if the I2C EEPROM is buffered or not. A buffered EEPROM needs the EFS library explained below while the support for unbuffered EEPROMS is built-in in BASIC. Unbuffered EEPROMS write every byte into the EEPROM directly. This is helpful if the Arduino runs on battery and there is risk of power failure.
 
 ## External EEPROMS as a file system.
 
@@ -43,6 +49,8 @@ I wrote a tutorial on EEPROM use in general at [Arduino.cc](https://create.ardui
 ## SD cards
 
 If you compile with ARDUINOSD the SD library is loaded. This costs 12 kB of PROGMEM. LOAD and SAVE work like on Mac and Linux. In addition to this basic Apple DOS style commands CATALOG and DELETE is available as file command. CATALOG lists the files on disk. It stops and waits for a key to be pressed if used with an LCD display. DELETE erases a file. No safety net here. The file is gone for good after DELETE. 
+
+SD card support needs a lot of buffer space. If there are instabilities with SD cards, consider reducing the BASIC memory parameter by hand. Some SD cards don't work with Arduinos. One has to try different model to find an optimal solution.
 
 ## ESPSPIFFS 
 
