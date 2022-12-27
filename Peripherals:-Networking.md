@@ -1,5 +1,7 @@
 ## Supported network systems
 
+![Ethernet Shield](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5888.png)
+
 Currently, the following network devices are supported:
 
 * Wifi on ESP8266 in station mode
