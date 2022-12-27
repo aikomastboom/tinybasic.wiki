@@ -1,8 +1,10 @@
 ## How a real time clock works
 
+![DS1307 with battery and EEPROM](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4500.png)
+
 The most common real time clock modules in the Arduino world are the DS1307, DS3231, and DS3232 modules. Countless libraries have been written for them. BASIC has a built-in support for the clock chips without using any of these libraries. Much of the functions the libraries offer are already included in BASIC. Therefore the libraries make little sense. 
 
-All three DS clock chips are I2C components. The default I2C address is 0x69. It can be configured sometimes to another value, typically 0x69.
+All three DS clock chips are I2C components. The default I2C address is 0x69. It can be configured sometimes to another value, typically 0x69. The modules have a battery. This battery keeps the clock running and also preserves the state of the NVRAM that some of the chips have.
 
 The first 7 bytes of the clocks internal memory from address 0-6 are the same for all three chips. They contain the seconds, minutes, hours, the day of month, and the date in the order day, month, year in BCD encoded form. The following registers are different for the various clocks.
 
