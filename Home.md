@@ -34,7 +34,9 @@ A number of displays from small to big can be connected. VGA output is available
 
 Keyboards and keypads are supported directly ([supported devices)](https://github.com/slviajero/tinybasic/wiki/Peripherals:-Keyboards-PS2,-ZK81,-USB). 
 
-Ethernet and Wifi are supported as network protocols to send MQTT messages.
+Ethernet and Wifi are supported as network protocols to send MQTT messages ([network quick reference](https://github.com/slviajero/tinybasic/wiki/Peripherals:-Networking)).
+
+Some of the most common sensors for Arduino are supported as part of the code ([sensor library](https://github.com/slviajero/tinybasic/wiki/Peripherals:-Sensors))
 
 One main difference to other BASIC interpreters on the Arduino platform is this device support. IoT BASIC is not only a BASIC interpreter. It has many build in capabilities that make development of little applications easy and fast. 
 
