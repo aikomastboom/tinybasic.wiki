@@ -162,7 +162,11 @@ Use the Mighty core (https://github.com/MCUdude/MightyCore) and Mega core (https
 
 ## Infineon XMC system
 
-A rudimentary support for the XMC1100 has been added to the code. These microcontrollers are SAMD based, have 32kB or 64KB of flash. Special features of the system like the built-in EEPROM/flash emulation are not yet supported. 
+A rudimentary support for the XMC1100 has been added to the code. These microcontrollers are SAMD based, have 32kB or 64KB of flash. 
+
+![XMC1100 with external EEPROM](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5893.png)
+
+Special features of the system like the built-in EEPROM/flash emulation and RTC are not yet supported. 
 
 ## Not yet supported but in preparation
 
