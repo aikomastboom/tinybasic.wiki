@@ -169,6 +169,8 @@ A support for the XMC1100 has been added to the code. These microcontrollers are
 
 Special features of the system like the built-in EEPROM/flash emulation and RTC are not yet supported. 
 
+Floating point print support is currently broken as linker patterns in the standard core do not allow a working dtostrf(). Either add -u _printf_float to the linker flags in platform.txt (at a cost of 19 kB flash) or only do integer for the moment.
+
 ## Not yet supported but in preparation
 
 **STM32F4VE**
