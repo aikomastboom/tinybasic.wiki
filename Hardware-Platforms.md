@@ -5,7 +5,7 @@ The BASIC code is in basic.c with basic.h being the header file for most of the 
 Main platforms are
 - Mac
 - Arduino AVR 
-- Arduino 32 bit SAMB and Mbed
+- Arduino 32 bit SAM(D) and Mbed
 - ESP8266
 - ESP32
 
@@ -20,6 +20,7 @@ Platforms that work but that I test only in major release
 - DOS
 - Seeed Studio Mbed
 - Raspberry PI Pico
+- XMC1100
 
 Platforms that have been never tested but could work
 - STM32 (I don't use them right now)
