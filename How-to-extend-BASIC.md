@@ -1,4 +1,51 @@
-## The easy way 
+## The easy way - the usr functions, calls and variables
+
+There are a few predefined data structures and function to extend BASIC. This can be useful if specific hardware features should be addressed. PORT access on an Arduino comes to mind as a usecase. 
+
+### The user variable @U
+
+@U is a predefined variable. It can be accessed in BASIC by assigning or reading values from it.
+
+`@U=10`
+
+`A=@U`
+
+would be typical commands. Every time @U is read the function getusrvar() is called. Every time @U is written setusrvar() is called. You can add any functions you like here. 
+
+### The user array @U()
+
+This array works much like the variable @U. It every time an array element is accessed, it the functions getusrarray() and setusrarray() are called. Accessing memory outside BASICs own memory would be a possible usecase. 
+
+### The user string @U$
+
+This string is read only. Every time the string is read, makeusrstring() is called. A maximum of 32 characters can be transported from any low level function to BASIC this way. 
+
+makeusrstring() cannot be used to trigger I/O operations. It may be called serveral times during one string operation. The CALL or USR mechanisms should be used for this. 
+
+### The user CALL 
+
+CALL is a low level call functions. BASIC syntax is 
+
+`CALL n`
+
+with no arguments. Values from 0 to 31 are reserved for BASIC internal work. Currently only 0 is implemented. All values greater than 31 are passed to usrcall(). Out your won code here. One possible use case could be to trigger a low level I/O operation and then read the result with @U$.
+
+### The user function USR
+
+USR() is the low level call function. BASIC syntax is 
+
+`A=USR(n, v)`
+
+n is the function and v is a value. n will be interpreted as unsigned integer while v is a number. n values from 0 to 31 are reserved. All USR calls with n greater than 32 are passed to usrfunction(). You can put your own code here.
+
+### Stability and yielding
+
+BASIC is very robust. You can do what you like in the user functions and do complicated things as long as you take a few precautions. 
+
+* Platforms like the ESP8266 and some other systems using networking need enough time for background tasks. Otherwise they crush. Always call byield() in any tight loop, like for example if you wait for I/O for a long time. As a rule of thumb, byield() should be called every 32 ms. In platforms that don't need this, byield() is no operation. 
+* Never change the core interpreter variables handling the token stream like `token` and `here`. 
+
+
 
 
 ## The slightly harder way - add your own commands and functions
