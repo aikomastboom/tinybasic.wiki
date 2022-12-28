@@ -40,9 +40,9 @@ n is the function and v is a value. n will be interpreted as unsigned integer wh
 
 ### Stability and yielding
 
-BASIC is very robust. You can do what you like in the user functions and do complicated things as long as you take a few precautions. 
+BASIC is very robust. You can do what you like in the user functions as long as you take a few precautions. 
 
-* Platforms like the ESP8266 and some other systems using networking need enough time for background tasks. Otherwise they crush. Always call byield() in any tight loop, like for example if you wait for I/O for a long time. As a rule of thumb, byield() should be called every 32 ms. In platforms that don't need this, byield() is no operation. 
+* Platforms like the ESP8266 and some other systems using networking need enough time for background tasks. Otherwise they crash. Always call byield() in any tight loop, like for example if you wait for I/O for a long time. As a rule of thumb, byield() should be called every 32 ms. In platforms that don't need this, byield() is no operation. 
 * Never change the core interpreter variables handling the token stream like `token` and `here` if you don't know what you are doing. 
 * Always access the BASIC memory through memread(), memread2(), and memwrite2(). Never use mem[] unless you have understood the memory interface logic.
 
