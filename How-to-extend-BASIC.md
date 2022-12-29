@@ -216,7 +216,7 @@ Add an identifier for the output and input and give it a number. If your stream 
 
 This may seem a bit redundant as we define the same constant twice.
 
-## Step 2: Implement stream functions for byte streams
+### Step 2: Implement stream functions for byte streams
 
 In hardware-arduino.h and hardware-posix.h implement the functions 
 
@@ -233,6 +233,30 @@ In hardware-arduino.h and hardware-posix.h implement the functions
 if your stream is byte oriented I/O. Byte oriented I/O means that the stream can be read byte by byte like a serial interface. Add these function to inch(), outch(), checkch(), availch() using OMYIO and IMYIO in the case statement. If your I/O stream needs starting i.e. myiobegin() is not empty, add the function to ioinit(). 'myiocheckch()' is optional and only used if the stream is a primary input stream like a keyboard.
 
 Now you are good to go. Compile BASIC and you have your own I/O stream which can be accessed with the identifier &32. INPUT will read characters and wait for a newline to return. PRINT will send date and terminate it with a newline. PUT and GET will write or read individual bytes from the stream. AVAIL will show the number of free bytes. 
+
+If there is an I/O error, the function should set `ert` to a value other than zero and then return with a zero result **without** calling the error() function.
+
+### Step 3: Implement stream functions for block input
+
+Not all I/O operations are done as a byte stream. Wire is a good example. It reads and writes blocks of data at once. If you want to integrate a stream like this, you need to implement 
+
+`myioins(char *b, uint8_t l)`: read a number of characters, maximum is l
+
+`myioouts(char *b, uint8_t l)`: write l characters
+
+as well. These functions have a buffer as argument. It contains the data. l tells the function the maximum buffer size or the number of character to be written. The myioins() method **must** set the first element of the buffer to the number of bytes received. Payload begins at index 1. It also **must** leave this value in z.a. The myioouts() method can start to output from the first buffer element onwards and must write all l bytes before it returns. 
+
+If there is an I/O error, the function should set `ert` to a value other than zero and then return **without** calling the error() function. Leave zero in the buffers first element on read and set z.a to zero. 
+
+Always keep the buffer unchanged on write. The buffer content is a direct point to BASIC memory. 
+
+Hook the two functions into ins() and outs() case statements with IMYIO and OMYIO respectively. 
+
+If your I/O subsystem has a buffer that needs flushing, implement a myioclose() command and hook it to the BASIC xclose() and xcall() function just where the file I/O close is implemented. If your I/O subsystem needs an open command, implement an myioopen() function and hook it to the xopen() command just where the file I/O is.
+
+
+
+
 
 
 
