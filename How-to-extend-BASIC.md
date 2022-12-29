@@ -163,3 +163,38 @@ Segmentation fault crashes usually mean that the keyword array is messed up. Key
 Stack overrun and underrun errors usually mean that you have pop()ed or pushed() too many or too few arguments on the stack. All functions need to keep the stack clean. There is no stack reset mechanism except after `error()` when going to interactive. 
 
 Crashes can also happen when there is not enough heap memory. Commands should use a minimal set of local variables and should not use the C stack for recursion. If you need more memory for the heap. Either change the offset parameters in the freememory mechanism or set MEMSIZE by hand.
+
+## Doing I/O - create your own I/O stream.
+
+BASIC I/O is done through I/O streams. They are numbered from 1 to 127. 0 is currently not assigned and should not be used. All numbers less than 32 are reserved. From 32 onward you can define your own I/O subsystems. 
+
+Here is how this is done. Basic does (almost) all I/O through the functions inch(), outch(), checkch(), availch(), ins(), and outs(). All for them are essentially big switch-case statements. For a new I/O subsystem, methods are to be implemented for these functions.
+
+Three steps are needed for this 
+
+### Step 1: define a stream number
+
+To create a stream, define a stream number. In basic.h there is a section with the stream numbers
+
+
+`#define OSERIAL 1`
+`#define ODSP 2`
+`#define OPRT 4`
+`#define OWIRE 7`
+`#define ORADIO 8`
+`#define OMQTT  9`
+`#define OFILE 16`
+
+`#define ISERIAL 1`
+`#define IKEYBOARD 2`
+`#define ISERIAL1 4`
+`#define IWIRE 7`
+`#define IRADIO 8`
+`#define IMQTT  9`
+`#define IFILE 16`
+
+ 
+
+
+
+
