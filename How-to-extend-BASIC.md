@@ -254,15 +254,10 @@ Hook the two functions into ins() and outs() case statements with IMYIO and OMYI
 
 If your I/O subsystem has a buffer that needs flushing, implement a myioclose() command and hook it to the BASIC xclose() and xcall() function just where the file I/O close is implemented. If your I/O subsystem needs an open command, implement an myioopen() function and hook it to the xopen() command just where the file I/O is.
 
+### Rules of the game
 
-
-
-
-
-
-
-
-
-
-
-
+* If you wait in a tight loop for I/O always call byield() in the loop. This is absolutely needed on ESP systems no matter if they do network or not. All background functions are tied to byield(). 
+* Implement interrupt functions for I/O where needed - look at the wire or picoserial streams to see how it is done. 
+* Never change buffers handed down from BASIC for write. They are directly going into BASIC memory.
+* Never change and interpreter state variable in an I/O operation. State variables are all the global variables defined in basic.h. As long as you keep then intact, BASIC will continue to run stably. 
+* Keep in mind that the heap in BASIC is very shallow. Do not use deep recursion or large temporary buffers in I/O function. If you need them, define them as static global variable instead.
