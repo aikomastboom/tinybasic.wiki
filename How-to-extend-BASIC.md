@@ -178,22 +178,66 @@ To create a stream, define a stream number. In basic.h there is a section with t
 
 
 `#define OSERIAL 1`
+
 `#define ODSP 2`
+
 `#define OPRT 4`
+
 `#define OWIRE 7`
+
 `#define ORADIO 8`
+
 `#define OMQTT  9`
+
 `#define OFILE 16`
 
+
+
 `#define ISERIAL 1`
+
 `#define IKEYBOARD 2`
+
 `#define ISERIAL1 4`
+
 `#define IWIRE 7`
+
 `#define IRADIO 8`
+
 `#define IMQTT  9`
+
 `#define IFILE 16`
 
- 
+
+Add an identifier for the output and input and give it a number. If your stream is MYIO and you want to use the stream number 32, define
+
+`#define IMYIO 32`
+
+`#define OMYIO 32`
+
+This may seem a bit redundant as we define the same constant twice.
+
+## Step 2: Implement stream functions for byte streams
+
+In hardware-arduino.h and hardware-posix.h implement the functions 
+
+`void myiobegin()`: start the I/O stream
+
+`mem_t myioread()`: read one byte
+
+`myiowrite(mem_t)`: write one byte
+
+`mem_t myiocheckch() `: check is there is one byte, return it but keep it in the buffer (this function is optional and can be empty, it must return a 0 if it is not needed)
+
+`mem_t myioavailable()`: the number of available characters. It must return 1 if BASIC is supposed to read something.
+
+if your stream is byte oriented I/O. Byte oriented I/O means that the stream can be read byte by byte like a serial interface. Add these function to inch(), outch(), checkch(), availch() using OMYIO and IMYIO in the case statement. If your I/O stream needs starting i.e. myiobegin() is not empty, add the function to ioinit(). 'myiocheckch()' is optional and only used if the stream is a primary input stream like a keyboard.
+
+Now you are good to go. Compile BASIC and you have your own I/O stream which can be accessed with the identifier &32. INPUT will read characters and wait for a newline to return. PRINT will send date and terminate it with a newline. PUT and GET will write or read individual bytes from the stream. AVAIL will show the number of free bytes. 
+
+
+
+
+
 
 
 
