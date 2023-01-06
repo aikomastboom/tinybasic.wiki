@@ -172,7 +172,9 @@ Special features of the system like the built-in RTC are not yet supported.
 I build an EEPROM emulation and integrated it to BASIC. See https://github.com/slviajero/XMCEEPROMLib.
 (Thanks to Florian for inspiring this work and giving me the right hints.
 
-**STM32F4VE**
+## STM32F4VE and other STM32 based boards
+
+The STM32F4VE boards with the SD card slot are ideal as a basis for BASIC computer. They are probably the fastest BASIC home computer that you can get. Speed on BASIC command execution is close to 1 Mips. 
 
 ![STM32F4VE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4221.png?raw=true)
 
