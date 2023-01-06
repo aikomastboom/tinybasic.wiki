@@ -172,9 +172,6 @@ Special features of the system like the built-in RTC are not yet supported.
 I build an EEPROM emulation and integrated it to BASIC. See https://github.com/slviajero/XMCEEPROMLib.
 (Thanks to Florian for inspiring this work and giving me the right hints.
 
-
-## Not yet supported but in preparation
-
 **STM32F4VE**
 
 ![STM32F4VE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4221.png?raw=true)
@@ -182,6 +179,10 @@ I build an EEPROM emulation and integrated it to BASIC. See https://github.com/s
 Powerful boards, see docs here https://www.st.com/en/microcontrollers-microprocessors/stm32f407ve.html#overview or here https://os.mbed.com/users/hudakz/code/STM32F407VET6_Hello/shortlog/ or here https://stm32-base.org/boards/STM32F407VET6-STM32-F4VE-V2.0
 
 OS information in this repo https://github.com/stm32duino/Arduino_Core_STM32 
+
+BASIC supports the board now, including the EEPROM feature. It has 16 kB of buffered EEPROM emulation. Memory size 64KB by default. Bigger is possible. The SD card slot with SDIO interface, the real time clock, and the various other advanced features of the board are not yet supported.
+
+## Not yet supported but in preparation
 
 **EPaper with ESP32**
 
