@@ -180,7 +180,9 @@ Powerful boards, see docs here https://www.st.com/en/microcontrollers-microproce
 
 OS information in this repo https://github.com/stm32duino/Arduino_Core_STM32 
 
-BASIC supports the board now, including the EEPROM feature. It has 16 kB of buffered EEPROM emulation. Memory size 64KB by default. Bigger is possible. The SD card slot with SDIO interface, the real time clock, and the various other advanced features of the board are not yet supported.
+BASIC supports the board now, including the EEPROM feature. It has 16 kB of buffered EEPROM emulation. Memory size 64KB by default. Bigger is possible. The SD card slot with SDIO interface is supported with the STM32SD library. 
+
+The real time clock, and the various other advanced features of the board are not yet supported.
 
 ## Not yet supported but in preparation
 
