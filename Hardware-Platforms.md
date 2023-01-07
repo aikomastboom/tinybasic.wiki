@@ -65,9 +65,9 @@ The MEGA256 is ideal for standalone systems with a small display. It has enough 
 
 ![Arduino MKR1010](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4216.png?raw=true)
 
-This board required the Arduino SAMD board extension in the board manager menu. Wifi and MQTT is fully supported just as well as sleep modes. This board is the basis of an IoT display board I build. 
+This board required the Arduino SAMD board extension in the board manager menu. Wifi and MQTT is fully supported just as well as sleep modes. This board is the basis of an IoT display board I build. Built-in RTC is supported for time keeping but not for alarms. This is in preparation.
 
-For SAMD boards, the RTCZero library has to be installed from the Arduino library manager.
+For SAMD boards, the RTCZero and LowPower library has to be installed from the Arduino library manager before compiling BASIC. 
 
 **Arduino DUE**, 64 kb BASIC memory
 
@@ -182,9 +182,9 @@ Powerful boards, see docs here https://www.st.com/en/microcontrollers-microproce
 
 OS information in this repo https://github.com/stm32duino/Arduino_Core_STM32 
 
-BASIC supports the board now, including the EEPROM feature. It has 16 kB of buffered EEPROM emulation. Memory size 64KB by default. Bigger is possible. The SD card slot with SDIO interface is supported with the STM32SD library. 
+BASIC supports the board now, including the EEPROM feature. It has 16 kB of buffered EEPROM emulation. Memory size 64KB by default. Bigger is possible. The SD card slot with SDIO interface is supported with the STM32SD library. Built-in real time clock is supported.
 
-The real time clock, and the various other advanced features of the board are not yet supported.
+The various other advanced features of the board are not yet supported for lack of suitable Arduino libraries.
 
 ## Not yet supported but in preparation
 
