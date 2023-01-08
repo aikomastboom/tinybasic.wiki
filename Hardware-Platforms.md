@@ -354,6 +354,87 @@ Run times quotes in the old Dr. Dobbs were between 2.5 minutes and 10 seconds fo
 
 My Mac runs the program with Stefan's BASIC in 2 ms. This cannot be explained with clock frequency. The bottleneck of the Arduino's is memory access and flash read performance of the interpreter code. My Raspberry Pi 2 needs 35 ms. Both, the Raspberry and the Mac load the interpreter completely into memory or even cache and run it there while the microcontrollers have slow program memories. 
 
+### Looking a little deeper into performance
+
+I now use the program 
+
+`10 T=MILLIS(1): FOR I=1 TO 10000: A=5: NEXT: T=MILLIS(1)-T`
+
+`20 S=MILLIS(1): FOR I=1 TO 10000: A=5*6: NEXT: S=MILLIS(1)-S`
+
+`30 U=MILLIS(1): FOR I=1 TO 10000: : NEXT: U=MILLIS(1)-U`
+
+`40 V=MILLIS(1): FOR I=1 TO 10000: NEXT: V=MILLIS(1)-V`
+
+`50 PRINT "Loop time", V/10`
+
+`60 PRINT "Token time", (U-V)/10`
+
+`70 PRINT "Assignment time", (T-U)/10`
+
+`80 PRINT "Multiplication time", (S-T)/10`
+
+for time testing. It yields for distinct times in microseconds. Loop time is the time a full FOR loop needs. Token time is the time the interpreter needs to interpret one token. Assingment time the the time to parse and execute a full assignment operation. Multiplication time is the time a multiplication and parsing of the expression needs.
+
+Differences of the various platforms are striking
+
+`Uno Integer - Simple `
+
+`Loop time 43`
+`Token time 18`
+`Assignment time 68`
+`Multiplication time 34`
+
+`LGT8 Integer - Simple`
+
+`Loop time 15`
+`Token time 6`
+`Assignment time 19`
+`Multiplication time 10`
+
+`Uno Float - Simple with float `
+
+`Loop time 69.9`
+`Token time 21.1`
+`Assignment time 83.5`
+`Multiplication time 52.2`
+
+`STM32V4VE`
+
+`Loop time 5.3`
+`Token time 1.7`
+`Assignment time 10.3`
+`Multiplication time 3.7`
+
+`XMC`
+
+`Loop time 43`
+`Token time 10.3`
+`Assignment time 56`
+`Multiplication time 34.2`
+
+`ESP8266`
+
+`Loop time 32.5`
+`Token time 23.2`
+`Assignment time 54.6`
+`Multiplication time 10.6`
+
+`ESP32`
+
+`Loop time 18.9`
+`Token time 17.4`
+`Assignment time 21.8`
+`Multiplication time 2.6`
+
+`RP2040 (Pi Pico)`
+
+`Loop time 12.6`
+`Token time 12.89999`
+`Assignment time 18.5`
+`Multiplication time 5.59999`
+
+
 ### The timetester and other benchmarks
 
 Please have a look at the example section of the repo. In [chapter 11](https://github.com/slviajero/tinybasic/tree/main/examples/11stefans) there is a number of classical BASIC benchmark and the respective results. 
