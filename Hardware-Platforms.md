@@ -434,6 +434,7 @@ RP2040 (Pi Pico)
 * Assignment time 18.5
 * Multiplication time 5.59999
 
+The token time measures the memory bandwidth of a system. It is determined by the combined speed of the memory and the CPU. The LGT8 boards is very fast and then of course the STM32 with its large data cache memory and high clock frequency. Multiplication time of the ESP32 is surprising as well as on the LGT8. This is a combination of good memory bandwidth and hardware multiplication.
 
 ### The timetester and other benchmarks
 
