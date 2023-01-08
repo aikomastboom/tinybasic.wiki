@@ -33,7 +33,7 @@ Most genuine Arduino board and their clones are supported. I admire the solid wo
 
 ![Diecimila 168 - real small](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4236.png?raw=true)
 
-The first Arduino board I owned. It has only 1kB of RAM and 512 bytes of EEPROM. It is my test board for real frugal code.  For this board the Picoserial library should be downloaded and activated. This saves buffer space and memory. Picoserial can be found here: https://github.com/slviajero/PicoSerial
+The first Arduino board I owned. It has only 1kB of RAM and 512 bytes of EEPROM. It is my test board for real frugal code. Picoserial is used to safe buffer space. This code in integrated in BASIC right now and no addition library is needed.
 
 **Uno with 328P (EEPROM and LCD Shield)**, Nano and Nano Wifi with 328 (EEPROM, no Wifi): 1024 bytes BASIC memory.
 
