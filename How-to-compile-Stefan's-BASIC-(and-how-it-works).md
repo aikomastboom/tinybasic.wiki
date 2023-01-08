@@ -1,8 +1,16 @@
+## Arduino, ESP and the likes
+
+You use the file `IoTBasic/IotBasic.ino` and import it to the Arduino IDE. The file is strictly identical to basic.c of the POSIX OSes. In addition to this there are three more files. `basic.h` is the standard header file. It is identical to the `basic.h` of the POSIX OSes. All Arduino hardware and device specific code has been moved to `hardware-arduino.h`. In addition to it, there is `wifisettings.h`. T
+
+For Arduino SAMD boards, RTCZero and RTCLowPower is needed. For STM32 boards, STM32RTC and STM32LowPower is needed. In both cases the libraries can be loaded with the library manager. Some platforms have additional library needs. Please look into the [hardware section](https://github.com/slviajero/tinybasic/wiki/Hardware-Platforms) of this Wiki for more information.
+
+Once you have imported to code to the Arduino IDE you can compile and upload. I mainly work with 1.8.19 and occasionally test with the 2.x and web versions of the IDE.
+
 ## Mac, Linux and all the rest that can fork() and exec()
 
 Originally the program came in one source file basic.c. There were no headers and all Arduino code was integrated in this one source file. After the code has grown to 8000 lines and the source file was 160 kB and growing, I decided to change this. Version 1.2.1 is the last released version with just one file. 
 
-The 1.3 beta I am currently preparing and that is now in the repo comes as `basic.c`, `basic.h` and `hardware-arduino.h` or `hardware-posix.h`. These files can be compiled with gcc or the Arduino IDE. No makefile is supplied.
+From 1.3 the code comes as `basic.c`, `basic.h` and `hardware-posix.h`. These files can be compiled with gcc or the Arduino IDE. No makefile is needed.
 
 On a Raspberry you want to set #define RASPPI and compile with 
 
@@ -30,12 +38,6 @@ Slightly exotic port. Use the dosify script on a Mac on `basic.c` to generate a 
 
 Version 1.3 runs on DOS and a binary will be supplied in the release.
 
-## Arduino, ESP and the likes
-
-You use the file `IoTBasic/IotBasic.ino` and import it to the Arduino IDE. The file is strictly identical to basic.c. In addition to this there are three more files. `basic.h` is the standard header file. It is identical to the `basic.h` of the POSIX OSes. All Arduino hardware and device specific code has been moved to `hardware-arduino.h`. In addition to it, there is `wifisettings.h`. This is under development. 
-
-For Arduino SAMD boards, RTCZero has to be present as well. Download this with the library manager.
-
 ## Language features
 
 The language is build to be scalable from small to big. Which features are present is decided at compile time in the language feature section. This section in the code starts with
@@ -48,14 +50,17 @@ The language is build to be scalable from small to big. Which features are prese
 
 `#undef	BASICMINIMAL`
 
+`#undef  BASICSIMPLEWITHFLOAT`
+
 `#undef	BASICTINYWITHFLOAT`
 
 These 5 language sets are predefined. You can set one of them and ignore the individual settings. 
 
 * BASICFULL: all language features are included and BASIC is floating point. This is essentially like the home computer BASICs of the past.
 * BASICINTEGER: like BASICFULL but with Integer arithmetic. The precision depends on the platform. 16 bit for AVR, most others 32bit. This can be changed on all platforms.
-* BASICSIMPLE: a simplified language set for small AVR systems. Integer BASIC with many of the features needed to work on Arduino. 
+* BASICSIMPLE: a smaller language set for AVR systems. Integer BASIC with many of the features needed to work on Arduino. 
 * BASICMINIMAL: only the core language set. This is like the old days Tinybasic with a few Arduino functions.
+* BASICSIMPLEWITHFLOAT: a small floating point BASIC with many language sets, compatible with BASICSIMPLE. Ideal for an UNO. 
 * TINYBASICWITHFLOAT: a very small floating point BASIC.
 
 If you want to add and remove language features individual, you need to #undef all of the macros above and configure your language in the next section:
@@ -158,6 +163,8 @@ For setting the hardware features open `hardware-arduino.h`.
 
 `#undef RP2040LITTLEFS`
 
+`#undef STM32SDIO`
+
 `#undef ARDUINORTC`
 
 `#undef ARDUINOWIRE`
@@ -200,6 +207,7 @@ The BASIC interpreter code has quite a few device drivers and heuristics for typ
 * ARDUINOSD: SD card filesystem support for Arduino MEGA 265, DUE, ESP8266 and ESP32. Low memory boards like the UNO and NANO are not supported.
 * ESPSPIFFS: SPIFFS filesystem support for the build in filesystem of an ESP8266 or ESP32. Cannot be used together with ARDUINOSD. You can have one or the other.
 * RP2040LITTLEFS: Little FS on RP2040 systems (and only on them).
+* STM32SDIO: support for SD cards on STM32F4 boards. These cards use the SDIO interface and need a special library. 
 * ARDUINORTC: connect a DS3231 clock via I2C. Clock EEPROM access is supported. The EEPROM of the clock added to the internal EEPROM. 
 * ARDUINOWIRE: use I2C directly via the BASIC I/O logic (OPEN, CLOSE, ....) 
 * ARDUINOWIRESLAVE: act as a slave on the I2C bus.
@@ -301,7 +309,7 @@ The serial I/O code with need another 184 bytes of memory as it has its own inpu
 
 If serial communication is used the naked interpreter needs 418 bytes plus the basic memory defined in MEMSIZE. There is enough space on an Arduino UNO for 1 kB of BASIC memory. 
 
-If picoserial is used from [https://github.com/gitcnd/PicoSerial/](https://github.com/gitcnd/PicoSerial/) another 150 bytes of memory can be saved. The code activated by defining `USEPICOSERIAL` uses existing buffers instead of creating new ones. 
+If picoserial is used another 150 bytes of memory can be saved. The code activated by defining `USEPICOSERIAL` uses existing buffers instead of creating new ones. 
 
 Please ignore the warning of the IDE on low memory for local variables. As most things are done with global variable the local variable stack is small. The biggest memory consumption on local variable comes from the expression function. It is recursive with a fairly high call depth as logical and arithmetic functions are evaluated by one parser. Calling from the top `expression()` to the lowest level `factor()` needs 8 calls i.e. return addresses. 
 
@@ -392,11 +400,11 @@ A second parameters controls the long term activities. `LONGYIELDINTERVAL` is se
 Yielding is particularly critical during I/O operations. Input loops yield after every attempt to read a character. At output the outs() function yields after every line. No yielding is done on a character output level, as the GET and PUT statement will do the yielding anyway. Theoretically, if very long strings (>1kB) are written as one single PRINT statement to a Serial buffer there is still a risk to crash an ESP8266 with the current yield strategy.
 
 In essence, there are 3 relevant timescales in the code
-* 40 microsconds: the timescale of the statement loop and the ESP8266 yielding -> call to byield()
+* 20 microsconds: the timescale of the statement loop and the ESP8266 yielding -> call to byield()
 * 30 milliseconds: the timescale of low level networking (this is compatible with the 100ms beacon interval of Wifi) -> call to yieldfunction()
 * 1 second: slow housekeeping tasks -> call to longyieldfunction()
 
-The 40 microsecond timescale is fairly the same on many architectures. The interpreter can process approximately 25000 BASIC commands per second. The bottleneck is not the CPU speed but the memory bandwidth. For this reason a 80 MHz ESP8266 is not much faster executing the statement loop than a 16 MHz AVR. The ESP beats the AVR by far as soon as 32 bit arithmetic is involved. 
+The 20 microsecond timescale is fairly the same on many architectures. The interpreter can process approximately 50000 BASIC commands per second. The bottleneck is not the CPU speed but the memory bandwidth. For this reason a 80 MHz ESP8266 is not much faster executing the statement loop than a 16 MHz AVR. The ESP beats the AVR by far as soon as 32 bit arithmetic is involved. The fastest systems are STM32F4VE with a token time 1.7 microseconds, reaching 600000 commands per second. The process BASIC in the Mips range. XMC and LGT8 are also fast, they reach 10 microsecond execution speed.
 
 
 
