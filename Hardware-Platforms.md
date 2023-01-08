@@ -35,33 +35,39 @@ Most genuine Arduino board and their clones are supported. I admire the solid wo
 
 The first Arduino board I owned. It has only 1kB of RAM and 512 bytes of EEPROM. It is my test board for real frugal code. Picoserial is used to safe buffer space. This code in integrated in BASIC right now and no addition library is needed.
 
-**Uno with 328P (EEPROM and LCD Shield)**, Nano and Nano Wifi with 328 (EEPROM, no Wifi): 1024 bytes BASIC memory.
+**Uno with 328P (EEPROM and LCD Shield), Nano ** 
+
+Systems with roughly 1KB of BASIC memory and EEPROM as program storage. Floating point support fits into the flash. 
 
 ![Arduino UNO and a LCD Shield](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4211.png?raw=true)
 
-![Pretzel Board](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4217.png?raw=true)
-
 For the LCD shield the standard Arduino Liquidcrystal library is used.  (https://www.arduino.cc/en/Reference/LiquidCrystal). See the projects page (https://github.com/slviajero/tinybasic/wiki/Projects:-2.-LCD-shield-based-systems) for more. The Pretzel board libraries for networking are not supported and never will be. There is much better stuff on the market for networking now. 
 
-Larduino with a LTG8F328P Chip aka WEMOS XI aka other names: These boards have no real EEPROM. They use a flash EEPROM emulation. Supported now as well, PICOSERIAL does not work on them. 
+Larduino with a LTG8F328P Chip aka WEMOS XI aka other names: These boards have no real EEPROM. They use a flash EEPROM emulation. Supported now as well, PICOSERIAL does not work on them. They have a slightly smaller flash which limits the use with peripherals. Very fast. Please use the newest cores from https://github.com/LGTMCU/Larduino_HSP for this. The boards are really fast!
 
 ![Nano Clone](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5705.png)
 
 All the UNO and Nano based board work really well and are fun to use with BASIC.
 
-**Nano Every** 4 kB of BASIC memory.
+**Nano Every** 
+
+Has 4 kB of BASIC memory free and can drive a lot of peripherals.
 
 The Every (https://docs.arduino.cc/hardware/nano-every) has received little love in the community but for running BASIC it is a great system. With its 6 kB of memory and 48 kB of flash, a lot of features can be added to the BASIC interpreter and you still have a computer with 4kB RAM. It is the ideal system for small wearables and applications.
 
 ![Nano Every](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4498.png)
 
-**Mega 2560 (EEPROM):** 6 kB BASIC memory, ideal for a standalone 8bit system. 
+**Mega 2560 (EEPROM):** 
+
+For a system with 6-7 kB BASIC memory, ideal for a standalone 8bit system. 
 
 ![Arduino Mega256](https://raw.githubusercontent.com/slviajero/tinybasic/main/docs/img/IMG_4210.png)
 
 The MEGA256 is ideal for standalone systems with a small display. It has enough program memory for the PS2 keyboard library (https://github.com/slviajero/PS2Keyboard) and the I2C Liquidcrystal libraries (https://github.com/slviajero/LiquidCrystal_I2C). Look at the project page https://github.com/slviajero/tinybasic/wiki/Projects:-How-to-use-BASIC-on-Arduinos for more.
 
-**MKR 1010 Wifi** 28 kB BASIC memory, Wifi and MQTT supported
+**MKR 1010 Wifi** 
+
+28 kB BASIC memory, Wifi and MQTT supported. Built-in real time clock is also supported. 
 
 ![Arduino MKR1010](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4216.png?raw=true)
 
@@ -81,7 +87,7 @@ The 32 bit workhorse of the Arduinos. Ideal for TFT based standalone systems. Se
 
 This board is ideal for a small standalone computer. 
 
-Supports LittleFS now for an internal filesystem with BASIC. Wifi and MQTT supported.
+Supports LittleFS now for an internal filesystem with BASIC. Wifi and MQTT supported. No EEPROM emulation support yet but external I2C EEPROM of course fully supported.
 
 ## ESP8266 and ESP32
 
@@ -182,7 +188,7 @@ Powerful boards, see docs here https://www.st.com/en/microcontrollers-microproce
 
 OS information in this repo https://github.com/stm32duino/Arduino_Core_STM32 
 
-BASIC supports the board now, including the EEPROM feature. It has 16 kB of buffered EEPROM emulation. Memory size 64KB by default. Bigger is possible. The SD card slot with SDIO interface is supported with the STM32SD library. Built-in real time clock is supported.
+BASIC supports the board now, including the EEPROM feature. It has 16 kB of buffered EEPROM emulation. Memory size 64KB by default. Bigger is possible. The SD card slot with SDIO interface is supported with the STM32SD library. Built-in real time clock is supported. The STM32RTC and STM32LowPower libraries are both needed.
 
 The various other advanced features of the board are not yet supported for lack of suitable Arduino libraries.
 
@@ -324,13 +330,13 @@ In one of the old Dr. Dobbs journals the tiny program
 
 `10 FOR I=1 TO 10000 : A=5 : NEXT`
 
-is called the canonical benchmark. These were simpler times. Here are a few results for Stefan's BASIC. The first number is running as a program, the second interactively. Results differ so much because, like in Apple Integer BASIC, all program lines are tokenised before execution. Any interactive code with a FOR loop has to tokenise the loop over and over again while a program does it only once.. 
+is called the canonical benchmark. These were simpler times. Here are a few results for Stefan's BASIC. The first number is running as a program, the second interactively. Results differ so much because, like in Apple Integer BASIC, all program lines are tokenised before execution. Any interactive code with a FOR loop has to tokenise the loop over and over again while a program does it only once.
 
 ESP32/VGA: 214 ms / 763 ms
 
 Arduino DUE: 274 ms / 1945 ms
 
-Arduino RP2040: 284 ms / 1223 ms
+Arduino RP2040 connect: 284 ms / 1223 ms
 
 ESP8266: 374 ms / 1129 ms
 
@@ -339,6 +345,8 @@ Arduino MKR1010 Wifi: 545 ms / 3395 ms
 Arduino UNO/MEGA/Diecimila/Nano: 1268 ms / 7316 ms
 
 DOSBox (3000 cycles = 286@12MHz): 4.1 s / 28 s
+
+These figures are a little unfair as some of the systems have to drive Wifi during the benchmark, like the ESP8266 and the RP2040 while others have to handle a display, like the ESP32/VGA.
 
 All this is timed with millis(). Timing also depends on the language features added and other factors.
 
