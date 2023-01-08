@@ -38,7 +38,6 @@ The things which are special and which you will not find in the old days BASIC i
 
 To check the language, all of Ahl's 101 BASIC games have been ported [https://github.com/slviajero/tinybasic/tree/main/examples/14games](https://github.com/slviajero/tinybasic/tree/main/examples/14games).
 
-
 ## Strings and Arrays
 
 Strings are implemented Apple Integer BASIC style. See the manual for more details. In expressions strings can be mixed with numbers (sometimes). This is unusual. `a$=a` assigns the character value of `a` to the first element of the string. `a=a$(1)` also works. Strings can be used as character arrays. The implicit character type is signed which is not surprising as the basic type in C is `signed character`. 
@@ -71,7 +70,11 @@ Floating point numbers currently have to be of the format number[[.]number][Enum
 
 ## Supported systems 
 
-All major microcontroller platforms are supported and a wide variety of peripherals can be used with BASIC. Standalone systems buildable with BASIC range from an Arduino UNO with a LCD display to a ESP32 with SD card and VGA output. Filesystems in flash, CD card or EEPROMs is supported. Standard OLED, LCD and TFT displays can be connected. Three different network libraries are integrated.
+All major microcontroller platforms are supported and a wide variety of peripherals can be used with BASIC. 
+
+Supported MCU platforms right now are all 8bit Arduino AVR systems, LGT8 systems, the various Arduino 32bit systems like the MKR and of cource the RP2040, plain Rasberry PI Pico, ESP8266 and ESP32, Infineon XMC, Seeeduino Xiao and STM32. A full list of supported platforms can be found here [https://github.com/slviajero/tinybasic/wiki/Hardware-Platforms](https://github.com/slviajero/tinybasic/wiki/Hardware-Platforms).
+
+Standalone systems buildable with BASIC range from an Arduino UNO with a LCD display to a ESP32 with SD card and VGA output. Filesystems in flash, CD card or EEPROMs is supported. Standard OLED, LCD and TFT displays can be connected. Three different network libraries are integrated.
 
 ## Weaknesses, know bugs and differences to other BASICs.
 
