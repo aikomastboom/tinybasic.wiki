@@ -1,4 +1,33 @@
-## How a real time clock works
+## Time keeping in BASIC
+
+BASIC has built-in time algorithms. The way to access the clock are a special array @T() and a string @T$. The array can be used to access elements of the time individually. 
+
+* @T(0): seconds (0-59)
+* @T(1): minutes (0-59)
+* @T(2): hours (0-23) (24 hour clock mode only is supported)
+* @T(3): day of week with range 1-7
+* @T(4): date - day (1-31)
+* @T(5): date - month (1-12)
+* @T(6): date - year (0-99) 
+
+The special string @T$ contains the time in the format hour:minute:second-day/month/year.
+
+Values of the @T() with indices greater than zero are hardware specific. See below for more information.
+
+There are three hardware mechanisms providing the data for the time array and the time string.
+
+* Built-in hardware clocks on STM32, Arduino MKR, and ESP32
+* RTC emulation 
+* I2C clocks
+
+For ESP32, STM32 and Arduino MKR the built-in hardware clocks are activated by default. No settings need to be changes in hardware-arduino.h. For Arduino MKR and STM32 the respective libraries need to be installed to compile BASIC. Both clocks keep running as long as the board has power including in low power sleep modes. Some STM32 boards have battery buffered clocks. These boards continue to run even if the board is switched off as long as there is a battery. 
+
+For all other boards, a RTC emulation can be switched on in hardware-arduino.h. This code needs approximately 1.7kB of flash on an Arduino UNO and is switched off by default. It uses the data in millis() to create a UNIX style real time clock. The clock is reset after each board restart.
+
+The third option is an I2C real time clock. This clock is also activated in hardware-arduino.h. If an I2C clock is integrated, all other clock mechanisms are disabled. It overrides the other clocks in BASIC.
+
+
+## How an I2C real time clock works
 
 ![DS1307 with battery and EEPROM](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4500.png)
 
@@ -11,24 +40,6 @@ The first 7 bytes of the clocks internal memory from address 0-6 are the same fo
 Almost all registers are read/write. They can simply be set and read from a single I2C command.
 
 DS1307 clocks have 56 bytes of NVRAM that can be accessed as a register. DS3231 has no RAM. DS3232 has 236 bytes of RAM. The registers from 0x07 onwards are control registers with different function. They can all be accessed directly from BASIC.
-
-## Common functions 
-
-The special array @t() can be used to access all clock registers. The common functions for all three clock types are
-
-* @T(0): seconds (0-59)
-* @T(1): minutes (0-59)
-* @T(2): hours (0-23) (24 hour clock mode only is supported)
-* @T(3): day of week with range 1-7
-* @T(4): date - day (1-31)
-* @T(5): date - month (1-12)
-* @T(6): date - year (0-99) 
-
-The clock has to be set at least once to run by setting the seconds value @T(0) to any value (DS1307). 
-
-The special string @T$ contains the time in the format hour:minute:second-day/month/year.
-
-BASIC handles the conversion from BCD to the internal BASIC data types automatically, when the first 7 registers are accessed. All access to the higher addresses using @T() will yield clock dependent results.
 
 ## DS1307 features
 
