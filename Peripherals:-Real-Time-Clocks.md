@@ -5,7 +5,7 @@ BASIC has built-in time algorithms. The way to access the clock are a special ar
 * @T(0): seconds (0-59)
 * @T(1): minutes (0-59)
 * @T(2): hours (0-23) (24 hour clock mode only is supported)
-* @T(3): day of week with range 1-7
+* @T(3): day of week with range 0-6
 * @T(4): date - day (1-31)
 * @T(5): date - month (1-12)
 * @T(6): date - year (0-99) 
