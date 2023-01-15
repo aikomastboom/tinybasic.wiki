@@ -12,7 +12,7 @@ BASIC has built-in time algorithms. The way to access the clock are a special ar
 
 The special string @T$ contains the time in the format hour:minute:second-day/month/year.
 
-Values of the @T() with indices greater than zero are hardware specific. See below for more information.
+Values of @T() with indices greater than zero are hardware specific. See below for more information.
 
 There are three hardware mechanisms providing the data for the time array and the time string.
 
@@ -63,7 +63,7 @@ There is no NVRAM available on this clock.
 
 ## DS3232 features
 
-This clock is like the DS3231 but registers @T(19)-@T(255) are NVRAM bytes which just like on the DS1307.
+This clock is like the DS3231 but registers @T(19)-@T(255) are NVRAM bytes just like on the DS1307.
 
 [DS3232 datasheet](https://github.com/slviajero/tinybasic/blob/main/docs/components/DS3232.pdf)
 
