@@ -2,7 +2,7 @@
 
 This is my attempt to create a BASIC interpreter from scratch using minimal memory and hardware resources. The project was inspired by Steve Wozniak's statement that the Apple 1 basic interpreter was the biggest challenge in his professional life. Bill Gates also had started his career and created his fortune by writing a BASIC interpreter for the Altair microcomputer. 
 
-The program is written in C. C stack use is kept minimal in the core code. The interpreter uses a set of global variables, an own stack and a static memory array to emulate the low memory environment of the early microcomputers.
+The program is written in C. The interpreter uses a set of global variables, an own stack and a static memory array for optimal memory use. Unlike many BASIC interpreters, strings are character arrays which stay in one memory location.
 
 Arithmetic is 16 bit integer by default on AVR, 32 bit on ESP and RP2040. It can be changed to any other value. Float is fully supported on all platforms with 32 bit accuracy. The full set of logical expresssions with NOT, AND, OR is implemented C style. Conditions are part of the arithemtic and not separate like in many BASIC dialects. This makes the call stack of the recursive descent deeper but simplifies other code.
 
