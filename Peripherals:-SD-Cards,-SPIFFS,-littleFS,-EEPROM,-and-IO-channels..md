@@ -100,3 +100,40 @@ The I/O channels are the BASIC version of the stream class. For all channels the
 
 Please consult the manual for details in I/O channels in BASIC: https://github.com/slviajero/tinybasic/blob/main/MANUAL.md
 
+## Adding a file system driver to BASIC
+
+BASIC is built with a generic file system driver interface. The BASIC interpreter basic.c (or its .ino equivalent) does not know anything about the concrete implementation of the filesystem. This is done completely in hardware-arduino.h. Any device that has handle file names and character streams can be integrated as a filesystem. This is done in the following steps.
+
+### Define a name and a macro for the filesystem.
+
+In hardware-arduino.h the various file systems are identified with a macro like ARDUINOSD or ESPSPIFFS. If you want to integrate your own filesystem, give it a name first. Let's assume it to be ARDUINOMYFS for the rest of this text.
+
+Add this macro in the first few lines of hardware-arduino.h close to the ARDUINOSD definition. You would add a line 
+
+`#define ARDUINOMYFS`
+
+Further down in the code around line 500 there is a section of dependencies. This is were NEEDSWIRE appears for the first time. If your filesystem needs I2C or SPI, add a section that looks like
+
+`#ifdef ARDUINOMYFS`
+`#define NEEDSWIRE`
+`#endif `
+
+or 
+
+`#ifdef ARDUINOMYFS`
+`#define ARDUINOSPI`
+`#endif` 
+
+this makes sure that the drivers for I2S and/or SPI are loaded and initialised. 
+
+Further down, around line 700 there is a section where libraries are loaded. Look for the ARDUINOSD section and use it as a template for the library loading of your filesystem. Typically, your code section would look like 
+
+`#ifdef ARDUINOMYFS`
+`#define FILESYSTEMDRIVER`
+`#include <MyFsDriver.h>`
+`#endif`
+
+Load all your libraries here and define the FILESYSTEMDRIVER macro. This makes sure BASIC knows about the file system driver.
+
+
+
