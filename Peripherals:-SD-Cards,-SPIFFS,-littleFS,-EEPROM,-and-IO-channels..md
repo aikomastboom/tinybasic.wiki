@@ -115,13 +115,17 @@ Add this macro in the first few lines of hardware-arduino.h close to the ARDUINO
 Further down in the code around line 500 there is a section of dependencies. This is were NEEDSWIRE appears for the first time. If your filesystem needs I2C or SPI, add a section that looks like
 
 `#ifdef ARDUINOMYFS`
+
 `#define NEEDSWIRE`
+
 `#endif `
 
 or 
 
 `#ifdef ARDUINOMYFS`
+
 `#define ARDUINOSPI`
+
 `#endif` 
 
 this makes sure that the drivers for I2S and/or SPI are loaded and initialised. 
@@ -129,11 +133,52 @@ this makes sure that the drivers for I2S and/or SPI are loaded and initialised.
 Further down, around line 700 there is a section where libraries are loaded. Look for the ARDUINOSD section and use it as a template for the library loading of your filesystem. Typically, your code section would look like 
 
 `#ifdef ARDUINOMYFS`
+
 `#define FILESYSTEMDRIVER`
+
 `#include <MyFsDriver.h>`
+
 `#endif`
 
 Load all your libraries here and define the FILESYSTEMDRIVER macro. This makes sure BASIC knows about the file system driver.
+
+## Build the file access functions
+
+To load and save programs and to access files, the following methods and variables need to be implemented:
+
+FILE ifile;
+
+FILE ofile;
+
+void fsbegin(char);
+
+int fsstat(char);
+
+void filewrite(char);
+
+char fileread();
+
+char ifileopen(const char*);
+
+void ifileclose();
+
+char ofileopen(char*, const char*);
+
+void ofileclose();
+
+int fileavailable();
+
+This happens around line 3700 in hardware-arduino.h. Again, best use ARDUINOSD or ESPSPIFFS as an example. 
+
+BASIC assumes that there is one file descriptor for read ifile and one for write ofile. It also assumes that all filenames are without a path prefix. Patch prefixes are handled by the mkfilenname() and emrootfsprefix() function. The essentially add a necessary prefix or remove it. The internal data structure of BASIC limit the file name to 31 bytes. 
+
+fsbegin() starts the filesystem. It is called once at the start of BASIC. CALL 1 in BASIC can be used to call this method again. This may be helpful if there is a medium change like an EEPROM, a tape or a disk.
+
+On error, all of these function have to set ert to 1. On end of file, they need to set ert=-1. fileread() should return -1 on end of file. 
+
+Once you have implemented all methods, your BASIC interpreter can open and close files. 
+
+
 
 
 
