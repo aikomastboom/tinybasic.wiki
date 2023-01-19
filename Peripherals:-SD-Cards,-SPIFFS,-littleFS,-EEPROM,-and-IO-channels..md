@@ -202,35 +202,35 @@ Directory access is a separate set of function. They are not needed to for file 
 
 rootopen() is called to open the directory BASIC operates on. rootnextfile() must iterate through the directory. rootisfile() must return true if the object in the directory is a file. rootfilename() must return a pointer to the name of the file currently under inverstigation in the directory. rootfilesize() must return its size. rootfileclose() closes the active file. rootclose() closes the directory structure. 
 
-The complete sequence of directoy access is 
+The complete sequence of directory access is 
 
-`rootopen();`
+	rootopen();
 
-`while (rootnextfile()) {`
+	while (rootnextfile()) {
 
-  `if (rootisfile()) {`
+		if (rootisfile()) {
 
-     `name=rootfilename();`
+			name=rootfilename();
 
-     `if (*name != '_' && *name !='.' && streq(name, filename)){`
+			if (*name != '_' && *name !='.' && streq(name, filename)){
 
-        `outscf(name, 14); outspc();`
+				outscf(name, 14); outspc();
 
-        `if (rootfilesize()>0) outnumber(rootfilesize());`
+				if (rootfilesize()>0) outnumber(rootfilesize()); 
 
-        `outcr();`
+				outcr();
 
-        `if ( dspwaitonscroll() == 27 ) break;`
+				if ( dspwaitonscroll() == 27 ) break;
 
-     `}`
+			}
 
-   `}`
+		}
 
-   `rootfileclose();`
+		rootfileclose();
 
- `}`
+	}
 
-`rootclose();`
+	rootclose();
 
 
 
