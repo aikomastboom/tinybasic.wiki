@@ -178,6 +178,64 @@ On error, all of these function have to set ert to 1. On end of file, they need 
 
 Once you have implemented all methods, your BASIC interpreter can open and close files. 
 
+### Build the directory access functions
+
+Directory access is a separate set of function. They are not needed to for file access but need to be implemented for the CATALOG, DELETE, and FDISK commands. These functions are
+
+`void rootopen();`
+
+`int rootnextfile();`
+
+`int rootisfile();`
+
+`const char* rootfilename();`
+
+`int rootfilesize();`
+
+`void rootfileclose();`
+
+`void rootclose();`
+
+`void removefile(char*);`
+
+`void formatdisk(short);`
+
+rootopen() is called to open the directory BASIC operates on. rootnextfile() must iterate through the directory. rootisfile() must return true if the object in the directory is a file. rootfilename() must return a pointer to the name of the file currently under inverstigation in the directory. rootfilesize() must return its size. rootfileclose() closes the active file. rootclose() closes the directory structure. 
+
+The complete sequence of directoy access is 
+
+`rootopen();`
+
+`while (rootnextfile()) {`
+
+  `if (rootisfile()) {`
+
+     `name=rootfilename();`
+
+     `if (*name != '_' && *name !='.' && streq(name, filename)){`
+
+        `outscf(name, 14); outspc();`
+
+        `if (rootfilesize()>0) outnumber(rootfilesize());`
+
+        `outcr();`
+
+        `if ( dspwaitonscroll() == 27 ) break;`
+
+     `}`
+
+   `}`
+
+   `rootfileclose();`
+
+ `}`
+
+`rootclose();`
+
+
+
+
+
 
 
 
