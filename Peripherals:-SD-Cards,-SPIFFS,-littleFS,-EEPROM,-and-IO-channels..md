@@ -202,7 +202,7 @@ Directory access is a separate set of function. They are not needed to for file 
 
 rootopen() is called to open the directory BASIC operates on. rootnextfile() must iterate through the directory. rootisfile() must return true if the object in the directory is a file. rootfilename() must return a pointer to the name of the file currently under inverstigation in the directory. rootfilesize() must return its size. rootfileclose() closes the active file. rootclose() closes the directory structure. 
 
-The complete sequence of directory access is 
+The complete sequence of directory access in BASIC is 
 
 	rootopen();
 
@@ -232,6 +232,12 @@ The complete sequence of directory access is
 
 	rootclose();
 
+
+The root directory is opened, and BASIC iterates through it. The name the the size is printed. Some platforms require the file to be closed. At the end of the iteration the root file system is closed. Some platforms require this. 
+
+Deleting a file is done by removefile(). It requires the file name without a prefix. 
+
+FDISK formats the file system. It receives one numerical argument. The interpretation of the numerical argument is platform dependent.
 
 
 
