@@ -376,18 +376,24 @@ for time testing. It yields for distinct times in microseconds. Loop time is the
 
 Differences of the various platforms are striking
 
-Uno Integer - Simple 
+**Uno Integer - Simple** 
 
 Loop time 43
+
 Token time 18
+
 Assignment time 68
+
 Multiplication time 34
 
-LGT8 Integer - Simple
+**LGT8 Integer - Simple**
 
 Loop time 15
+
 Token time 6
+
 Assignment time 19
+
 Multiplication time 10
 
 Uno Float - Simple with float 
