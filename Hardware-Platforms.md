@@ -350,7 +350,7 @@ All this is timed with millis(). Timing also depends on the language features ad
 
 Run times quotes in the old Dr. Dobbs were between 2.5 minutes and 10 seconds for old 8080 based BASIC interpreters under CP/M with floating point arithmetic. My Apple I clone with a 1 MHz 6502 and Applesoft (floating point) BASIC needs 26 seconds. It doesn't matter if it runs as a program or interactively. An ATMega 644 clocked down to 1 MHz by using the internal oscillator and floating point runs the benchmark in 31 seconds which is roughly comparable with the Apple 1 clone. The main difference is the memory access code. Applesoft BASIC is written in Assembler and optimised for the 8bit memory access of the 6502 CPU. The BASIC interpreter here has a generic memory access method which works for all kind of architectures. Rewriting the memread() and memwrite() code in assembler would probably speed up the code quite a bit.
 
-My Mac runs the program with Stefan's BASIC in 2 ms. This cannot be explained with clock frequency. The bottleneck of the Arduino's is memory access and flash read performance of the interpreter code. My Raspberry Pi 2 needs 35 ms. Both, the Raspberry and the Mac load the interpreter completely into memory or even cache and run it there while the microcontrollers have slow program memories. 
+My Mac runs the program in 2 ms. This cannot be explained with clock frequency. The bottleneck of the Arduino's is memory access and flash read performance of the interpreter code. My Raspberry Pi 2 needs 35 ms. Both, the Raspberry and the Mac load the interpreter completely into memory or even cache and run it there while the microcontrollers have slow program memories. 
 
 ### Looking a little deeper into performance
 
@@ -374,7 +374,7 @@ I now use the program
 
 for time testing. It yields for distinct times in microseconds. Loop time is the time a full FOR loop needs. Token time is the time the interpreter needs to interpret one token. Assingment time the the time to parse and execute a full assignment operation. Multiplication time is the time a multiplication and parsing of the expression needs.
 
-Differences of the various platforms are striking
+Differences of the various platforms are striking. All times here are in microseconds.
 
 **Uno Integer - Simple** 
 
@@ -396,56 +396,77 @@ Assignment time 19
 
 Multiplication time 10
 
-Uno Float - Simple with float 
+**Uno Float - Simple with float **
 
 Loop time 69.9
+
 Token time 21.1
+
 Assignment time 83.5
+
 Multiplication time 52.2
 
-STM32V4VE
+**STM32V4VE**
 
 Loop time 5.3
+
 Token time 1.7
+
 Assignment time 10.3
+
 Multiplication time 3.7
 
-XMC
+**XMC**
 
 Loop time 43
+
 Token time 10.3
+
 Assignment time 56
+
 Multiplication time 34.2
 
-ESP8266
+**ESP8266**
 
 Loop time 29.89999
+
 Token time 21.5
+
 Assignment time 36.9
+
 Multiplication time 9.6
 
-ESP32
+**ESP32**
 
 Loop time 11.3
+
 Token time 9.89999
+
 Assignment time 14
+
 Multiplication time 2.59999
 
-ESP32-C3
+**ESP32-C3**
 
 Loop time 12.3
+
 Token time 9.39999
+
 Assignment time 14
+
 Multiplication time 3.59999
 
-RP2040 (Pi Pico)
+**RP2040 (Pi Pico)**
 
 Loop time 12.6
+
 Token time 12.89999
+
 Assignment time 18.5
+
 Multiplication time 5.59999
 
-The token time measures the memory bandwidth of a system. It is determined by the combined speed of the memory and the CPU. The LGT8 boards is very fast and then of course the STM32 with its large data cache memory and high clock frequency. Multiplication time of the ESP32 is surprising as well as on the LGT8. This is a combination of good memory bandwidth and hardware multiplication.
+The token time measures the memory bandwidth of a system. It is determined by the combined speed of the memory and the CPU. The LGT8 boards is very fast and then of course the STM32 with its large data cache memory and high clock frequency. Multiplication time of the ESP32 is surprising as well as on the LGT8. This is a combination of good memory bandwidth and hardware multiplication. 
 
 ### The timetester and other benchmarks
 
@@ -463,7 +484,14 @@ Please have a look at the example section of the repo. In [chapter 11](https://g
 
 ## Board extension URLs for the Arduino IDE
 
-* https://dl.espressif.com/dl/package_esp32_index.json for ESP32
-* http://arduino.esp8266.com/stable/package_esp8266com_index.json for ESP8266
+* http://arduino.esp8266.com/stable/package_esp8266com_index.json
+* https://raw.githubusercontent.com/damellis/attiny/ide-1.6.x-boards-manager/package_damellis_attiny_index.json
+* http://digistump.com/package_digistump_index.json
 * https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json
 * https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
+* https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_dev_index.json
+* https://mcudude.github.io/MegaCore/package_MCUdude_MegaCore_index.json
+* https://mcudude.github.io/MightyCore/package_MCUdude_MightyCore_index.json
+* https://github.com/Infineon/XMC-for-Arduino/releases/latest/download/package_infineon_index.json
+
+
