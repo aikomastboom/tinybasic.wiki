@@ -261,3 +261,7 @@ If your I/O subsystem has a buffer that needs flushing, implement a myioclose() 
 * Never change buffers handed down from BASIC for write. They are directly going into BASIC memory.
 * Never change and interpreter state variable in an I/O operation. State variables are all the global variables defined in basic.h. As long as you keep then intact, BASIC will continue to run stably. 
 * Keep in mind that the heap in BASIC is very shallow. Do not use deep recursion or large temporary buffers in I/O function. If you need them, define them as static global variable instead.
+
+## Integrate a new filesystem
+
+For the integration of new file systems, please consult the [filesystem page](https://github.com/slviajero/tinybasic/wiki/Peripherals:-SD-Cards,-SPIFFS,-littleFS,-EEPROM,-and-IO-channels.#adding-a-file-system-driver-to-basic) of the wiki.
