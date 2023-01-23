@@ -87,6 +87,8 @@ If the HASMULTIDIM option is set, arrays can be two dimensional. HASSTRINGARRAYS
 
 ## Features changing Dartmouth language behaviour
 * When READ has read the last DATA item the next READ always returns 0 and @S is set to 1. No error is thrown.
+* RESTORE can have the data item index as an argument. 
+* DATA is a variable and returns the active data item index.
 * Dartmouth also has ELSE which was never part of the Dartmouth standard BASIC.
 
 ## Features from other BASIC dialects
