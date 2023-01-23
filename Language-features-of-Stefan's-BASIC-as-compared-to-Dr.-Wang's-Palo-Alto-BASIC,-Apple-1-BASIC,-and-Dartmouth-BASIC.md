@@ -4,13 +4,13 @@ The interpreter now is structured in language sets that can be compiled in indiv
 
 Please consult the [full manual](https://github.com/slviajero/tinybasic/blob/main/MANUAL.md) for the documentation of the language.
 
-## Palo Alto BASIC Language set:
+## Palo Alto BASIC Language set
 
 PRINT, LET, INPUT, GOTO, GOSUB, RETURN, IF, FOR, TO, NEXT, STOP, LIST, NEW, RUN, ABS, RND, SIZE, REM, 26 static Variables A-Z, @() as a rest of memory array
 
-## Apple Integer BASIC add ons:
+## Apple Integer BASIC add ons
 
-NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, HIMEM, TAB, THEN, POKE, dynamic variables A-Z[0-9,A-Z], strings A-Z[0-9,A-Z], arrays A-Z[0-9,A-Z], optionally two dimensional arrays and one dimensional string arrays. Strings of arbitrary length.
+NOT, AND, OR, LEN, SGN, PEEK, DIM, CLR, HIMEM, TAB, THEN, POKE, dynamic variables A-Z[0-9,A-Z], strings A-Z[0-9,A-Z], arrays A-Z[0-9,A-Z], optionally two dimensional arrays and one dimensional string arrays. Strings of arbitrary length. (Apple Integer BASIC originally did not have two letter variables and arbitrary length string, this implementation has).
 
 ## Stefan's add ons
 
