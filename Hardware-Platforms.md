@@ -33,7 +33,7 @@ Most genuine Arduino board and their clones are supported. I admire the solid wo
 
 The first Arduino board I owned. It has only 1kB of RAM and 512 bytes of EEPROM. It is my test board for real frugal code. Picoserial is used to safe buffer space. This code in integrated in BASIC right now and no addition library is needed.
 
-**Uno with 328P (EEPROM and LCD Shield), Nano ** 
+**Uno with 328P (EEPROM and LCD Shield), Nano** 
 
 Systems with roughly 1KB of BASIC memory and EEPROM as program storage. Floating point support fits into the flash. 
 
