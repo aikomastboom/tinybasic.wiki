@@ -21,9 +21,7 @@ Platforms that work but that I test only in major release
 - Seeed Studio Mbed
 - Raspberry PI Pico
 - XMC1100
-
-Platforms that have been never tested but could work
-- STM32 (I don't use them right now)
+- STM32F4
 
 ## Arduino
 
