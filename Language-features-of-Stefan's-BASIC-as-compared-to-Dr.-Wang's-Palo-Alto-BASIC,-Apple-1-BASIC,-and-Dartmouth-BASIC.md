@@ -43,6 +43,10 @@ EVAL, MALLOC, FIND, CLR variable
 OPEN and CLOSE open Wire, RF2401, and MQTT connections. AVAIL to check the streams.
 Network functions are controlled by NETSTAT, Wifi and Ethernet implemented, simple unencrypted MQTT. SLEEP for ESP8266, ESP32 and Arduino SAMD (with RTCZero library).
 
+## Timers and interrupts
+
+Two timers can be used with the EVERY and AFTER command. Interrupts are handled with the EVENT command.
+
 ## File system commands
 
 OPEN, CLOSE, DELETE, CATALOG, FDISK
@@ -99,7 +103,7 @@ If the HASMULTIDIM option is set, arrays can be two dimensional. HASSTRINGARRAYS
 Among the forgotten things around BASIC is the ECMA standard of a minimal BASIC from 1978  
 [[ECMA55]](https://github.com/slviajero/tinybasic/blob/main/misc/ECMA-55_1st_edition_january_1978.pdf). It was am effort to generate a standard BASIC when Microsoft had already set the de facto standard. I still find the document interesting. My BASIC implements the ECMA 55 standard with the following exceptions.
 
-- Arrays can only be one or two dimensional and have to be DIMed. 
+- Arrays can only be one or two dimensional. 
 - Arrays start at 1. The OPTION BASE mechanism is implemented as SET command to start the indexing at 0.
 - String variable initialize to a fixed length of 32 and not 18.
 - Error handling is much more tolerant than the ECMA standard recommends.
