@@ -32,7 +32,7 @@ DATA, READ, RESTORE, ON .. GOTO/GOSUB, DEF FN A-Z[0-9, A-Z]
 
 COLOR, PLOT, LINE, RECT, FRECT, CIRCLE, FCIRCLE
 
-([look here for more on graphics and the TFT display](https://github.com/slviajero/tinybasic/wiki/TFT-and-LCD-displays-with-BASIC))
+([look here for more on graphics and the TFT display](https://github.com/slviajero/tinybasic/wiki/Peripherals:-Display-LCDs,-TFTs,-and-VGA))
 
 ## DARKARTS add ons - things that don't really belong into a BASIC
 
