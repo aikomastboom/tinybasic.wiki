@@ -188,13 +188,11 @@ OS information in this repo https://github.com/stm32duino/Arduino_Core_STM32
 
 BASIC supports the board now, including the EEPROM feature. It has 16 kB of buffered EEPROM emulation. Memory size 64KB by default. Bigger is possible. The SD card slot with SDIO interface is supported with the STM32SD library. Built-in real time clock is supported. The STM32RTC and STM32LowPower libraries are both needed.
 
-## Not yet supported but in preparation
-
-**EPaper with ESP32**
+## EPaper with ESP32
 
 ![EPaper](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4233.png)
 
-A small board with Wifi and an Epaper display. Great device for digital signage. 
+A small board with Wifi and an Epaper display. Great device for digital signage. First version of code prepared but very raw. Not meant for production. Necessary font file not yet checked in. Do not activate or use at this time. Major change coming here.
 
 ## Supported Arduino / ESP peripherals 
 
