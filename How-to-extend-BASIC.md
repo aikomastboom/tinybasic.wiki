@@ -265,3 +265,9 @@ If your I/O subsystem has a buffer that needs flushing, implement a myioclose() 
 ## Integrate a new filesystem
 
 For the integration of new file systems, please consult the [filesystem page](https://github.com/slviajero/tinybasic/wiki/Peripherals:-SD-Cards,-SPIFFS,-littleFS,-EEPROM,-and-IO-channels.#adding-a-file-system-driver-to-basic) of the wiki.
+
+## Integrate non BASIC code
+
+If BASIC is to be combined with non BASIC code, loop() cannot be used to to this. The Arduino loop() function is used to control BASIC's run modes and will block most of the time. Use bloop() at the end of the code for all non BASIC code that needs to run in the background. bloop() is called at least every 20 microseconds or faster. Please note the comments in the code about the use of bloop(). No BASIC functions should be called there in order to avoid an infinite loop and stack overflow. Communications with BASIC has to happen through variables and USR functions. 
+
+bsetup() can be used to start non BASIC subsystems and allocate memory. It is called after BASIC I/O init and before BASIC memory allocation. No BASIC I/O subsystem should be restarted there. If BASIC uses Serial, SPI or Wire, it starts it. Only non BASIC I/O subsystems should be started there.
