@@ -43,9 +43,9 @@ EVAL, MALLOC, FIND, CLR variable
 OPEN and CLOSE open Wire, RF2401, and MQTT connections. AVAIL to check the streams.
 Network functions are controlled by NETSTAT, Wifi and Ethernet implemented, simple unencrypted MQTT. SLEEP for ESP8266, ESP32 and Arduino SAMD (with RTCZero library).
 
-## Timers and interrupts
+## Timers, interrupts and errors
 
-Two timers can be used with the EVERY and AFTER command. Interrupts are handled with the EVENT command.
+Two timers can be used with the EVERY and AFTER command. Interrupts are handled with the EVENT command. Errors can be trapped with the ERROR command while I/O exceptions are handled through the status variable @S.
 
 ## File system commands
 
@@ -88,22 +88,26 @@ If the HASMULTIDIM option is set, arrays can be two dimensional. HASSTRINGARRAYS
 * many special variables like @T() for the clock, @C and @A for the input stream, @D as a display buffer access method
 * BREAK to end loops, CONT to continue them.
 * @S is a general purpose status variable. 
+* AFTER and EVERY timer can be used to change the program flow. This features is taken from Locomotive BASIC.
+* ERROR traps errors. Also a feature from Locomotive BASIC. 
+* After VAL(), @V contains the number of bytes processed. This is Arduino parseint implemented to BASIC.
 
 ## Features changing Dartmouth language behaviour
 * When READ has read the last DATA item the next READ always returns 0 and @S is set to 1. No error is thrown.
 * RESTORE can have the data item index as an argument. 
 * DATA is a variable and returns the active data item index.
 * Dartmouth also has ELSE which was never part of the Dartmouth standard BASIC.
+* ELSE can be on a separate line after IF.
 
 ## Features from other BASIC dialects
-* The stream mechanism using I/O streams is taken from Locomotive BASIC on the Amstrad
+* The stream mechanism using I/O streams is taken from Locomotive BASIC on the Amstrad CPC computers.
 
 ## ECMA BASIC standards
 
 Among the forgotten things around BASIC is the ECMA standard of a minimal BASIC from 1978  
 [[ECMA55]](https://github.com/slviajero/tinybasic/blob/main/misc/ECMA-55_1st_edition_january_1978.pdf). It was am effort to generate a standard BASIC when Microsoft had already set the de facto standard. I still find the document interesting. My BASIC implements the ECMA 55 standard with the following exceptions.
 
-- Arrays can only be one or two dimensional. 
+- Arrays canbe one or two dimensional. 
 - Arrays start at 1. The OPTION BASE mechanism is implemented as SET command to start the indexing at 0.
 - String variable initialize to a fixed length of 32 and not 18.
 - Error handling is much more tolerant than the ECMA standard recommends.
