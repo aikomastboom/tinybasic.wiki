@@ -41,7 +41,7 @@ EVAL, MALLOC, FIND, CLR variable
 ## IoT addons 
 
 OPEN and CLOSE open Wire, RF2401, and MQTT connections. AVAIL to check the streams.
-Network functions are controlled by NETSTAT, Wifi and Ethernet implemented, simple unencrypted MQTT. SLEEP for ESP8266, ESP32 and Arduino SAMD (with RTCZero library).
+Network functions are controlled by NETSTAT, Wifi and Ethernet implemented, simple unencrypted MQTT. SLEEP for ESP8266, ESP32 and Arduino SAMD (with RTCZero library). INSTR, VAL and STR to handle string data. 
 
 ## Timers, interrupts and errors
 
