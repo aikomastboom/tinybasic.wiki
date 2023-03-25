@@ -16,7 +16,9 @@ MILLIS(DIV): return the milliseconds from program start on divided by DIV
 
 PLAY PIN, FREQUENCY, DURATION: play a tone on a pin (not available on DUE and ESP32)
 
-PUSLEIN(PIN, SIGNAL, TIMEOUT): reads a pulse from PIN and returns the duration in 10 microsecond units.
+PUSLE(PIN, SIGNAL, TIMEOUT): reads a pulse from PIN and returns the duration in 10 microsecond units.
+
+As a command PULSE PIN, DURATION, VALUE, REPETITIONS, INTERVALL writes pulses to a digital pin.
 
 MAP(VALUE, LOW1, HIGH2, LOW2, HIGH2): Arduino map, convert an integer VALUE from the rage LOW1-HIGH1 to the range LOW2-HIGH2 using 32 bit arithmetic. Useful for 16 bit integer systems.
 
