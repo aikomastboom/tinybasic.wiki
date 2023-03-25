@@ -28,9 +28,9 @@ For Windows, MINGW is required: https://sourceforge.net/projects/mingw/
 
 ## MSDOS
 
-Slightly exotic port. Use the dosify script on a Mac on `basic.c` to generate a dos `basic.c` source code. This script add CR and removes oneline comment. This file can be compiled with Turbo C version 2.01. It cannot be loaded in the editor because it is too big. The command line compiler tcc works well. 
+Slightly exotic port. Use the dosify script on a Mac on `basic.c`, `basic.h`, `hardware-posix.h` to generate the source code. `hardware-posix.h`should be renamed `hardware.h`. This script adds CR and removes oneline comment. This file can be compiled with Turbo C version 2.01. It cannot be loaded in the editor because it is too big. The command line compiler tcc works well. 
 
-Version 1.3 runs on DOS and a binary will be supplied in the release. Version 1.4 not tested yet.
+Version 1.3 runs on DOS and a binary will be supplied in the release. Version 1.4 fully test and CATALOG now working on DOS.
 
 ## Language features
 
