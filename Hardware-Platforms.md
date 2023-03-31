@@ -194,6 +194,10 @@ BASIC supports the board now, including the EEPROM feature. It has 16 kB of buff
 
 A small board with Wifi and an Epaper display. Great device for digital signage. First version of code prepared but very raw. Not meant for production. Necessary font file not yet checked in. Do not activate or use at this time. Major change coming here.
 
+## Raspberry PI with Linux
+
+Framebuffer graphics now supported and Wiring. 
+
 ## Supported Arduino / ESP peripherals 
 
 The hardware abstraction file `hardware-arduino.h` has become as big as the BASIC interpreter itself in the meantime. It contains a number of predefined drivers for hardware components. There is (almost) no Arduino library code any more in the basic interpreter `basic.c`. The hardware code includes displays, keyboards and keypads, sensors, networking, filesystems, and other peripherals. 
