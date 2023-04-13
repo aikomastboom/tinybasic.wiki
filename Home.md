@@ -16,7 +16,7 @@ The implementation here grew beyond the Apple Integer BASIC language set and now
 
 The interpreter runs on Arduino AVR 8bit and 32 bit platform. Systems like ESP8266 and ESP32 are supported as well as the SAMD and MbedOS microcontrollers. STM32 and the Infineon XMC platform has been added recently. Raspbian is also supported including some basic I/O through the wiringPI library. 
 
-The current released version is 1.3. It comes with binaries for DOS, Mac, Windows, and Raspbian. 1.4 is ready to be released soon.
+The current released version is 1.4. It comes with binaries for DOS, Mac, Windows, and Raspbian.
 
 An Arduino based standalone computer using this BASIC interpreter:
 
