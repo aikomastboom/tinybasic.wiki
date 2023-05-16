@@ -396,7 +396,7 @@ Assignment time 19
 
 Multiplication time 10
 
-**Uno Float - Simple with float **
+**Uno Float - Simple with float**
 
 Loop time 69.9
 
