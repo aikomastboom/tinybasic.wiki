@@ -55,6 +55,10 @@ OPEN, CLOSE, DELETE, CATALOG, FDISK
 
 If the HASMULTIDIM option is set, arrays can be two dimensional. HASSTRINGARRAYS adds 1d string arrays to the code. 
 
+## Structures programming extension 
+
+WHILE, WEND, REPEAT, UNTIL are implemented now in a first version. An experimental SWITCH, CASE statement similar to C is added as well.
+
 ## Main differences to Palo Alto BASIC  
 * \# is replaced by <>. 
 * (Almost) all commands can be executed interactively.
