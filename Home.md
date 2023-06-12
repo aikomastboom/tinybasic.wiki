@@ -1,3 +1,5 @@
+> forked from https://github.com/slviajero/tinybasic.wiki.git
+
 # IoT BASIC in a Nutshell
 
 1976 was the year of BASIC interpreters. The legendary Dr. Dobb's magazine published many articles on designs and implementations of Tinybasic interpreters [[Dobbs1976]](https://github.com/slviajero/tinybasic/blob/main/docs/dr_dobbs_journal_vol_01.zip). The articles are really fun reading. Bill Gates had build his legendary MS BASIC interpreter in 1975 and of course Steve Wozniak released Apple 1 BASIC.
