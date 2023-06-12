@@ -1,4 +1,5 @@
-> forked from https://github.com/slviajero/tinybasic.wiki.git
+> forked from https://github.com/slviajero/tinybasic/wiki
+> so far I have made no changes, other then formatting.
 
 # IoT BASIC in a Nutshell
 
