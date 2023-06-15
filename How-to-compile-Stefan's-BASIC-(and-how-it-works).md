@@ -1,6 +1,8 @@
+# How to compile Stefan’s BASIC (and how it works)
+
 ## Arduino, ESP and the likes
 
-Import the folder `IoTBasic` to the Arduino IDE. `IotBasic.ino` is strictly identical to basic.c of the POSIX OSes. In addition to this there are three more files. `basic.h` is the standard header file. It is identical to the `basic.h` of the POSIX OSes. All Arduino hardware and device specific code has been moved to `hardware-arduino.h`. In addition to it, there is `wifisettings.h`. T
+Import the folder `IoTBasic` to the Arduino IDE. `IotBasic.ino` is strictly identical to basic.c of the POSIX OSes. In addition to this there are three more files. `basic.h` is the standard header file. It is identical to the `basic.h` of the POSIX OSes. All Arduino hardware and device specific code has been moved to `hardware-arduino.h`. In addition to it, there is `wifisettings.h`.
 
 For Arduino SAMD boards, RTCZero and RTCLowPower is needed. For STM32 boards, STM32RTC and STM32LowPower is needed. In both cases the libraries can be loaded with the library manager. Some platforms have additional library needs. Please look into the [hardware section](https://github.com/slviajero/tinybasic/wiki/Hardware-Platforms) of this Wiki for more information.
 
@@ -8,17 +10,17 @@ Once you have imported to code to the Arduino IDE you can compile and upload. I 
 
 ## Mac, Linux, Windows MINGW and all the rest that can fork() and exec()
 
-Originally the program came in one source file basic.c. There were no headers and all Arduino code was integrated in this one source file. After the code has grown to 8000 lines and the source file was 160 kB and growing, I decided to change this. Version 1.2.1 is the last released version with just one file. 
+Originally the program came in one source file `basic.c`. There were no headers and all Arduino code was integrated in this one source file. After the code has grown to 8000 lines and the source file was 160 kB and growing, I decided to change this. Version 1.2.1 is the last released version with just one file. 
 
 From 1.3 the code comes as `basic.c`, `basic.h` and `hardware-posix.h`. These files can be compiled with gcc or the Arduino IDE. No makefile is needed.
 
 On a Raspberry you want to set #define RASPPI and compile with 
 
-`gcc basic.c -lm -lwiringPi`
+    gcc basic.c -lm -lwiringPi
 
 On other Linuxes and MINGW
 
-`gcc basic.c -lm`
+    gcc basic.c -lm
 
 will do.
 
@@ -30,7 +32,7 @@ For Windows, MINGW is required: https://sourceforge.net/projects/mingw/
 
 Slightly exotic port. Use the dosify script on a Mac on `basic.c`, `basic.h`, `hardware-posix.h` to generate the source code. `hardware-posix.h`should be renamed `hardware.h`. This script adds CR and removes oneline comment. This file can be compiled with Turbo C version 2.01. It cannot be loaded in the editor because it is too big. The command line compiler tcc works well. 
 
-Version 1.3 runs on DOS and a binary will be supplied in the release. Version 1.4 fully test and CATALOG now working on DOS.
+Version 1.3 runs on DOS and a binary will be supplied in the release. Version 1.4 fully test and `CATALOG` now working on DOS.
 
 ## Language features
 
@@ -187,11 +189,11 @@ The BASIC interpreter code has quite a few device drivers and heuristics for typ
 * ARDUINOZX81KBD: the keyboard of the Sinclair ZX81 on an Arduino. Needs the ZX81Keyboard library.
 * ARDUINOPRT: activate a second serial port for printing or to connect other devices. Software Serial is used on Arduino UNO and Nano with some standard pins, DUE and MEGA use the existing second UART channel.
 * DISPLAYCANSCROLL: this setting is relevant in combination with the display definitions. In essence, it creates a screen buffer and handles refresh of displays. 
-* ARDUINOLCDI2C: connect a display using the I2C port, supports 4x20 displays, can be adapted 2x16 or other dimensions. Needs the LiquidCrystal_I2C library.
+* ARDUINOLCDI2C: connect a display using the I2C port, supports 4x20 displays, can be adapted 2x16 or other dimensions. Needs the LiquidCrystal\_I2C library.
 * ARDUINONOKIA51: Nokia LCDs connected with SPI. Needs U8g2lib.
-* ARDUINOILI9488: ILI9488 SPI display with 480x320 resolution. Needs Adafruit_GFX and the ILI9488 library.
+* ARDUINOILI9488: ILI9488 SPI display with 480x320 resolution. Needs Adafruit\_GFX and the ILI9488 library.
 * ARDUINOSSD1306: small OLEDs with I2C interface. Needs U8g2lib.
-* ARDUINOMCUFRIEND: the standard parallel TFTs. Needs MCUFRIEND_kbv.
+* ARDUINOMCUFRIEND: the standard parallel TFTs. Needs MCUFRIEND\_kbv.
 * ARDUINOGRAPHDUMMY: a graphics dummy. No operations for all graphics functions. Needed to test the code.
 * LCDSHIELD: support for the standard LCD shield, buttons and display functions are available in BASIC. Needs LiquidCrystal.
 * ARDUINOTFT: support of a SD1963 TFT display and CTE TFT shield for Arduino DUE and MEGA 256 including optionally the SD cards in the shield or display. Needs UTFT.
@@ -257,7 +259,7 @@ The BASIC interpreter can be used with different internal number types and lengt
 
 `const int eheadersize=sizeof(address_t)+1;`
 
-**`const int strindexsize=2; **`
+**`const int strindexsize=2;`**
 
 `const address_t maxaddr=(address_t)(~0); `
 
@@ -326,7 +328,7 @@ Theoretical maximum memory is 64 kB if address_t is defined as a 16 bit quantity
 
 The BASIC interpreter has been designed to run on really small systems and to be scalable to larger systems. The Arduino UNO still is the baseline. I want the language to be useful for these systems. Several factors control the size of program memory and the available RAM for BASIC.
 
-The minimal configuration would be to #undef all language features and #define USEPICOSERIAL. This generates a plain Palo Alto BASIC which has no knowledge of any Arduino feature. This is about the user experience you got when you loaded your Palo Alto BASIC interpreter on an ALTAIR or IMSAI 8080 computer back in 1975 if you could afford the 2k memory extension (in 1975 memory was really expensive - see https://en.wikipedia.org/wiki/Altair_8800 for more). The Arduino 8 bit executable would be approximately 12 kB. It could run on an Arduino 168.
+The minimal configuration would be to `#undef` all language features and `#define USEPICOSERIAL`. This generates a plain Palo Alto BASIC which has no knowledge of any Arduino feature. This is about the user experience you got when you loaded your Palo Alto BASIC interpreter on an ALTAIR or IMSAI 8080 computer back in 1975 if you could afford the 2k memory extension (in 1975 memory was really expensive - see https://en.wikipedia.org/wiki/Altair_8800 for more). The Arduino 8 bit executable would be approximately 12 kB. It could run on an Arduino 168.
 
 Activating ARDUNINOIO and ARDUINOEEPROM makes the system a useful BASIC programmed microcontroller. Analog and digital IO is possible now and programs can be saved on the EEPROM. This is way more a ALTAIR could do back then. 
 
@@ -356,7 +358,7 @@ _x, y_ are the `number_t` accumulators and _xc, yc_ are the 8 bit accumulators. 
 
 ## How does the interpreter work?
 
-The key function is `nexttoken()`. In interactive mode it reads _ibuffer_ step by step using the pointer _bi,_ does a lexical analysis and after isolation a token it returns. In run mode it calls `gettoken()` and returns the next token from memory for program execution. If a token is found its code is returned in the global variable _token_. If the token has arguments they are returned in _ir, xc, yc, x_.
+The key function is `nexttoken()`. In interactive mode it reads _ibuffer_ step by step using the pointer _bi_, does a lexical analysis and after isolation a token it returns. In run mode it calls `gettoken()` and returns the next token from memory for program execution. If a token is found its code is returned in the global variable _token_. If the token has arguments they are returned in _ir, xc, yc, x_.
 
 For a command keyword like PRINT or a single character token like '+' only _token_ is defined after `nexttoken()`. It contains the token code for keywords and the char value for single character tokens. All other registers are undefined after nexttoken(). 
 
@@ -368,7 +370,7 @@ In the function _statement()_ tokens are identified and the worker functions are
 
 ## The heap
 
-Variables are put on a heap that growth from the to the memory downward. `bmalloc` and `bfind` do this job for you. Search of a variable is done by using _xc_ and _yc_ to identify the variable and the token value to identify the type. Each variable on the heap needs at least 3 bytes for this header. For strings and arrays the header is followed by the byte length of the object while variables store the value of the integer directly. `bfind` scans the variable table using the size information. If you add commands, avoid using the heap functions directly. The set/get[variable, array, string] functions are a better ways of doing this. Use `DUMP` to see what happens if you add variables.
+Variables are put on a heap that grows from the top of the memory downward. `bmalloc` and `bfind` do this job for you. Search of a variable is done by using _xc_ and _yc_ to identify the variable and the token value to identify the type. Each variable on the heap needs at least 3 bytes for this header. For strings and arrays the header is followed by the byte length of the object while variables store the value of the integer directly. `bfind` scans the variable table using the size information. If you add commands, avoid using the heap functions directly. The set/get[variable, array, string] functions are a better ways of doing this. Use `DUMP` to see what happens if you add variables.
 
 Objects on the heap are not dynamic. They reserve their fixed maximum length on the heap. This is different from the classical Microsoft BASIC interpreters which implemented dynamic memory management for strings. For small systems and microcontrollers the static implementation has big advantages. No garbage collection is needed and the interpreter can be used for slow real time applications as it always as the same response time. No background garbage collection can slow down or interrupt a program.
 
@@ -388,7 +390,7 @@ Array: ARRAYVAR CHAR1 CHAR2 ( expression )
 
 String variable: STRINGVAR CHAR1 CHAR2
 
-The BASIC interpreter reads token from the program storage and ignores line numbers. They are treated as terminal symbols, indicating the end of a statement but not as part of a program cursor. The only cursor is _here_ which is the address of the next token to be loaded. _here_ is address_t and in general an unsigned integer. This means that the interpreter doesn't know in which line it is. This is very different from the typical tinybasic implementations for Arduino and elsewhere. These interpreters use line number and text position as a cursor. If the interpreter needs to know in which line it is, it has to use findline() to scan through the program storage. As the program storage is not a chained list but a simple heap, findline() is a compute time expensive function. For this reason loops should be implemented with FOR instead of GOTOs. 
+The BASIC interpreter reads token from the program storage and ignores line numbers. They are treated as terminal symbols, indicating the end of a statement but not as part of a program cursor. The only cursor is _here_ which is the address of the next token to be loaded. _here_ is address_t and in general an unsigned integer. This means that the interpreter doesn't know in which line it is. This is very different from the typical tinybasic implementations for Arduino and elsewhere. These interpreters use line number and text position as a cursor. If the interpreter needs to know in which line it is, it has to use `findline()` to scan through the program storage. As the program storage is not a chained list but a simple heap, `findline()` is a compute time expensive function. For this reason __loops should be implemented with FOR__ instead of GOTOs. 
 
 ## Timescales, yielding and network functions on ESP8266, ESP32, Arduino MKR and RP2040
 
@@ -398,16 +400,17 @@ Yielding and background task handling is encapsulated in the `byield()` function
 
 Byield also triggers the network helper functions. Currently this is only the MQTT and Ethernet client function. More is to come here. The `byield()` function remembers the last time it has called the helper function in `lastyield`. Calling the network helpers too often will crash the system as the function causes background tasks which need to be completed before it can be called again safely. For this reason the network helper is called every 32 milliseconds followed by a 2 ms delay / yield cycle to give the system time to sort things out in the background. The parameters `YIELDINTERVAL` and `YIELDTIME` control this behaviour.
 
-The BASIC `DELAY` function can also not be handled directly by the Arduino IDE delay() function. As the network helper has to be called periodically, delays are broken down in 1 ms intervals and byield() is triggered every `YIELDINTERVAL` milliseconds. 
+The BASIC `DELAY` function can also not be handled directly by the Arduino IDE `delay()` function. As the network helper has to be called periodically, delays are broken down in 1 ms intervals and `byield()` is triggered every `YIELDINTERVAL` milliseconds. 
 
-A second parameters controls the long term activities. `LONGYIELDINTERVAL` is set to 1000 per default. Everything that needs to be done once per second but not more often is triggered in this part of byield(). Renewing DHCP leases for ethernet systems is one example.
+A second parameters controls the long term activities. `LONGYIELDINTERVAL` is set to 1000 per default. Everything that needs to be done once per second but not more often is triggered in this part of `byield()`. Renewing DHCP leases for ethernet systems is one example.
 
-Yielding is particularly critical during I/O operations. Input loops yield after every attempt to read a character. At output the outs() function yields after every line. No yielding is done on a character output level, as the GET and PUT statement will do the yielding anyway. Theoretically, if very long strings (>1kB) are written as one single PRINT statement to a Serial buffer there is still a risk to crash an ESP8266 with the current yield strategy.
+Yielding is particularly critical during I/O operations. Input loops yield after every attempt to read a character. At output the `outs()` function yields after every line. No yielding is done on a character output level, as the `GET` and `PUT` statement will do the yielding anyway. Theoretically, if very long strings (>1kB) are written as one single `PRINT` statement to a Serial buffer there is still a risk to crash an ESP8266 with the current yield strategy.
 
-In essence, there are 3 relevant timescales in the code
-* 20 microsconds: the timescale of the statement loop and the ESP8266 yielding -> call to byield()
-* 30 milliseconds: the timescale of low level networking (this is compatible with the 100ms beacon interval of Wifi) -> call to yieldfunction()
-* 1 second: slow housekeeping tasks -> call to longyieldfunction()
+In essence, there are 3 relevant timescales in the code:
+
+* 20 microseconds: the timescale of the statement loop and the ESP8266 yielding -> call to `byield()`
+* 30 milliseconds: the timescale of low level networking (this is compatible with the 100ms beacon interval of Wifi) -> call to `yieldfunction()`
+* 1 second: slow housekeeping tasks -> call to `longyieldfunction()`
 
 The 20 microsecond timescale is fairly the same on many architectures. The interpreter can process approximately 50000 BASIC commands per second. The bottleneck is not the CPU speed but the memory bandwidth. For this reason a 80 MHz ESP8266 is not much faster executing the statement loop than a 16 MHz AVR. The ESP beats the AVR by far as soon as 32 bit arithmetic is involved. The fastest systems are STM32F4VE with a token time 1.7 microseconds, reaching 600000 commands per second. The process BASIC in the Mips range. XMC and LGT8 are also fast, they reach 10 microsecond execution speed.
 

@@ -59,12 +59,14 @@ If the HASMULTIDIM option is set, arrays can be two dimensional. HASSTRINGARRAYS
 
 WHILE, WEND, REPEAT, UNTIL are implemented now in a first version. An experimental SWITCH, CASE statement similar to C is added as well.
 
-## Main differences to Palo Alto BASIC  
+## Main differences to Palo Alto BASIC
+  
 * \# is replaced by <>. 
 * (Almost) all commands can be executed interactively.
 * LOAD and SAVE are present even in the minimal language set for EEPROM storage
 
 ## Main differences to Apple Integer BASIC
+
 * \# is replaced by <>.
 * The AUTO and DEL editor commands are not implemented (yet).
 * HIMEM is constants but cannot be assigned, LOMEM is removed.
@@ -76,12 +78,14 @@ WHILE, WEND, REPEAT, UNTIL are implemented now in a first version. An experiment
 * Variable names can be two letters (was not there in Apple 1 but later yes)
 
 ## Concepts taken over from one of the two which are unusual for a modern BASIC interpreter
+
 * The @() array from Palo Alto has been ported. This array allows access to the free memory as one big array. 
 * Steve Wozniak's string and substring syntax has been implemented (see the Apple 1 manual for details). It is an elegant way of dealing with strings at the price of making string arrays impossible.
 * The TAB statement has been implemented from Apple Integer BASIC to print tables. It is a command and not a part of PRINT like in other dialects.
 * GOTO LINENUMBER switches on RUN mode.
 
 ## Addons which are neither in Palo Alto nor in Apple 1 BASIC are
+
 * MAP() is the ARDUINO map functions.
 * PEEK and POKE for negative values access the EEPROM.
 * SQR() calculates an integer square root.
@@ -97,6 +101,7 @@ WHILE, WEND, REPEAT, UNTIL are implemented now in a first version. An experiment
 * After VAL(), @V contains the number of bytes processed. This is Arduino parseint implemented to BASIC.
 
 ## Features changing Dartmouth language behaviour
+
 * When READ has read the last DATA item the next READ always returns 0 and @S is set to 1. No error is thrown.
 * RESTORE can have the data item index as an argument. 
 * DATA is a variable and returns the active data item index.
@@ -104,16 +109,17 @@ WHILE, WEND, REPEAT, UNTIL are implemented now in a first version. An experiment
 * ELSE can be on a separate line after IF.
 
 ## Features from other BASIC dialects
+
 * The stream mechanism using I/O streams is taken from Locomotive BASIC on the Amstrad CPC computers.
 
 ## ECMA BASIC standards
 
 Among the forgotten things around BASIC is the ECMA standard of a minimal BASIC from 1978  
-[[ECMA55]](https://github.com/slviajero/tinybasic/blob/main/misc/ECMA-55_1st_edition_january_1978.pdf). It was am effort to generate a standard BASIC when Microsoft had already set the de facto standard. I still find the document interesting. My BASIC implements the ECMA 55 standard with the following exceptions.
+[[ECMA55]](https://github.com/slviajero/tinybasic/blob/main/misc/ECMA-55_1st_edition_january_1978.pdf). It was an effort to generate a standard BASIC when Microsoft had already set the de facto standard. I still find the document interesting. My BASIC implements the ECMA 55 standard with the following exceptions.
 
-- Arrays canbe one or two dimensional. 
+- Arrays can be one or two dimensional. 
 - Arrays start at 1. The OPTION BASE mechanism is implemented as SET command to start the indexing at 0.
 - String variable initialize to a fixed length of 32 and not 18.
 - Error handling is much more tolerant than the ECMA standard recommends.
 
-There is a newer standard[[ECMA116]](https://www.ecma-international.org/wp-content/uploads/ECMA-116-1st-edition-June-1986.zip) which contains quite a few interesting idea as well. 
+There is a newer standard[[ECMA116]](https://www.ecma-international.org/wp-content/uploads/ECMA-116-1st-edition-June-1986.zip) which contains quite a few interesting ideas as well. 

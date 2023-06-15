@@ -20,16 +20,16 @@ There are three hardware mechanisms providing the data for the time array and th
 * RTC emulation 
 * I2C clocks
 
-For ESP32, STM32 and Arduino MKR the built-in hardware clocks are activated by default. No settings need to be changes in hardware-arduino.h. For Arduino MKR and STM32 the respective libraries need to be installed to compile BASIC. Both clocks keep running as long as the board has power including in low power sleep modes. Some STM32 boards have battery buffered clocks. These boards continue to run even if the board is switched off as long as there is a battery. 
+For ESP32, STM32 and Arduino MKR the built-in hardware clocks are activated by default. No settings need to be changes in `hardware-arduino.h`. For Arduino MKR and STM32 the respective libraries need to be installed to compile BASIC. Both clocks keep running as long as the board has power including in low power sleep modes. Some STM32 boards have battery buffered clocks. These boards continue to run even if the board is switched off as long as there is a battery. 
 
-For all other boards, a RTC emulation can be switched on in hardware-arduino.h. This code needs approximately 1.7kB of flash on an Arduino UNO and is switched off by default. It uses the data in millis() to create a UNIX style real time clock. The clock is reset after each board restart.
+For all other boards, a RTC emulation can be switched on in `hardware-arduino.h`. This code needs approximately 1.7kB of flash on an Arduino UNO and is switched off by default. It uses the data in `millis()` to create a UNIX style real time clock. The clock is reset after each board restart.
 
-The third option is an I2C real time clock. This clock is also activated in hardware-arduino.h. If an I2C clock is integrated, all other clock mechanisms are disabled. It overrides the other clocks in BASIC.
+The third option is an I2C real time clock. This clock is also activated in `hardware-arduino.h`. If an I2C clock is integrated, all other clock mechanisms are disabled. It overrides the other clocks in BASIC.
 
 
 ## How an I2C real time clock works
 
-![DS1307 with battery and EEPROM](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4500.png)
+![DS1307 with battery and EEPROM](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4500.png?raw=true)
 
 The most common real time clock modules in the Arduino world are the DS1307, DS3231, and DS3232 modules. Countless libraries have been written for them. BASIC has a built-in support for the clock chips without using any of these libraries. Much of the functions the libraries offer are already included in BASIC. Therefore the libraries make little sense. 
 
